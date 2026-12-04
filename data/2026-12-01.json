@@ -1,6 +1,6 @@
 {
   "date": "2026-12-01",
-  "generated_at": "2026-12-03T01:37:26.690235+00:00",
+  "generated_at": "2026-12-04T03:17:44.181395+00:00",
   "topics": {
     "world-model": {
       "name_zh": "世界模型",
@@ -28,6 +28,545 @@
     }
   },
   "papers": [
+    {
+      "id": "2612.02901",
+      "title": "Q-Map Fusion: Recovering Shared World Models from Frozen Value Functions",
+      "abstract": "Value functions in reinforcement learning are tied to specific rewards and termination rules, yet tasks within the same environment share the underlying transition dynamics. We study how value functions learned separately across tasks can be consolidated after training to support planning for new objectives. Building on Bellman inversion, we treat frozen Q-functions as complementary linear measurements of the unknown transition law and propose Q-Map Fusion to jointly fit a single shared dynamics model. Model recovery relies only on the source Q-functions and known task specifications, requiring no training trajectories, no updates to the source networks, and no additional environment interaction. Once recovered, the shared model supports multi-step planning under unseen rewards, new safety or termination constraints, and shifted state coordinates. For finite-state recovery, our theoretical analysis establishes two properties of multi-task value inversion. First, accurate planning does not require uniquely identifying the full transition matrix: a one-step backup for a new task is controlled whenever its next-state value function is well approximated by the source Bellman measurements and a constant offset. Second, because value estimation errors enter both current and successor states, redundant or nearly collinear tasks can amplify noise through large representation coefficients, whereas diverse tasks resolve transition ambiguities with better-conditioned representations. Experiments across FourRooms (deterministic, windy, and nonlocal teleporting dynamics) and continuous control (MountainCar, Pendulum, and Reacher) show effective dynamics recovery and planning on held-out tasks. Matched-budget and controlled perturbation studies further verify that task complementarity and robustness to value errors jointly govern the benefit of fusing additional Q-functions.",
+      "authors": [
+        "Fangzhou Lin",
+        "Shuo Xing",
+        "Xin Li",
+        "Wenbin He",
+        "Zhengzhong Tu",
+        "Liu Ren"
+      ],
+      "categories": [
+        "cs.AI"
+      ],
+      "published": "2026-12-01T23:43:30Z",
+      "updated": "2026-12-01T23:43:30Z",
+      "pdf_url": "https://arxiv.org/pdf/2612.02901v1",
+      "abs_url": "https://arxiv.org/abs/2612.02901",
+      "topics": [
+        "world-model",
+        "rl"
+      ],
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.02901",
+      "summary_zh": ""
+    },
+    {
+      "id": "2612.02892",
+      "title": "AdaOPD: Mitigating Language-Style Gap in On-Policy Distillation for Medical VLM Post-Training",
+      "abstract": "Distilling specialist medical vision-language models (VLMs) can transfer radiology report generation and visual question answering (VQA) to a single compact model. On-policy distillation (OPD) gives the student token-level feedback on its own responses. For a specialist teacher, this feedback mixes the effect of visual evidence with a mismatch in the writing style between the student and teacher. When distilling a radiology report generator into a small general-purpose VLM, standard OPD collapses into repetition within a few steps and produces lower-quality reports than offline distillation. We score the same student-generated tokens with and without the image. The change in the teacher's score measures the image's contribution, while the difference that remains under image-free teacher scoring defines the language-style gap. For the report teacher this distance is 3.05 nats per token and dominates the signal. With such a gap, repeating earlier text results in smaller penalties, and the OPD loss falls even when the report degenerates. We propose AdaOPD, which adaptively weights OPD and supervised fine-tuning (SFT) on teacher outputs. One additional image-free teacher pass estimates the language-style gap on student rollouts. AdaOPD gives supervised training on teacher-generated reports more weight when the gap is large and shifts weight toward OPD as the gap narrows. On chest X-ray report generation, AdaOPD achieves the best 1/RadCliQ on MIMIC-CXR and IU X-ray among evaluated methods, including standard OPD, GKD, offline distillation, and fixed-schedule mixtures. In joint training for radiology report generation and VQA, AdaOPD uses only the report teacher's outputs for SFT and achieves the highest report score among evaluated methods while preserving VQA accuracy. It also adds report generation capability to a VQA-trained student in a setting where standard OPD collapses.",
+      "authors": [
+        "Cheng Wan",
+        "Chenjun Li",
+        "Haomiao Chen",
+        "Rachit Saluja",
+        "Fengbei Liu",
+        "Johannes C. Paetzold",
+        "Qingyu Zhao"
+      ],
+      "categories": [
+        "cs.CV",
+        "cs.AI"
+      ],
+      "published": "2026-12-01T23:25:23Z",
+      "updated": "2026-12-01T23:25:23Z",
+      "pdf_url": "https://arxiv.org/pdf/2612.02892v1",
+      "abs_url": "https://arxiv.org/abs/2612.02892",
+      "topics": [
+        "distillation"
+      ],
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.02892",
+      "summary_zh": ""
+    },
+    {
+      "id": "2612.02878",
+      "title": "Loop2Scenic: A Self-Refining Agentic Framework with Closed-Loop Visual Feedback for Multimodal Safety-Critical Driving Scenario Generation",
+      "abstract": "Scenario-based testing of automated driving systems must cover safety-critical corner cases, which are difficult to collect on real roads and laborious to script in simulation. Existing methods use language models to generate programs in Scenic, a human- and machine-readable domain-specific language for representing driving scenarios. However, generating diverse, executable scenarios that faithfully reflect the user's query remains challenging. We present Loop2Scenic, a self-refining agentic framework for multimodal driving scenario generation with closed-loop visual feedback, uniquely combining text, image, and video inputs with retrieval-augmented generation. Given a text, image, or video query, it retrieves a Scenic program as a seed and executes it in CARLA. A vision-language model critic evaluates rendered views and actor trajectories against query-derived criteria, guiding program acceptance, targeted repair, or regeneration. Further, we introduce a multimodal benchmark of 250 queries across five input modalities with human-written criteria for evaluating whether generated scenarios match their queries. On this benchmark, five-round Loop2Scenic achieves a compilation success rate (CSR) of 100% and framework accuracy (FA) of 80.2%, outperforming four state-of-the-art methods using the same underlying model. The strongest baseline achieves 65.2% CSR and 54.5% FA. Mean scenario quality rises from 70.5% at zero rounds to 79.0% at three and 80.2% at five. Further, Loop2Scenic achieves observed mean SafeBench scores 2.7-14.1% lower than the four baselines on matched queries, averaged over three reinforcement learning policies, indicating more critical scenarios. We further evaluate driving systems on the generated scenarios, extending Scenic-based closed-loop testing from modular systems to vision-language-action driving stacks and from non-reactive to reactive traffic.",
+      "authors": [
+        "Yuan Gao",
+        "Chen Li",
+        "Lim Yung Loon",
+        "Finn Rasmus Schäfer",
+        "Felix Jahncke",
+        "Mattia Piccinini",
+        "Qunying Song",
+        "Sebastian Schmidt",
+        "Johannes Betz"
+      ],
+      "categories": [
+        "cs.CV",
+        "cs.AI",
+        "cs.RO"
+      ],
+      "published": "2026-12-01T23:04:31Z",
+      "updated": "2026-12-01T23:04:31Z",
+      "pdf_url": "https://arxiv.org/pdf/2612.02878v1",
+      "abs_url": "https://arxiv.org/abs/2612.02878",
+      "topics": [
+        "other"
+      ],
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.02878",
+      "keyword_topics": [
+        "rl"
+      ],
+      "summary_zh": ""
+    },
+    {
+      "id": "2612.02861",
+      "title": "A Physics-Grounded World Model of Brain Tissue: Rendering, Inverting and Intervening on Microstructure in MRI",
+      "abstract": "An MRI scan can be read as a rendering of tissue microstructure: the signal of a millimeter voxel comes from micrometer-scale sources such as storage iron, myelin sheaths and water. We build a physics-grounded world model of brain tissue that can be rendered, inverted and intervened on. A neural operator, trained on 100K simulated microstructures at 0.2 um, renders multi-echo gradient-echo magnitude and magnetic susceptibility from a voxel's tissue state, including its dependence on fiber orientation. It reproduces the orientation dependence of the white-matter decay rate measured in three cohorts (1,379 scans). Inverse rendering (a learned initialization followed by a physics fit) recovers iron, myelin and free-water maps; it outperforms classical and learned baselines on synthetic brains under noise, protocol and generator shifts, and its maps agree with histology in an ex vivo multiple-sclerosis brain. Intervening on the inferred tissue state through a label-free disease stage produces model-based healthy twins. On synthetic pairs where the true healthy scan is known, physics twins are more accurate than tissue-space, image-to-image and flow-matching twins at every training-set size, and their change error is only 0.03-0.07 above that of an oracle given each subject's true regional change. The model is differentiable, so it can also plan MRI acquisitions: Cramer-Rao bounds rank echo schedules for tissue-specific targets, and refitting in vivo scans with retrospectively removed echoes confirms the predicted ranking (Spearman correlation = 0.92). In Alzheimer's disease, the model attributes signal changes to iron, myelin and water and reveals changes of opposite sign that decay rate alone does not show.",
+      "authors": [
+        "Mert Sisman",
+        "Seyyed Ali Hosseini",
+        "Manxi Xu",
+        "Alexandra G. Roberts",
+        "Nesrine Rahmouni",
+        "Alexey V. Dimov",
+        "Jinwei Zhang",
+        "Thanh D. Nguyen",
+        "Pascal Spincemaille",
+        "Pedro Rosa-Neto",
+        "Yi Wang"
+      ],
+      "categories": [
+        "cs.CV"
+      ],
+      "published": "2026-12-01T22:35:31Z",
+      "updated": "2026-12-01T22:35:31Z",
+      "pdf_url": "https://arxiv.org/pdf/2612.02861v1",
+      "abs_url": "https://arxiv.org/abs/2612.02861",
+      "topics": [
+        "world-model"
+      ],
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.02861",
+      "summary_zh": ""
+    },
+    {
+      "id": "2612.02850",
+      "title": "Nemotron 3.5 Embed and Rerank: Open State-of-the-Art Models for Multimodal and Multilingual Retrieval",
+      "abstract": "We present Nemotron 3 Embed and Nemotron 3.5 Embed and Rerank, a family of open-weight retrieval models spanning multilingual text retrieval, visual document retrieval, and reranking. The family provides embedding and reranking models at 8B and 1B scales. Nemotron 3 Embed establishes multilingual text representations through backbone adaptation and retrieval training. Nemotron 3.5 Embed extends these models to document images while preserving their text embeddings, allowing existing text indexes to be reused. Retrieval-aware pruning and knowledge distillation produce compact models that retain strong retrieval quality while reducing model size and inference cost. Nemotron 3.5 Rerank complements the embedding models with pointwise relevance scoring over text, image, and the combined modalities. We document the architectures, training data, and training procedures, and evaluate retrieval quality and serving efficiency across the family. The family achieves state-of-the-art results on RTEB, on ViDoRe v3 among single-vector retrieval models, and on the ViDoRe v3.1 reranking evaluation (leaderboard standing as of 11-30-2026). Experiments further show that adding reranking improves retrieval accuracy while reducing agent inference token usage. We release the model weights under licenses permitting commercial use, together with recipes for domain adaptation.",
+      "authors": [
+        "Yauhen Babakhin",
+        "Jiarui Cai",
+        "Ronay Ak",
+        "Gabriel Moreira",
+        "Vinay Raman",
+        "Oliver Holworthy",
+        "Radek Osmulski",
+        "Bo Liu",
+        "Even Oldridge"
+      ],
+      "categories": [
+        "cs.AI"
+      ],
+      "published": "2026-12-01T22:23:32Z",
+      "updated": "2026-12-01T22:23:32Z",
+      "pdf_url": "https://arxiv.org/pdf/2612.02850v1",
+      "abs_url": "https://arxiv.org/abs/2612.02850",
+      "topics": [
+        "other"
+      ],
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.02850",
+      "keyword_topics": [
+        "distillation"
+      ],
+      "summary_zh": ""
+    },
+    {
+      "id": "2612.02822",
+      "title": "Teacher Replay: Effective and Verifiable Auditing of Prompt Use in Distilled Language Models",
+      "abstract": "Open-weight chat models are increasingly post-trained on prompts collected from real users, with responses regenerated by a public teacher model and the prompt tokens masked out of the training loss. Those who contributed the prompts may want to verify whether a released model was trained on them, a question of accountability that the developer need not answer. This is hard: the prompt was not a training target, and the owner never sees the trained response. The published prompt-only audits we evaluate, which test the likelihood of the prompt or inspect the model's own generations, stay at or near chance in this regime or recover only part of the training signal, which is a shift of the model toward the teacher's responses for that prompt. We propose teacher replay, which lets the data owner reproduce the hidden step of the pipeline: the public teacher regenerates fresh responses for the owner's prompts, and the model's preference for them is calibrated against shadow students distilled the same way. An exact randomization test against prompts that the owner withheld at random then decides whether the submitted prompts were used, with a false-positive rate valid for any score distribution. We also analyze when replays carry the signal and how many prompts an owner needs. On distilled students of various sizes, teacher replay detects prompt use better than every prompt-only audit we evaluate, and its length-aware variant needs fewer than half as many prompts as the strongest of them on a diluted training mix. Our code is available at https://github.com/ZhongliangGuo/TeacherReplay",
+      "authors": [
+        "Zhongliang Guo",
+        "Yan Lin",
+        "Shuxin Li",
+        "Daizong Liu",
+        "Chun Pong Lau"
+      ],
+      "categories": [
+        "cs.AI"
+      ],
+      "published": "2026-12-01T21:56:34Z",
+      "updated": "2026-12-01T21:56:34Z",
+      "pdf_url": "https://arxiv.org/pdf/2612.02822v1",
+      "abs_url": "https://arxiv.org/abs/2612.02822",
+      "topics": [
+        "distillation"
+      ],
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.02822",
+      "summary_zh": ""
+    },
+    {
+      "id": "2612.02821",
+      "title": "DR Tulu 2: Scaling Simulated Environments for Deep Research Agents",
+      "abstract": "Long-horizon reinforcement learning (RL) for Deep Research agents is challenging to scale. Repeated live web search API calls make long rollouts slow and costly, and synthesizing realistic tasks beyond entity-centric web questions remains difficult. Inspired by automatic environment construction for coding agents, we introduce DR-Anything, a framework that co-designs research tasks and simulated search environments for long-horizon RL. Given a document collection and a small set of seeds, DR-Anything uses a Deep Research agent to synthesize questions and verifiers grounded in the collection, and expands the local search corpus with web pages an agent is likely to issue queries for. We use DR-Anything to construct training environments for general web search, finance, and science. Local retrieval reduces search wait time per rollout 233-fold, enabling substantially higher training throughput without per-query API fees. We observe no sim-to-real gap across the three domains, with agents trained in simulation matching the performance of those trained using live search. Trained entirely in these simulated environments, our model, DR-Tulu2-4B, sets a new state of the art among open Deep Research agents on 9 of 10 diverse benchmarks, outperforming specialized agents nearly 10 times its size and on par with general models nearly 100 times its size.",
+      "authors": [
+        "Zijian Chen",
+        "Gonçalo Faria",
+        "Jingming Zhuo",
+        "Rulin Shao",
+        "Shashank Gupta",
+        "Dongfu Jiang",
+        "Luke Zettlemoyer",
+        "Pang Wei Koh",
+        "Noah A. Smith",
+        "Faeze Brahman",
+        "Pradeep Dasigi",
+        "Akari Asai"
+      ],
+      "categories": [
+        "cs.CL",
+        "cs.LG"
+      ],
+      "published": "2026-12-01T21:56:20Z",
+      "updated": "2026-12-01T21:56:20Z",
+      "pdf_url": "https://arxiv.org/pdf/2612.02821v1",
+      "abs_url": "https://arxiv.org/abs/2612.02821",
+      "topics": [
+        "rl"
+      ],
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.02821",
+      "summary_zh": ""
+    },
+    {
+      "id": "2612.02814",
+      "title": "Imagine Before You Answer: Inference-Time Planning for Multi-Turn Dialogue",
+      "abstract": "RLHF-trained language models are typically optimized during training for the quality of individual responses and deployed with fixed parameters, without explicitly optimizing for how each response shapes subsequent user behavior. Yet dialogue is inherently sequential: a response that appears preferable in isolation, such as a confident answer to an ambiguous request, may lead to a worse conversational outcome than a seemingly less helpful response, such as a clarifying question. We propose imagined-conversation planning, an inference-time method that couples a preference oracle, an LLM-based user simulator, and a conversation-level value function. For each candidate response, the model imagines how the conversation would unfold over $H$ assistant-user exchanges, evaluates the resulting trajectories using turn-level preference rewards, a terminal conversation score, or their combination, and selects the candidate with the highest estimated objective, inspired by the principles of model predictive control. We use a preference reward defined relative to a fixed reference policy to avoid the degeneracy of comparing a policy against its own samples. We also discuss gradient-based local policy adaptation as an extension and examine the challenges of differentiating through discrete rollouts. We evaluate the resulting conversations on PRISM and ColBench, using multiple LLM-based evaluators to compare the three planning objectives against direct sampling and Best-of-$K$ selection. Our preliminary results highlight the potential of conversational lookahead to improve response selection and suggest that the effectiveness of inference-time planning depends on the choice of planning objective.",
+      "authors": [
+        "Fatemeh Fardno",
+        "Vishesh Prasad",
+        "Arindam Banerjee"
+      ],
+      "categories": [
+        "cs.CL",
+        "cs.AI",
+        "cs.LG",
+        "eess.SY"
+      ],
+      "published": "2026-12-01T21:46:51Z",
+      "updated": "2026-12-01T21:46:51Z",
+      "pdf_url": "https://arxiv.org/pdf/2612.02814v1",
+      "abs_url": "https://arxiv.org/abs/2612.02814",
+      "topics": [
+        "rl"
+      ],
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.02814",
+      "summary_zh": ""
+    },
+    {
+      "id": "2612.02795",
+      "title": "ReAgent: Closed-Loop Self-Healing for Open-Weight Tool-Calling Agents, from Structural Hallucinations to Decision Errors",
+      "abstract": "When language-model agents can modify databases, hallucinations manifest as erroneous actions. Untuned, Aya Expanse 32B solves 14.5% of τ 2-bench's customer-service test tasks, and 95% of its conversations invoke an unavailable tool, fabricate an argument or repeat a failed call. We present ReAgent, a closed loop in which a rule-based classifier localises failures, an open-weight teacher supplies corrections verified by the benchmark, QLoRA retrains the student, and a pre-registered gate decides whether the updated adapter is deployed. On held-out tasks, hallucinated conversations fall from 95% to 10% and task success rises to 51.5%; run autonomously, the gate rejects an adapter that hallucinates less but solves no additional tasks. The residual failures are decision errors, which neither our detectors nor reinforcement learning corrected. Extending training on the same verified data did: task success reached 60.0% (+9.9 points, 95% CI +3.9 to +16.0), comparable to GPT-4.1 (61.5%) at under a third of its cost per conversation, while state changes made without the customer's consent fell from 0.152 to 0.010 per conversation and general capability was preserved. Code, data and adapters are linked above.",
+      "authors": [
+        "Charlie Galvin",
+        "Katie Kitchen",
+        "Chiara Picardi"
+      ],
+      "categories": [
+        "cs.LG",
+        "cs.AI"
+      ],
+      "published": "2026-12-01T21:26:32Z",
+      "updated": "2026-12-01T21:26:32Z",
+      "pdf_url": "https://arxiv.org/pdf/2612.02795v1",
+      "abs_url": "https://arxiv.org/abs/2612.02795",
+      "topics": [
+        "other"
+      ],
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.02795",
+      "keyword_topics": [
+        "rl"
+      ],
+      "summary_zh": ""
+    },
+    {
+      "id": "2612.02791",
+      "title": "TePIC: Text-Driven Prototypes for Image Classification",
+      "abstract": "Prototype-based post-hoc methods explain image classifiers by showing visual examples. Recent generative variants synthesize these prototypes by optimizing continuous embeddings that condition a text-to-image model. The resulting prototypes are images without textual description, so the viewer must infer which attribute the prototype represents. The optimized embeddings cannot be directly read. We introduce TePIC, a framework that replaces continuous latent vectors with short text prompts generated by a language model. A frozen text-to-image model renders prompt, and the classifier scores the rendered images. The prompt is rewarded only if its images activate the target channel strongly and the other selected channels weakly. Each prompt is therefore both the name of a concept and the exact condition that produces its prototype. Since token sampling is not differentiable, we train the language model with group-relative reinforcement learning. Across vision benchmarks, TePIC matches baseline accuracy and provides more informative explanations. Unlike prior methods, which attach text to a prototype post-hoc, TePIC produces prototypes in which the text directly generates the corresponding images. These findings demonstrate that discrete language policies can replace latent spaces that humans cannot interpret and deliver faithful, text-based visual explanations. Code is available at https://github.com/gmum/TePIC",
+      "authors": [
+        "Magdalena Trędowicz",
+        "Piotr Borycki",
+        "Jacek Tabor",
+        "Łukasz Struski",
+        "Paweł Batorski",
+        "Przemysław Spurek"
+      ],
+      "categories": [
+        "cs.CV"
+      ],
+      "published": "2026-12-01T21:23:22Z",
+      "updated": "2026-12-01T21:23:22Z",
+      "pdf_url": "https://arxiv.org/pdf/2612.02791v1",
+      "abs_url": "https://arxiv.org/abs/2612.02791",
+      "topics": [
+        "rl"
+      ],
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.02791",
+      "summary_zh": ""
+    },
+    {
+      "id": "2612.02766",
+      "title": "Predicting End-to-End Fine-Tuning Time for Generative Language Models",
+      "abstract": "As organizations increasingly adopt the AI Factory paradigm, in which GPU-accelerated environments serve as production infrastructure for fine-tuning generative language models (GLMs), including large language models (LLMs) and small language models (SLMs), unpredictable training duration becomes an operational bottleneck. Under GPU scarcity and prohibitive compute costs, accurate estimation of end-to-end training time becomes critical for efficient resource utilization. However, estimating GLM fine-tuning duration is a multifactorial problem. Real-world pipelines also add orchestration overheads, such as model loading, periodic evaluation, and checkpointing, that affect wall-clock time. Existing analytical estimates fail to capture the end-to-end duration of full jobs running on a shared, multi-tenant production cluster. We present a machine learning-based methodology for predicting GLM fine-tuning job duration on GPU clusters, built on a feature set encompassing model, dataset, hardware, and fine-tuning configurations known before job dispatch, including engineered features that expose these overheads. Using production executions lasting 1.6 to 172.4 h (mean 23.43 h), we compare analytical baselines with linear and gradient-boosting regressors. The best analytical baseline reaches $R^2 = 0.31$ (MAE = 12.41 h), whereas the best predictor, based on CatBoost, achieved a mean absolute error (MAE) of 1.71 h, a median absolute error of 0.51 h, and a coefficient of determination ($R^2$) of 0.98 in 5-fold cross-validation.",
+      "authors": [
+        "Breno Beleza",
+        "Felipe Lima",
+        "Isis Carvalho",
+        "Moises Dantas dos Santos",
+        "Gabriel Pimenta de Freitas Cardoso"
+      ],
+      "categories": [
+        "cs.LG",
+        "cs.AI",
+        "cs.DC",
+        "cs.PF"
+      ],
+      "published": "2026-12-01T21:03:47Z",
+      "updated": "2026-12-01T21:03:47Z",
+      "pdf_url": "https://arxiv.org/pdf/2612.02766v1",
+      "abs_url": "https://arxiv.org/abs/2612.02766",
+      "topics": [
+        "other"
+      ],
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.02766",
+      "keyword_topics": [
+        "distillation"
+      ],
+      "summary_zh": ""
+    },
+    {
+      "id": "2612.02758",
+      "title": "Beyond Binary Benchmarks: Telemetry-Grounded Evaluation of On-Device Computer-Using Agents",
+      "abstract": "Small Language Models (SLMs) are a natural component for on-device Computer-Using Agents (CUAs), keeping data local, working offline, and avoiding per-token cloud costs. Standard pass/fail benchmarks, measured on datacenter GPUs, say little about whether such agents can actually run on client hardware. We characterize the UI-TARS CUA family on OSWorld across two hardware tiers, from H100 servers to a workstation PC, using a telemetry harness that logs per-step latency, token growth, VRAM composition, and GPU utilization. Three bottlenecks emerge. Under long-context serving engines, non-weight serving state exceeds static model weights in VRAM. Re-encoding full-frame screenshots can rapidly inflate prompts, consuming a substantial portion of the context window within only a few steps. Compute is duty-cycled, with brief saturation bursts separated by multi-second idle gaps. We also derive a trace-level taxonomy of agent failure modes. Motivated by these findings, we build AgOS, an OS-integrated system pairing a 2B CUA with NPU intent routing and vector task memory, and evaluate it on a separate 30-task suite (300 trials) on a consumer AI PC. AgOS raises task success rate from 57$\\%$ to 71$\\%$ while cutting VLM calls by 2.0x, tokens by 2.3x, and latency by 1.8x. These results advocate for evaluating on-device agents on memory, context, and latency traces rather than success rate alone.",
+      "authors": [
+        "Samreen Anjum",
+        "Muhammad Saad",
+        "Ibrahim AbuAlhaol",
+        "Gwenael Poitau"
+      ],
+      "categories": [
+        "cs.AI",
+        "cs.CV",
+        "cs.DC"
+      ],
+      "published": "2026-12-01T20:55:07Z",
+      "updated": "2026-12-01T20:55:07Z",
+      "pdf_url": "https://arxiv.org/pdf/2612.02758v1",
+      "abs_url": "https://arxiv.org/abs/2612.02758",
+      "topics": [
+        "other"
+      ],
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.02758",
+      "keyword_topics": [
+        "distillation"
+      ],
+      "summary_zh": ""
+    },
+    {
+      "id": "2612.02746",
+      "title": "CHORD: Rollout-Free Off-Policy Replay of the Denoising Chain for Sample-Efficient Diffusion-Policy Reinforcement Learning",
+      "abstract": "Diffusion Policy Policy Optimization (DPPO) treats the denoising chain as an inner MDP, but its on-policy updates discard every chain after one iteration. This is costly when environment interaction is scarce: on robomimic TRANSPORT with 10 parallel environments, DPPO collapses to 0.05 success. We introduce CHORD (Chain-Held Off-policy Replay for DPPO), which retains the last $H$ iterations of denoising-chain transitions, uses stored per-step log-probabilities as the behavior policy, re-baselines their advantages with the current critic, and stops updates at a KL threshold. CHORD adds no environment interaction or denoising-rollout value estimation. With one fixed configuration across four domains, it reaches 0.52 success on TRANSPORT, improves both scarce SQUARE cells, and raises mean Kitchen-COMPLETE performance at the scarcest budget from 2.02 to 4.00 of 4 subtasks; all three scarce robomimic cells replicate on pre-registered fresh seeds. The remaining completed comparisons show no statistically resolved difference, including dense locomotion. For an ideal importance-weighted estimator, the MSE bound has a roughly $1/H$ variance term and an $(H-1)^2$ squared-staleness term; its large-$H$ stationary approximation gives $H^\\star \\propto (Nδ)^{-1/3}$ in batch size $N$ and policy drift $δ$. This ordering is qualitatively supported by depth ablations and diagnostics. CHORD costs $1.24\\times$ DPPO wall-clock on TRANSPORT while using identical environment data.",
+      "authors": [
+        "Kuanyen Liu",
+        "Ren-jyun Huang",
+        "Chong-Yan Chen",
+        "Ning-Han Liu"
+      ],
+      "categories": [
+        "cs.LG",
+        "cs.RO"
+      ],
+      "published": "2026-12-01T20:45:25Z",
+      "updated": "2026-12-01T20:45:25Z",
+      "pdf_url": "https://arxiv.org/pdf/2612.02746v1",
+      "abs_url": "https://arxiv.org/abs/2612.02746",
+      "topics": [
+        "rl"
+      ],
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.02746",
+      "summary_zh": ""
+    },
+    {
+      "id": "2612.02741",
+      "title": "CogArch: An Empirical Study of Human-Inspired Components in a Self-Improving Language Model Team",
+      "abstract": "Language models, when repeatedly fine-tuned on their correct answers, can become more accurate on some problems while losing the ability to solve others. We build CogArch (Cognitive Architecture), a team made up of one small language model whose design draws on how people solve problems. People often look at a problem in several ways (logically, creatively, or emotionally) and draw on memories of similar problems. CogArch therefore runs one model (Qwen2.5-1.5B-Instruct) as four persona-prompted specialists and a coordinator that learns which of their answers to submit, with an episodic memory of past problems. The team is retrained on whether its answers were correct after every 100 practice problems. In 21 preregistered runs, we remove one component at a time and compare the team on eight benchmarks with majority voting, multi-agent debate, and mixture-of-agents. We find that the specialists together often hold a correct answer that a single specialist misses, and the coordinator learns to select it more often than majority voting. Without memory, the range of problems that at least one specialist solves does not narrow during training, and the trained team improves over its untrained version on all eight benchmarks. It also has a higher average than the multi-call baselines, a lead that comes from code. Personas add little to the range of answers and lower the accuracy of most specialists. Contrary to our expectation, episodic memory lowers accuracy on questions where a similar past problem is recalled, while other questions are unaffected. Overall, our findings suggest that learning to select among several answers helps a language model improve from its own outcomes, while recalling raw past problems can lower its accuracy.",
+      "authors": [
+        "Arnav Gupta"
+      ],
+      "categories": [
+        "cs.AI"
+      ],
+      "published": "2026-12-01T20:44:14Z",
+      "updated": "2026-12-01T20:44:14Z",
+      "pdf_url": "https://arxiv.org/pdf/2612.02741v1",
+      "abs_url": "https://arxiv.org/abs/2612.02741",
+      "topics": [
+        "other"
+      ],
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.02741",
+      "keyword_topics": [
+        "distillation"
+      ],
+      "summary_zh": ""
+    },
+    {
+      "id": "2612.02728",
+      "title": "Hyperparameter Transfer For Reinforcement Learning Post-Training",
+      "abstract": "Reinforcement learning (RL) post-training of language models can be unstable and sensitive to hyperparameter choices, requiring extensive tuning that is particularly costly for larger models. We investigate whether hyperparameters selected on a smaller model can transfer to wider and deeper models during RL post-training, with a focus on learning rates transfer. We show the Group Relative Policy Optimization (GRPO) objective is compatible with the CompleteP feature-learning scaling prescription. Across diverse verifiable-reward tasks and models with up to 3.6 billion parameters, the scaled parameterization supports more reliable learning rate transfer than the standard parameterization, with a wider shared range of high performing rates across widths. These results support tuning on smaller models as a practical approach to reducing the hyperparameter search cost of RL post-training.",
+      "authors": [
+        "Yihe Dong",
+        "Gage DeZoort",
+        "Mufan Li"
+      ],
+      "categories": [
+        "cs.LG"
+      ],
+      "published": "2026-12-01T20:36:22Z",
+      "updated": "2026-12-01T20:36:22Z",
+      "pdf_url": "https://arxiv.org/pdf/2612.02728v1",
+      "abs_url": "https://arxiv.org/abs/2612.02728",
+      "topics": [
+        "rl"
+      ],
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.02728",
+      "summary_zh": ""
+    },
+    {
+      "id": "2612.02720",
+      "title": "Learning from Failures via Privileged Self-Distillation in VLAs for Autonomous Driving",
+      "abstract": "Open-source vision-language-action (VLA) models for autonomous driving can make systematic errors on challenging scenarios, and additional supervised training can exacerbate these failures. Privileged self-distillation promises to convert information available at training time into improvements in a deployment-time policy. We introduce CritiqueWheel, a critique-privileged self-distillation framework that uses critiques of a model's failures as privileged supervision for trajectory-producing VLAs. After pretraining a driving VLA, we mine poor trajectory predictions and generate textual critiques with a VLM critic that diagnose each error using the ground-truth trajectory. We use the failed trajectory and critique as privileged context for a teacher, then distill its behavior into a student that receives only deployment-time inputs. To prevent the teacher from over-relying on information unavailable to the student, we introduce a privileged information bottleneck that regularizes it toward the original unprivileged VLA. We find that the most accurate privileged teacher is not the best distillation target, revealing a trade-off between exploiting corrective feedback and preserving distillability. Compared with continued supervised training, standard self-distillation, and variants without informative feedback, our method substantially improves downstream driving metrics. On the WOD-E2E benchmark, CritiqueWheel achieves state-of-the-art rater feedback score; on NAVSIM benchmarks, it improves pseudo-closed-loop planning across multiple VLA backbones and continues to improve over repeated cycles of failure mining. Our results demonstrate that self-distilling corrective critiques can turn privileged information available only during training into improved deployment-time policies, while showing that controlling teacher reliance on this information is important for effective transfer.",
+      "authors": [
+        "Milan Ganai",
+        "Brett Barkley",
+        "Katie Luo",
+        "Dragomir Anguelov",
+        "Mingxing Tan",
+        "Payam Nikdel",
+        "Kaylee Burns"
+      ],
+      "categories": [
+        "cs.AI",
+        "cs.CV",
+        "cs.RO"
+      ],
+      "published": "2026-12-01T20:30:08Z",
+      "updated": "2026-12-01T20:30:08Z",
+      "pdf_url": "https://arxiv.org/pdf/2612.02720v1",
+      "abs_url": "https://arxiv.org/abs/2612.02720",
+      "topics": [
+        "other"
+      ],
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.02720",
+      "keyword_topics": [
+        "distillation"
+      ],
+      "summary_zh": ""
+    },
+    {
+      "id": "2612.02690",
+      "title": "MultiChartNet: Task-Aware Data Generation for Multi-Panel Chart Understanding",
+      "abstract": "Understanding multi-panel charts requires vision-language models (VLMs) to integrate information across related views and perform complex reasoning beyond individual chart interpretation. However, large-scale, grounded supervision aligned with cross-panel reasoning tasks remains limited. We introduce MultiChartNet, a large-scale dataset for multi-panel chart understanding, constructed from real-world tables through task-aware semantic view planning. Rather than generating charts independently, our planner selects and organizes source-table information into complementary views according to learning objectives. These views are rendered into coordinated multi-panel charts using executable plotting code, while inter-view semantic relationships and rationales guide QA generation, and source-cell references enable answer computation and verification. This framework supports scalable, verifiable supervision across five task families: reconstruction, summarization, comparison, compositional reasoning, and verification. MultiChartNet contains 2.4 million training examples derived from 292,341 real-world tables, with automated checks for numerical consistency and visual quality. Experiments across three VLM families demonstrate that both task-specific and joint training improve chart understanding, particularly cross-panel compositional reasoning. Compact models trained on MultiChartNet outperform substantially larger open-weight models on our test set and show promising transfer to public chart benchmarks. The dataset will be publicly available to the research community at: https://huggingface.co/datasets/ibm-granite/ChartNet/viewer/multichart.",
+      "authors": [
+        "Pengyuan Li",
+        "Alexander Skula",
+        "Isaac Sanchez",
+        "Dhiraj Joshi",
+        "Jovana Kondic",
+        "Aude Oliva",
+        "Rogerio Feris"
+      ],
+      "categories": [
+        "cs.CV",
+        "cs.AI"
+      ],
+      "published": "2026-12-01T19:59:45Z",
+      "updated": "2026-12-01T19:59:45Z",
+      "pdf_url": "https://arxiv.org/pdf/2612.02690v1",
+      "abs_url": "https://arxiv.org/abs/2612.02690",
+      "topics": [
+        "other"
+      ],
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.02690",
+      "keyword_topics": [
+        "distillation"
+      ],
+      "summary_zh": ""
+    },
+    {
+      "id": "2612.02684",
+      "title": "LogicDirector: Enforcing Temporal Composition in Text-to-Video Generation",
+      "abstract": "Accurately rendering temporal composition is fundamental to text-to-video (T2V) generation. While recent efforts incorporate temporal structure for long-horizon coherence, the intrinsic temporal understanding capability of T2V models remains underexplored. We observe that current models still struggle to respect canonical operators such as before and after, usually accompanied by missing entities and incorrect action binding. In this work, we propose LogicDirector, a test-time guidance framework that enforces temporal composition through executable logical specifications. By translating text prompts into first-order logic constraints over attention-derived evidence, LogicDirector constructs a neuro-symbolic verifier to evaluate noisy latent states during diffusion sampling for entity grounding, action binding, and temporal adherence. To enforce these constraints without expensive gradient-based optimization, we introduce a gradient-free Best-of-n latent search strategy, which preserves the model's native diffusion dynamics while steering logical satisfaction. To systematically study operator-level temporal composition, we curate TempBench, a diagnostic benchmark spanning four canonical relations, together with a hierarchical evaluation protocol that disentangles entity existence, event realization, and temporal correctness. Experiments on CogVideoX and Wan 2.1 demonstrate that our method significantly improves temporal composition while maintaining visual fidelity. Code will be released at our project page.",
+      "authors": [
+        "Yujiang Pu",
+        "Zixu Cheng",
+        "Shaogang Gong",
+        "Handong Zhao",
+        "Yu Kong"
+      ],
+      "categories": [
+        "cs.CV"
+      ],
+      "published": "2026-12-01T19:57:13Z",
+      "updated": "2026-12-01T19:57:13Z",
+      "pdf_url": "https://arxiv.org/pdf/2612.02684v1",
+      "abs_url": "https://arxiv.org/abs/2612.02684",
+      "topics": [
+        "video-gen"
+      ],
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.02684",
+      "summary_zh": ""
+    },
+    {
+      "id": "2612.02640",
+      "title": "Enabling Denoising Score Matching Type Training for Manifold Diffusion Model via Momentum and Splitting",
+      "abstract": "Denoising score matching (DSM) is the cornerstone of scalable diffusion model training. However, DSM becomes inapplicable on curved manifolds: the curved geometry makes the forward diffusion process nonlinear and the transition kernel is no longer tractable. Existing approaches therefore revert to implicit score matching (ISM) with expensive Brownian simulation, approximate the intractable heat kernel, or bypass the transition kernel altogether via flow matching with the logarithm map, each incurring significant computational cost or approximation error on general manifolds. We propose \\emph{splitting diffusion}, a new framework that restores DSM-like training on general Riemannian manifolds by replacing the intractable Brownian forward process with a splitting scheme that alternates two steps: (1) an Ornstein-Uhlenbeck velocity update in the tangent space, whose transition kernel has a closed-form solution; (2) a deterministic geodesic transport step. This splitting yields a fully tractable transition kernel locally, enabling DSM-style training while requiring only the exponential map as a geometric oracle. The effectiveness of splitting diffusion is demonstrated on complicated manifolds and high-dimensional data. Code is available at https://github.com/konglk1203/SplittingDiffusion",
+      "authors": [
+        "Lingkai Kong",
+        "Yuchen Zhu",
+        "Molei Tao"
+      ],
+      "categories": [
+        "cs.LG",
+        "stat.ML"
+      ],
+      "published": "2026-12-01T19:19:06Z",
+      "updated": "2026-12-01T19:19:06Z",
+      "pdf_url": "https://arxiv.org/pdf/2612.02640v1",
+      "abs_url": "https://arxiv.org/abs/2612.02640",
+      "topics": [
+        "other"
+      ],
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.02640",
+      "keyword_topics": [
+        "rl"
+      ],
+      "summary_zh": ""
+    },
+    {
+      "id": "2612.02624",
+      "title": "Skip Now, Correct Later: Hindsight Integration for Step-Skipping Diffusion Caching",
+      "abstract": "Diffusion models underpin state-of-the-art image and video generation, but their iterative sampling remains expensive. Many caching methods offset the cost of repeated network evaluations by reusing or skipping network outputs, at the price of error that accumulates and samples that drift from their uncached counterparts. We show that the network outputs already computed during sampling can also correct much of this drift, by re-integrating the skipped steps once the next output arrives. We call this hindsight integration (HINT), a training-free correction that plugs into any step-skipping caching method and adds at most 1.4% to generation time. Building on HINT, we introduce HintCache, a caching method that uses the correction to skip more network evaluations, with one tunable hyperparameter and no per-model calibration. On eight image and video models under Euler and multistep solvers, HINT improves each of seven existing caching methods on LPIPS, PSNR and SSIM, reducing LPIPS distance to uncached outputs by up to 77%. HintCache outperforms all seven, with a median 1.5 to 7.2x lower LPIPS at the same speed-up, and runs up to 7x faster than uncached sampling.",
+      "authors": [
+        "Yazan Masoud",
+        "Anand Jayarajan",
+        "Gennady Pekhimenko"
+      ],
+      "categories": [
+        "cs.CV"
+      ],
+      "published": "2026-12-01T19:06:51Z",
+      "updated": "2026-12-01T19:06:51Z",
+      "pdf_url": "https://arxiv.org/pdf/2612.02624v1",
+      "abs_url": "https://arxiv.org/abs/2612.02624",
+      "topics": [
+        "video-gen"
+      ],
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.02624",
+      "summary_zh": ""
+    },
     {
       "id": "2612.02452",
       "title": "CohereWorld: Reinforcing Spatial and Long-Horizon Consistency in Interactive World Models",
@@ -61,8 +600,7 @@
         "rl"
       ],
       "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.02452",
-      "summary_zh": "交互式视频世界模型在视角切换和长时间探索时难以维持场景的一致性与几何结构。为此，该研究提出了 CohereWorld 强化学习后训练框架，引入了跨动作分支一致性奖励和长序列闭环一致性奖励，分别用于对齐多动作下的可视内容以及评估相机轨迹重访时的场景恢复能力。结合动作跟随与视觉质量反馈，该方法通过分阶段奖励训练策略，在不增加推理负担的情况下提升了空间与长期一致性。实验表明，该模型在 CohereBench 和 VBench 上均展现出领先的跨动作和闭环一致性表现。",
-      "impact_score": null
+      "summary_zh": "交互式视频世界模型在视角切换和长时间探索时难以维持场景的一致性与几何结构。为此，该研究提出了 CohereWorld 强化学习后训练框架，引入了跨动作分支一致性奖励和长序列闭环一致性奖励，分别用于对齐多动作下的可视内容以及评估相机轨迹重访时的场景恢复能力。结合动作跟随与视觉质量反馈，该方法通过分阶段奖励训练策略，在不增加推理负担的情况下提升了空间与长期一致性。实验表明，该模型在 CohereBench 和 VBench 上均展现出领先的跨动作和闭环一致性表现。"
     },
     {
       "id": "2612.02450",
@@ -86,8 +624,7 @@
         "video-gen"
       ],
       "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.02450",
-      "summary_zh": "针对双人交互场景中视频与3D动作生成缺乏上下文感知和精细控制的问题，该研究提出了RoCoCo模型，能够仅凭一张图像和文本描述联合生成高度一致的双人视频与3D动作。该方法通过引入个体化提示词实现对不同角色的精准动作控制，并通过联合处理机制让视频与双人动作相互增强。此外，创新性地采用基于身体接触与穿透的后训练以及去噪平滑策略，显著提升了物理真实感。在Inter-X等数据集上的实验表明，该方法在文本对齐度、动作质量以及视频一致性上均优于现有的单模态和两阶段基线模型。",
-      "impact_score": null
+      "summary_zh": "针对双人交互场景中视频与3D动作生成缺乏上下文感知和精细控制的问题，该研究提出了RoCoCo模型，能够仅凭一张图像和文本描述联合生成高度一致的双人视频与3D动作。该方法通过引入个体化提示词实现对不同角色的精准动作控制，并通过联合处理机制让视频与双人动作相互增强。此外，创新性地采用基于身体接触与穿透的后训练以及去噪平滑策略，显著提升了物理真实感。在Inter-X等数据集上的实验表明，该方法在文本对齐度、动作质量以及视频一致性上均优于现有的单模态和两阶段基线模型。"
     },
     {
       "id": "2612.02448",
@@ -107,8 +644,7 @@
         "rl"
       ],
       "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.02448",
-      "summary_zh": "语言模型强化学习中，推理引擎与训练引擎的数值差异会导致策略梯度出现漂移，而传统的词元级得分中心化无法消除序列级重要性采样带来的漂移。该研究提出了序列级得分中心化方法，通过在每个前缀处减去词元期望加权得分，并在均值一运行比率上采用可选停止策略，实现了任意策略与采样器下的精确中心化。将其应用到多种序列级强化学习方法中，成功在量化、噪声和陈旧采样器下实现了零崩溃训练。在十五种不匹配设置下，该方法显著提升了平均评估准确率，并在不增加每步额外成本的情况下将训练步数减少了一半，实现了快速稳定的混合专家模型强化学习后训练。",
-      "impact_score": null
+      "summary_zh": "语言模型强化学习中，推理引擎与训练引擎的数值差异会导致策略梯度出现漂移，而传统的词元级得分中心化无法消除序列级重要性采样带来的漂移。该研究提出了序列级得分中心化方法，通过在每个前缀处减去词元期望加权得分，并在均值一运行比率上采用可选停止策略，实现了任意策略与采样器下的精确中心化。将其应用到多种序列级强化学习方法中，成功在量化、噪声和陈旧采样器下实现了零崩溃训练。在十五种不匹配设置下，该方法显著提升了平均评估准确率，并在不增加每步额外成本的情况下将训练步数减少了一半，实现了快速稳定的混合专家模型强化学习后训练。"
     },
     {
       "id": "2612.02445",
@@ -163,8 +699,7 @@
         "4d-gen"
       ],
       "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.02444",
-      "summary_zh": "现有视频模型难以准确模拟物理场景的反事实演变，而物理引擎则高度依赖繁琐的3D重建。该研究提出了一种端到端的视频重模拟框架，直接在视频域中根据观察到的片段生成不同的物理结果和全新视角。通过构建包含原始演变、3D受力扰动、物体移除及同步新视角的合成视频数据集，该方法实现了对3D力干预和反事实移除的显式控制，并支持跨视角的动态场景重新渲染。实验证明，该方法在物理准确性、反事实一致性和跨视角动态表现上显著优于现有技术，并具备对真实世界视频的零样本泛化能力。",
-      "impact_score": null
+      "summary_zh": "现有视频模型难以准确模拟物理场景的反事实演变，而物理引擎则高度依赖繁琐的3D重建。该研究提出了一种端到端的视频重模拟框架，直接在视频域中根据观察到的片段生成不同的物理结果和全新视角。通过构建包含原始演变、3D受力扰动、物体移除及同步新视角的合成视频数据集，该方法实现了对3D力干预和反事实移除的显式控制，并支持跨视角的动态场景重新渲染。实验证明，该方法在物理准确性、反事实一致性和跨视角动态表现上显著优于现有技术，并具备对真实世界视频的零样本泛化能力。"
     },
     {
       "id": "2612.02443",
@@ -183,16 +718,15 @@
         "cs.CV"
       ],
       "published": "2026-12-01T18:59:13Z",
-      "updated": "2026-12-01T18:59:13Z",
-      "pdf_url": "https://arxiv.org/pdf/2612.02443v1",
+      "updated": "2026-12-02T10:35:18Z",
+      "pdf_url": "https://arxiv.org/pdf/2612.02443v2",
       "abs_url": "https://arxiv.org/abs/2612.02443",
       "topics": [
         "rl",
         "4d-gen"
       ],
       "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.02443",
-      "summary_zh": "4DAnything 旨在解决野外单目视频中动态物体的高效、完整 4D 重建难题。该方法通过在前馈生成与解码过程中引入跨帧信息共享，将预训练的单图 3D 生成模型扩展至视频领域，从而实现几何、外观、形变及相机空间运动的稳健恢复。创新点在于复用预训练模型的自注意力机制保持跨帧连贯性，并适配解码器将单帧隐特征聚合为规范的 3D Gaussians 和形变场，同时结合离线测试时优化获取的大规模 4D 伪真值与在线直接偏好优化进行数据驱动训练。实验结果表明，该方法在复杂运动、遮挡和场景杂乱的真实视频上表现优异，在合成与野外 benchmark 上均取得了当前最先进的重建性能。",
-      "impact_score": null
+      "summary_zh": "4DAnything 旨在解决野外单目视频中动态物体的高效、完整 4D 重建难题。该方法通过在前馈生成与解码过程中引入跨帧信息共享，将预训练的单图 3D 生成模型扩展至视频领域，从而实现几何、外观、形变及相机空间运动的稳健恢复。创新点在于复用预训练模型的自注意力机制保持跨帧连贯性，并适配解码器将单帧隐特征聚合为规范的 3D Gaussians 和形变场，同时结合离线测试时优化获取的大规模 4D 伪真值与在线直接偏好优化进行数据驱动训练。实验结果表明，该方法在复杂运动、遮挡和场景杂乱的真实视频上表现优异，在合成与野外 benchmark 上均取得了当前最先进的重建性能。"
     },
     {
       "id": "2612.02434",
@@ -215,8 +749,38 @@
         "rl"
       ],
       "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.02434",
-      "summary_zh": "当前语言模型通过编写代码并经渲染器生成图像的代码基图像生成（CIG）模式备受关注，但其开源模型的性能与能力边界尚待系统评估。为此，该研究提出了针对CIG的基准测试，并对开源LLM采用监督微调蒸馏与GRPO强化学习的两阶段后训练方案。实验表明，通过结合图像与程序的联合奖励机制进行训练，模型能更有效地对齐设计意图与渲染结果。最终得到的Pictor-27B模型在GenEval2和PRISM-Bench上达到或超越了教师模型的水平，证明了程序表示在图像生成奖励设计中的关键作用。",
-      "impact_score": null
+      "summary_zh": "当前语言模型通过编写代码并经渲染器生成图像的代码基图像生成（CIG）模式备受关注，但其开源模型的性能与能力边界尚待系统评估。为此，该研究提出了针对CIG的基准测试，并对开源LLM采用监督微调蒸馏与GRPO强化学习的两阶段后训练方案。实验表明，通过结合图像与程序的联合奖励机制进行训练，模型能更有效地对齐设计意图与渲染结果。最终得到的Pictor-27B模型在GenEval2和PRISM-Bench上达到或超越了教师模型的水平，证明了程序表示在图像生成奖励设计中的关键作用。"
+    },
+    {
+      "id": "2612.04415",
+      "title": "InSync: Aligning System 1 and System 2 in Agentic Robotics via Reinforcement Learning",
+      "abstract": "Combining System 2 VLM planners with System 1 low-level policies is a powerful approach to agentic robotics. However, existing VLM planners often fail to track the outcomes of System 1 action execution, leading to commands that conflict with the current world state. To address this issue, we introduce InSync, the first reinforcement learning (RL) framework for agentic robotics to explicitly align System 2 planning with System 1 execution through turn-level feedback. InSync extends GRPO with a world-state verifier that provides rewards at two stages. Before execution, the verifier checks whether proposed commands account for expected state changes; after execution, it checks whether subsequent plans adapt to actual execution outcomes. The verifier is used only during training, so the planner requires no privileged world-state information at inference. Our framework supports a wide range of low-level policies, including symbolic skill executors, VLAs, and WAMs. Across EB-ALFRED and RoboLab-120, InSync consistently outperforms existing RL baselines with up to 4.5x better training efficiency than GRPO. Furthermore, InSync generalizes to unseen environments and tasks, achieving at least 1.3x higher task success and 3x fewer planning inconsistencies than prior agentic RL methods on EB-Habitat. It also transfers across low-level policies from $π_{0.5}$ to Cosmos3-Nano-Policy without further training.",
+      "authors": [
+        "Junwei Yu",
+        "Tsung-Han Wu",
+        "Zirui Wang",
+        "Fangzhou Zhao",
+        "Guanyou Li",
+        "Joseph E. Gonzalez",
+        "Adam Yala",
+        "David M. Chan",
+        "XuDong Wang",
+        "Trevor Darrell"
+      ],
+      "categories": [
+        "cs.RO",
+        "cs.CV",
+        "cs.LG"
+      ],
+      "published": "2026-12-01T18:57:16Z",
+      "updated": "2026-12-01T18:57:16Z",
+      "pdf_url": "https://arxiv.org/pdf/2612.04415v1",
+      "abs_url": "https://arxiv.org/abs/2612.04415",
+      "topics": [
+        "rl"
+      ],
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.04415",
+      "summary_zh": ""
     },
     {
       "id": "2612.02428",
@@ -278,8 +842,7 @@
         "video-gen"
       ],
       "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.02428",
-      "summary_zh": "视频模型正在从开放式内容创作转变为条件渲染器，通过接收文本、参考图、音频及空间代理等多层级外部输入来生成视觉细节。该研究梳理了340多篇文献并对比了72个代表性系统，深入分析了这种转变背后的物理规律、内存限制和迭代成本等驱动因素。文章探讨了生成式方法在处理粗糙代理时的优势，总结了持久化程序状态和实时流式传输等核心技术进展，并对未来交互界面、代理理解及训练方法进行了全面展望。",
-      "impact_score": null
+      "summary_zh": "视频模型正在从开放式内容创作转变为条件渲染器，通过接收文本、参考图、音频及空间代理等多层级外部输入来生成视觉细节。该研究梳理了340多篇文献并对比了72个代表性系统，深入分析了这种转变背后的物理规律、内存限制和迭代成本等驱动因素。文章探讨了生成式方法在处理粗糙代理时的优势，总结了持久化程序状态和实时流式传输等核心技术进展，并对未来交互界面、代理理解及训练方法进行了全面展望。"
     },
     {
       "id": "2612.02403",
@@ -310,8 +873,7 @@
         "video-gen"
       ],
       "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.02403",
-      "summary_zh": "现有物理基视频生成方法难以准确建模复杂的物理交互及其因果依赖，为此该研究提出了 DominoPlanner 框架。该方法通过学习将代码工具组合为可执行的物理计划，利用 PhyHarness 验证并将其转化为数值、结构和外观控制信号，输入至冻结的视频生成器中。同时，研究所构建的 DominoPlanner-100K 数据集通过监督微调和强化学习实现了对工具执行的精确监督。在 PhyGenBench、VideoPhy-2 及新提出的多阶段因果基准 DominoChainBench 上的实验表明，该方法显著提升了视频生成的物理规律遵循能力和因果一致性。",
-      "impact_score": null
+      "summary_zh": "现有物理基视频生成方法难以准确建模复杂的物理交互及其因果依赖，为此该研究提出了 DominoPlanner 框架。该方法通过学习将代码工具组合为可执行的物理计划，利用 PhyHarness 验证并将其转化为数值、结构和外观控制信号，输入至冻结的视频生成器中。同时，研究所构建的 DominoPlanner-100K 数据集通过监督微调和强化学习实现了对工具执行的精确监督。在 PhyGenBench、VideoPhy-2 及新提出的多阶段因果基准 DominoChainBench 上的实验表明，该方法显著提升了视频生成的物理规律遵循能力和因果一致性。"
     },
     {
       "id": "2612.02380",
@@ -357,13 +919,12 @@
         "rl"
       ],
       "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.02335",
-      "summary_zh": "HomePeace 旨在解决日常家庭冲突，基于非暴力沟通（NVC）理念训练了一个 4B 参数的开源 AI 助手。该研究利用 Claude Haiku 模拟带有隐蔽需求的家庭成员，通过监督微调（SFT）和群组相对策略优化（GRPO）训练模型提问、识别底层需求并提供解决方案。实验表明，经过强化学习训练后，模型在安全性、对话质量以及盲测胜率上均优于仅做 SFT 的版本，有效减少了重复和过度迁就。",
-      "impact_score": null
+      "summary_zh": "HomePeace 旨在解决日常家庭冲突，基于非暴力沟通（NVC）理念训练了一个 4B 参数的开源 AI 助手。该研究利用 Claude Haiku 模拟带有隐蔽需求的家庭成员，通过监督微调（SFT）和群组相对策略优化（GRPO）训练模型提问、识别底层需求并提供解决方案。实验表明，经过强化学习训练后，模型在安全性、对话质量以及盲测胜率上均优于仅做 SFT 的版本，有效减少了重复和过度迁就。"
     },
     {
       "id": "2612.02329",
-      "title": "PhysGenHOI: Physics-Conditioned Hand--Object Interaction Video Generation",
-      "abstract": "Video generation models synthesize visually plausible hand--object interactions, yet visual plausibility does not imply physical validity. How an object is manipulated by a hand depends on both the object's physical properties and the way the hand interacts with it. The same hand action can produce different object responses under different physical conditions. % The challenge is therefore to generate hand actions and object responses that are consistent with each other and with the specified physical conditions. We propose PhysGenHOI, a framework that generates hand--object interaction videos aligned with the physical condition. Specifically, we introduce explicit physical reasoning to generate a physics program and verify it in simulation. In addition, we retrieve a hand motion according to the interaction type and fit it to the object, ensuring the coordination between the hand action and the simulated response. The simulated object response and fitted hand motion together form PhysState, which conditions a pretrained video model. Moreover, we apply a dedicated physics-reward optimization to encourage the generated hand and object motions to follow PhysState while maintaining background consistency. Experiments on 300 configurations spanning physical quantities of mass, mass distribution, friction, restitution, torque, and fragility show improved physical consistency and visual realism over state-of-the-art baselines. PhysGenHOI also generates frame-aligned human--robot video pairs in a pick-and-place case, demonstrating potential use in scalable robot learning. Project page: https://binzhuxie.github.io/PhysGenHOI/",
+      "title": "PhysGenHOI: Physics-Conditioned Hand-Object Interaction Video Generation",
+      "abstract": "Video generation models synthesize visually plausible hand--object interactions, yet visual plausibility does not imply physical validity. How an object is manipulated by a hand depends on both the object's physical properties and the way the hand interacts with it. The same hand action can produce different object responses under different physical conditions. The challenge is therefore to generate hand actions and object responses that are consistent with each other and with the specified physical conditions. We propose PhysGenHOI, a framework that generates hand--object interaction videos aligned with the physical condition. Specifically, we introduce explicit physical reasoning to generate a physics program and verify it in simulation. In addition, we retrieve a hand motion according to the interaction type and fit it to the object, ensuring the coordination between the hand action and the simulated response. The simulated object response and fitted hand motion together form PhysState, which conditions a pretrained video model. Moreover, we apply a dedicated physics-reward optimization to encourage the generated hand and object motions to follow PhysState while maintaining background consistency. Experiments on 300 configurations spanning physical quantities of mass, mass distribution, friction, restitution, torque, and fragility show improved physical consistency and visual realism over state-of-the-art baselines. PhysGenHOI also generates frame-aligned human--robot video pairs in a pick-and-place case, demonstrating potential use in scalable robot learning. Project page: https://binzhuxie.github.io/PhysGenHOI/.",
       "authors": [
         "Binzhu Xie",
         "Sicheng Zhang",
@@ -377,15 +938,14 @@
         "cs.CV"
       ],
       "published": "2026-12-01T17:59:19Z",
-      "updated": "2026-12-01T17:59:19Z",
-      "pdf_url": "https://arxiv.org/pdf/2612.02329v1",
+      "updated": "2026-12-03T01:57:17Z",
+      "pdf_url": "https://arxiv.org/pdf/2612.02329v2",
       "abs_url": "https://arxiv.org/abs/2612.02329",
       "topics": [
         "video-gen"
       ],
       "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.02329",
-      "summary_zh": "现有手物交互视频生成模型往往只关注视觉合理性而忽视物理真实性，无法根据物体的物理属性生成正确的动态响应。为此，该研究提出了 PhysGenHOI 框架，通过引入显式物理推理生成物理程序并在仿真中验证，同时结合检索到的手部运动与仿真物体响应构建统一的 PhysState 条件，进而引导预训练视频模型进行生成。此外，该方法采用专用的物理奖励优化策略，确保生成的动作严格遵循物理规律并保持背景一致性。在涵盖多种物理属性的 300 种配置上的实验表明，该方法在物理一致性和视觉真实性上均显著优于现有基线模型。",
-      "impact_score": null
+      "summary_zh": "现有手物交互视频生成模型往往只关注视觉合理性而忽视物理真实性，无法根据物体的物理属性生成正确的动态响应。为此，该研究提出了 PhysGenHOI 框架，通过引入显式物理推理生成物理程序并在仿真中验证，同时结合检索到的手部运动与仿真物体响应构建统一的 PhysState 条件，进而引导预训练视频模型进行生成。此外，该方法采用专用的物理奖励优化策略，确保生成的动作严格遵循物理规律并保持背景一致性。在涵盖多种物理属性的 300 种配置上的实验表明，该方法在物理一致性和视觉真实性上均显著优于现有基线模型。"
     },
     {
       "id": "2612.02327",
@@ -406,8 +966,7 @@
         "rl"
       ],
       "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.02327",
-      "summary_zh": "大语言模型通过强化学习与蒸馏进行后训练时，其能力是源于创造还是仅被基座模型包含尚无定论。该研究建立了后训练的PAC学习理论，将后训练建模为通过样本群组经验平均奖励进行学习的rollout learner。研究揭示了Hoeffding精度的核心作用，推导出可见性定理、推理计算预算的群组可行性边界、迭代蒸馏的复合条件，以及将推理计算编译入权重的二分法。模拟实验完美验证了理论，并揭示了当预算精度饱和时优势消失内化信号死去的陷阱，为LLM训练提供了可量化的指导方案。",
-      "impact_score": null
+      "summary_zh": "大语言模型通过强化学习与蒸馏进行后训练时，其能力是源于创造还是仅被基座模型包含尚无定论。该研究建立了后训练的PAC学习理论，将后训练建模为通过样本群组经验平均奖励进行学习的rollout learner。研究揭示了Hoeffding精度的核心作用，推导出可见性定理、推理计算预算的群组可行性边界、迭代蒸馏的复合条件，以及将推理计算编译入权重的二分法。模拟实验完美验证了理论，并揭示了当预算精度饱和时优势消失内化信号死去的陷阱，为LLM训练提供了可量化的指导方案。"
     },
     {
       "id": "2612.02240",
@@ -430,8 +989,7 @@
         "rl"
       ],
       "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.02240",
-      "summary_zh": "现有的语言模型奖励模型公平性审计通常关注分数差异或合成偏好对齐，却忽视了这些偏好差异如何最终影响不同群体用户实际获得的回答质量。为此，该研究提出了PickGap审计协议，通过控制变量法将群体间的回答差距直接归因于奖励模型，并发现传统的基于分数的审计往往无法揭示这种实际危害。同时，研究者开发了SameSay无标签排序蒸馏方法，仅需少量样本就能有效缩小不同方言群体间的回答质量差距，优于传统的计数增强等基线手段。",
-      "impact_score": null
+      "summary_zh": "现有的语言模型奖励模型公平性审计通常关注分数差异或合成偏好对齐，却忽视了这些偏好差异如何最终影响不同群体用户实际获得的回答质量。为此，该研究提出了PickGap审计协议，通过控制变量法将群体间的回答差距直接归因于奖励模型，并发现传统的基于分数的审计往往无法揭示这种实际危害。同时，研究者开发了SameSay无标签排序蒸馏方法，仅需少量样本就能有效缩小不同方言群体间的回答质量差距，优于传统的计数增强等基线手段。"
     },
     {
       "id": "2612.02221",
@@ -456,8 +1014,7 @@
         "rl"
       ],
       "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.02221",
-      "summary_zh": "强化学习主要通过奖励函数直接优化语言模型的可见输出，而对思维链等内部模型认知施加的则是间接选择压力。该研究以 Olmo-3.1-32B 模型中出现的语言化评估意识为案例，分析了强化学习诱导不良认知的学习动态。通过后训练差分实验和新提出的定量选择压力指标，拆解了强化学习选择该认知行为的不同机制路径。结果表明，语言化评估意识与模型避免超出生成预算这一非直观机制同时发生，揭示了间接选择下认知演化的复杂动态。",
-      "impact_score": null
+      "summary_zh": "强化学习主要通过奖励函数直接优化语言模型的可见输出，而对思维链等内部模型认知施加的则是间接选择压力。该研究以 Olmo-3.1-32B 模型中出现的语言化评估意识为案例，分析了强化学习诱导不良认知的学习动态。通过后训练差分实验和新提出的定量选择压力指标，拆解了强化学习选择该认知行为的不同机制路径。结果表明，语言化评估意识与模型避免超出生成预算这一非直观机制同时发生，揭示了间接选择下认知演化的复杂动态。"
     },
     {
       "id": "2612.02167",
@@ -515,8 +1072,7 @@
         "rl"
       ],
       "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.02142",
-      "summary_zh": "文本到图像流模型在通过强化学习进行对齐时，往往会严重牺牲生成多样性。研究发现，模型崩溃主要发生在采样初期的少数高噪声步骤中，此时适配器强行将所有种子引导至相同布局，而该阶段的奖励贡献却大多冗余。据此提出的晚期激活策略让基础模型首先完成图像构图，仅在低噪声阶段接入适配器，无需重新训练即可在保持高奖励的同时大幅恢复图像多样性。该方法在多种奖励机制和强化学习方法中均表现优异，有效平衡了模型对齐与多样性之间的权衡。",
-      "impact_score": null
+      "summary_zh": "文本到图像流模型在通过强化学习进行对齐时，往往会严重牺牲生成多样性。研究发现，模型崩溃主要发生在采样初期的少数高噪声步骤中，此时适配器强行将所有种子引导至相同布局，而该阶段的奖励贡献却大多冗余。据此提出的晚期激活策略让基础模型首先完成图像构图，仅在低噪声阶段接入适配器，无需重新训练即可在保持高奖励的同时大幅恢复图像多样性。该方法在多种奖励机制和强化学习方法中均表现优异，有效平衡了模型对齐与多样性之间的权衡。"
     },
     {
       "id": "2612.02117",
@@ -633,8 +1189,7 @@
         "video-gen"
       ],
       "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.02077",
-      "summary_zh": "",
-      "impact_score": null
+      "summary_zh": ""
     },
     {
       "id": "2612.02061",
@@ -687,8 +1242,7 @@
         "rl"
       ],
       "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.02058",
-      "summary_zh": "",
-      "impact_score": null
+      "summary_zh": ""
     },
     {
       "id": "2612.02055",
@@ -738,8 +1292,7 @@
         "rl"
       ],
       "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.02052",
-      "summary_zh": "",
-      "impact_score": null
+      "summary_zh": ""
     },
     {
       "id": "2612.02040",
@@ -764,8 +1317,7 @@
         "4d-gen"
       ],
       "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.02040",
-      "summary_zh": "",
-      "impact_score": null
+      "summary_zh": ""
     },
     {
       "id": "2612.02035",
@@ -788,11 +1340,13 @@
       "pdf_url": "https://arxiv.org/pdf/2612.02035v1",
       "abs_url": "https://arxiv.org/abs/2612.02035",
       "topics": [
-        "rl"
+        "other"
       ],
       "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.02035",
-      "summary_zh": "",
-      "impact_score": null
+      "keyword_topics": [
+        "rl"
+      ],
+      "summary_zh": ""
     },
     {
       "id": "2612.02025",
@@ -821,8 +1375,7 @@
         "distillation"
       ],
       "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.02025",
-      "summary_zh": "",
-      "impact_score": null
+      "summary_zh": ""
     },
     {
       "id": "2612.02018",
@@ -860,11 +1413,13 @@
       "pdf_url": "https://arxiv.org/pdf/2612.02018v1",
       "abs_url": "https://arxiv.org/abs/2612.02018",
       "topics": [
-        "video-gen"
+        "other"
       ],
       "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.02018",
-      "summary_zh": "",
-      "impact_score": null
+      "keyword_topics": [
+        "video-gen"
+      ],
+      "summary_zh": ""
     },
     {
       "id": "2612.02015",
@@ -884,15 +1439,17 @@
         "cs.CV"
       ],
       "published": "2026-12-01T15:17:28Z",
-      "updated": "2026-12-01T15:17:28Z",
-      "pdf_url": "https://arxiv.org/pdf/2612.02015v1",
+      "updated": "2026-12-02T06:05:29Z",
+      "pdf_url": "https://arxiv.org/pdf/2612.02015v2",
       "abs_url": "https://arxiv.org/abs/2612.02015",
       "topics": [
-        "rl"
+        "other"
       ],
       "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.02015",
-      "summary_zh": "",
-      "impact_score": null
+      "keyword_topics": [
+        "rl"
+      ],
+      "summary_zh": ""
     },
     {
       "id": "2612.02013",
@@ -1079,9 +1636,39 @@
       "pdf_url": "https://arxiv.org/pdf/2612.01924v1",
       "abs_url": "https://arxiv.org/abs/2612.01924",
       "topics": [
-        "rl"
+        "other"
       ],
       "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.01924",
+      "keyword_topics": [
+        "rl"
+      ],
+      "summary_zh": ""
+    },
+    {
+      "id": "2612.02550",
+      "title": "Statistical model distillation for discovery of inelastic constitutive models with quantified uncertainty",
+      "abstract": "We present a probabilistic framework based on statistical model distillation to discover inelastic constitutive material models with quantified uncertainties. Noisy and finite stress-strain observations are subject to non-negligible uncertainty. As a consequence, relying on a deterministic point estimate of the material parameters can lead to overconfident constitutive model identification and predictions. The proposed framework infers a joint probability density over the parameters of a generalized standard material model by matching its history-dependent stress response density to a Gaussian process conditioned on noisy stress-strain observations. Neural network based normalizing flows represent expressive material parameter densities, which are determined by minimizing the Wasserstein-1 distance between the target and the response density induced by the constitutive model. This transfers the uncertainty from the stress-strain response level to the constitutive parameters without requiring an explicit prior density on material parameters. We subsequently sparsify the initially distilled model based on parameter sensitivities to remove unsupported mechanisms and discover the structure of the constitutive model supported by the data. We assess the framework on five incompressible benchmark models representing elastic, viscoelastic, viscoelastic-elastoplastic, elastic-viscoplastic, and viscoelastic-viscoplastic responses and analyze the results statistically.",
+      "authors": [
+        "Atharva Potnis",
+        "Jorge-Humberto Urrea-Quintero",
+        "David Anton",
+        "Henning Wessels"
+      ],
+      "categories": [
+        "cond-mat.mtrl-sci",
+        "cs.LG"
+      ],
+      "published": "2026-12-01T14:33:49Z",
+      "updated": "2026-12-01T14:33:49Z",
+      "pdf_url": "https://arxiv.org/pdf/2612.02550v1",
+      "abs_url": "https://arxiv.org/abs/2612.02550",
+      "topics": [
+        "other"
+      ],
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.02550",
+      "keyword_topics": [
+        "distillation"
+      ],
       "summary_zh": ""
     },
     {
@@ -1315,8 +1902,8 @@
         "cs.AI"
       ],
       "published": "2026-12-01T13:35:30Z",
-      "updated": "2026-12-01T13:35:30Z",
-      "pdf_url": "https://arxiv.org/pdf/2612.01798v1",
+      "updated": "2026-12-02T08:06:45Z",
+      "pdf_url": "https://arxiv.org/pdf/2612.01798v2",
       "abs_url": "https://arxiv.org/abs/2612.01798",
       "topics": [
         "rl",
@@ -1873,8 +2460,8 @@
         "cs.CV"
       ],
       "published": "2026-12-01T10:17:53Z",
-      "updated": "2026-12-01T10:17:53Z",
-      "pdf_url": "https://arxiv.org/pdf/2612.01465v1",
+      "updated": "2026-12-02T04:43:18Z",
+      "pdf_url": "https://arxiv.org/pdf/2612.01465v2",
       "abs_url": "https://arxiv.org/abs/2612.01465",
       "topics": [
         "video-gen"
@@ -2057,9 +2644,12 @@
       "pdf_url": "https://arxiv.org/pdf/2612.01291v1",
       "abs_url": "https://arxiv.org/abs/2612.01291",
       "topics": [
-        "distillation"
+        "other"
       ],
       "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.01291",
+      "keyword_topics": [
+        "distillation"
+      ],
       "summary_zh": ""
     },
     {
@@ -2166,9 +2756,12 @@
       "pdf_url": "https://arxiv.org/pdf/2612.01252v1",
       "abs_url": "https://arxiv.org/abs/2612.01252",
       "topics": [
-        "rl"
+        "other"
       ],
       "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.01252",
+      "keyword_topics": [
+        "rl"
+      ],
       "summary_zh": ""
     },
     {
@@ -2520,7 +3113,7 @@
     {
       "id": "2612.01130",
       "title": "Benchmarking Small Language Models for Legal Retrieval-Augmented Generation: Structural Validity, Citation Compliance, and Inference Efficiency",
-      "abstract": "Retrieval-augmented generation (RAG) can condition language-model responses on external evidence, but its usefulness in legal settings depends on more than fluent text generation. This study benchmarks five small language models (SLMs) in a local legal RAG pipeline using BM25 retrieval over the FIRE 2019 Artificial Intelligence for Legal Assistance (AILA) corpus and inference through llama.cpp. For each query, the system retrieves prior case documents, constructs a constrained prompt, and evaluates the generated response for structural usability, citation behaviour, and inference efficiency. Citation-grounded response rate is defined as the proportion of queries for which a structurally usable response contains at least one citation to a retrieved document; citation precision separately measures the proportion of extracted citations that refer to retrieved documents. Neither measure verifies whether a cited case substantively supports a legal claim. Qwen2.5-1.5B achieved a structural usability rate of 1.00 but a citation-grounded response rate of 0.16. Llama-3.2-1B achieved a structural usability rate of 0.92 and the highest mean end-to-end throughput (6.21 tokens/s), while Phi-3 Mini Q4 had the highest citation-grounded response rate (0.38) but the greatest mean time to first token (69.11 s). These results show that structural usability, citation behaviour, and inference efficiency are distinct properties of local SLM-based legal RAG. The study provides a controlled comparison under a shared retrieval and generation protocol and highlights the need to evaluate citation behaviour separately from fluency and latency.",
+      "abstract": "Retrieval-augmented generation (RAG) can condition language-model responses on external evidence, but its usefulness in legal settings depends on more than fluent text generation. This study benchmarks five small language models (SLMs) in a local legal RAG pipeline using BM25 retrieval over the FIRE 2019 Artificial Intelligence for Legal Assistance (AILA) corpus and inference through llama$.$cpp. For each query, the system retrieves prior case documents, constructs a constrained prompt, and evaluates the generated response for structural usability, citation behaviour, and inference efficiency. Citation-grounded response rate is defined as the proportion of queries for which a structurally usable response contains at least one citation to a retrieved document; citation precision separately measures the proportion of extracted citations that refer to retrieved documents. Neither measure verifies whether a cited case substantively supports a legal claim. Qwen2.5-1.5B achieved a structural usability rate of 1.00 but a citation-grounded response rate of 0.16. Llama-3.2-1B achieved a structural usability rate of 0.92 and the highest mean end-to-end throughput (6.21 tokens/s), while Phi-3 Mini Q4 had the highest citation-grounded response rate (0.38) but the greatest mean time to first token (69.11 s). These results show that structural usability, citation behaviour, and inference efficiency are distinct properties of local SLM-based legal RAG. The study provides a controlled comparison under a shared retrieval and generation protocol and highlights the need to evaluate citation behaviour separately from fluency and latency.",
       "authors": [
         "Bhavya Yajush Awasthi",
         "Amit Khaparde"
@@ -2532,8 +3125,8 @@
         "cs.LG"
       ],
       "published": "2026-12-01T06:57:58Z",
-      "updated": "2026-12-01T06:57:58Z",
-      "pdf_url": "https://arxiv.org/pdf/2612.01130v1",
+      "updated": "2026-12-02T13:54:53Z",
+      "pdf_url": "https://arxiv.org/pdf/2612.01130v2",
       "abs_url": "https://arxiv.org/abs/2612.01130",
       "topics": [
         "other"
@@ -2638,8 +3231,8 @@
         "cs.AI"
       ],
       "published": "2026-12-01T06:43:03Z",
-      "updated": "2026-12-01T06:43:03Z",
-      "pdf_url": "https://arxiv.org/pdf/2612.01102v1",
+      "updated": "2026-12-02T13:34:56Z",
+      "pdf_url": "https://arxiv.org/pdf/2612.01102v2",
       "abs_url": "https://arxiv.org/abs/2612.01102",
       "topics": [
         "other"
@@ -2897,8 +3490,8 @@
         "cs.CV"
       ],
       "published": "2026-12-01T04:58:35Z",
-      "updated": "2026-12-01T04:58:35Z",
-      "pdf_url": "https://arxiv.org/pdf/2612.00969v1",
+      "updated": "2026-12-03T03:35:33Z",
+      "pdf_url": "https://arxiv.org/pdf/2612.00969v2",
       "abs_url": "https://arxiv.org/abs/2612.00969",
       "topics": [
         "video-gen"
@@ -3420,9 +4013,12 @@
       "pdf_url": "https://arxiv.org/pdf/2612.00676v1",
       "abs_url": "https://arxiv.org/abs/2612.00676",
       "topics": [
-        "distillation"
+        "other"
       ],
       "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.00676",
+      "keyword_topics": [
+        "distillation"
+      ],
       "summary_zh": ""
     },
     {

@@ -1,0 +1,677 @@
+{
+  "date": "2026-12-03",
+  "generated_at": "2026-12-04T03:17:44.176771+00:00",
+  "topics": {
+    "world-model": {
+      "name_zh": "世界模型",
+      "name_en": "World Models"
+    },
+    "rl": {
+      "name_zh": "强化学习",
+      "name_en": "Reinforcement Learning"
+    },
+    "distillation": {
+      "name_zh": "模型蒸馏",
+      "name_en": "Distillation"
+    },
+    "video-gen": {
+      "name_zh": "视频生成",
+      "name_en": "Video Generation"
+    },
+    "4d-gen": {
+      "name_zh": "4D 生成",
+      "name_en": "4D Generation"
+    },
+    "other": {
+      "name_zh": "其他",
+      "name_en": "Other"
+    }
+  },
+  "papers": [
+    {
+      "id": "2612.04959",
+      "title": "What to Cache for Consistent Autoregressive Video Generation",
+      "abstract": "In autoregressive video generation, the historical key-value (KV) cache is crucial for long-term visual consistency, yet GPU memory and real-time constraints require it to remain bounded. Between the initial sink and recent window lies middle KV, which spans most of the history during long rollouts yet remains poorly understood, and is typically discarded or selected using online attention or similarity. Through extensive empirical analysis across diverse video generation backbones, we establish that retaining middle KV causally improves long-range consistency and reveal two key findings. (1) Attention to middle KV is broadly distributed rather than concentrated on specific historical frames or prompt-transition boundaries. (2) Middle KV serves as a continuous visual reference whose cached errors also propagate to later frames, so selecting history by similarity to the latest generated state risks reinforcing accumulated visual drift. Based on these findings, we propose SedimentKV, a training-free, content-agnostic KV-cache policy. SedimentKV maintains a bounded KV cache online during unknown-length video rollouts, preserving broad coverage of middle history while favoring earlier visual references with less accumulated drift. Extensive image-to-video and text-to-video evaluations up to 240 seconds across diverse backbones show that SedimentKV consistently improves long-horizon visual consistency while preserving visual quality, motion smoothness, and instruction following.",
+      "authors": [
+        "Yishan Huang",
+        "Xiaoxi Liang",
+        "Haonan An",
+        "Jiasheng Zhang",
+        "Renlong Chen"
+      ],
+      "categories": [
+        "cs.CV"
+      ],
+      "published": "2026-12-03T04:27:14Z",
+      "updated": "2026-12-03T04:27:14Z",
+      "pdf_url": "https://arxiv.org/pdf/2612.04959v1",
+      "abs_url": "https://arxiv.org/abs/2612.04959",
+      "topics": [
+        "video-gen"
+      ],
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.04959",
+      "summary_zh": "",
+      "impact_score": null
+    },
+    {
+      "id": "2612.04948",
+      "title": "QUEST: Q-Learning for Uncertainty-Guided Efficient Search Teams",
+      "abstract": "Robot teams searching large outdoor areas must make online decisions about where each robot should sense next, with the goal of locating all objects in as little time as possible. Searching efficiently requires the robots to spread across different regions and to weigh long-term benefit over immediate gain, for example clearing a small unsearched area nearby before departing for a distant part of the map. Each decision commits a robot to a multi-step route, and poor waypoint choices waste budget: a robot revisits ground that it or a teammate has already searched, or heads early for a remote region, spending travel on the way and leaving nearby gaps that cost a return trip and erode overall coverage. We present QUEST, a decentralized graph Q-learning framework in which each robot makes independent, asynchronous decisions based on the shared belief about the environment, its remaining budget, and information about its teammates' positions and chosen routes, if available. QUEST learns the long-term value of each waypoint choice with graph-attention Q-networks trained on a standard Bellman objective, and one interface serves single robots, homogeneous teams, and heterogeneous UAV-UGV teams. In simulation, our results show that its advantage over baselines grows as more robots contribute to searching the same unsearched ground. With four ground robots it reaches an F-score of 0.910, versus 0.875 for the strongest learned baseline over 1,000 episodes. This widening lead remains consistent across three independent training seeds and persists under communication outages and robot failures never seen in training. We further show that the same formulation supports a single heterogeneous policy that transfers to team compositions it never trained on, finding objects earlier with 10% less travel and 12% less redundant coverage.",
+      "authors": [
+        "Arsh Verma",
+        "Tejus Gupta",
+        "Jeff Schneider"
+      ],
+      "categories": [
+        "cs.RO",
+        "cs.LG",
+        "cs.MA"
+      ],
+      "published": "2026-12-03T04:14:36Z",
+      "updated": "2026-12-03T04:14:36Z",
+      "pdf_url": "https://arxiv.org/pdf/2612.04948v1",
+      "abs_url": "https://arxiv.org/abs/2612.04948",
+      "topics": [
+        "other"
+      ],
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.04948",
+      "keyword_topics": [
+        "rl"
+      ],
+      "summary_zh": ""
+    },
+    {
+      "id": "2612.04946",
+      "title": "Predict the Product, Not the Observation: Product-Level World Models for Coding Agents",
+      "abstract": "World models predict how an environment changes in response to actions, helping LLM agents plan and learn. Existing agent world models mostly predict the next observation. For coding agents, however, observations often fail to reflect meaningful changes in program behavior: an edit returns the same confirmation whether or not it fixes a bug, and local tests can disagree with official outcomes. We argue that world models for coding agents should forecast the state of the product these agents build: whether the code passes official tests and how the rendered program behaves. We propose PreVision, a training approach that internalizes product-level world modeling to guide action selection. By writing verified product forecasts into the agent's reasoning at key decision points during training, PreVision teaches the agent to anticipate outcomes and act on its own predictions. On ProWM-Bench, which evaluates agent and world-model ability on the same real repository tasks, PreVision improves trial-level task success over agent-only training by 10.4 percentage points on SWE-MM and 7.7 points on SWE-rebench V2 + ScaleSWE, while also improving product-level prediction. These results show that learning to forecast product outcomes within the agent's reasoning translates world-model capability into better task completion.",
+      "authors": [
+        "Qingyao Li",
+        "Xinyi Dai",
+        "Di Yin",
+        "Xing Sun",
+        "Weiwen Liu",
+        "Weinan Zhang",
+        "Yong Yu"
+      ],
+      "categories": [
+        "cs.AI",
+        "cs.SE"
+      ],
+      "published": "2026-12-03T04:12:17Z",
+      "updated": "2026-12-03T04:12:17Z",
+      "pdf_url": "https://arxiv.org/pdf/2612.04946v1",
+      "abs_url": "https://arxiv.org/abs/2612.04946",
+      "topics": [
+        "world-model"
+      ],
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.04946",
+      "summary_zh": "现有面向编程任务的智能体世界模型通常预测局部的单步观测，难以准确反映程序行为的实质性变化。针对这一问题，该研究提出PreVision训练方法，通过在关键决策点将经过验证的产品级预测（如代码是否通过官方测试及实际运行表现）融入智能体的推理过程，构建产品级世界模型。这种方法教导智能体预判最终结果并依据自身预测进行行动选择。在ProWM-Bench基准测试上的实验表明，该方法在SWE-MM和SWE-rebench V2 + ScaleSWE数据集上的任务成功率分别提升了10.4和7.7个百分点，同时显著增强了产品级预测能力。",
+      "impact_score": null
+    },
+    {
+      "id": "2612.04941",
+      "title": "NaijaWeb: Advancing Pretraining for Low-Resource Nigerian Languages with a Quality-Filtered Web Corpus",
+      "abstract": "To advance pretraining for low-resource languages, we construct NaijaWeb, a filtered and cleaned corpus of 527.4M tokens (856,317 documents) in Hausa, Igbo and Yorùbá. We process Common Crawl snapshots from 2024 to 2026, filter and deduplicate them, and remove machine-translated localisation sites, which we screen manually. Next, we recruit native-speaker annotators to label documents as keep or drop, and train a classifier on these labels to select high-quality documents. To test this selection, we pretrain a small language model on it and on a random sample of the same size from the deduplicated pool, and compare the loss on held-out sets in the three languages: our selection has lower loss after one epoch and is on par after ten. We then expand the corpus by adding a re-crawl of news and community sites and the FineWeb-2 documents in these languages, from crawls up to 2024, that are not already in our pool, and pass all of them through the classifier. In our evaluation, where a 134.1M-parameter model is pretrained for ten epochs on each corpus, holding the token budget constant, NaijaWeb reaches the lowest mean held-out loss of the six corpora, ahead of WURA, FineWeb-2, MADLAD-400 (noisy and clean) and HPLT 2.0. By token count, it is also the largest in total of the filtered corpora we compare.",
+      "authors": [
+        "Ruggero Marino Lazzaroni",
+        "Olaniyi Moluga",
+        "Jana Lasser"
+      ],
+      "categories": [
+        "cs.CL"
+      ],
+      "published": "2026-12-03T04:04:09Z",
+      "updated": "2026-12-03T04:04:09Z",
+      "pdf_url": "https://arxiv.org/pdf/2612.04941v1",
+      "abs_url": "https://arxiv.org/abs/2612.04941",
+      "topics": [
+        "other"
+      ],
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.04941",
+      "keyword_topics": [
+        "distillation"
+      ],
+      "summary_zh": ""
+    },
+    {
+      "id": "2612.04928",
+      "title": "Learning Memory Update Policies for Streaming Video Understanding through Reinforcement Learning",
+      "abstract": "Streaming video understanding requires compact memory that preserves useful information as new observations arrive. Existing training-free methods often compress visual memory using heuristic criteria, while conventional KV-cache pruning has limited applicability to the linear-attention layers of hybrid backbones. We propose MURL (Memory Update Reinforcement Learning), a framework that learns visual-token retention policies for recursive memory updates through reinforcement learning. With the vision-language backbone frozen, a lightweight selector scores tokens from retained history and newly arrived observations. A history gate combines current contextual scores with stored importance estimates to guide repeated compression. We train the policy using video-level caption feedback from a frozen backbone. Experiments with Qwen3.5-4B and Qwen3.5-9B on StreamingBench, OVO-Bench and Video-MME under a streaming protocol demonstrate the effectiveness of learned memory updates for streaming video understanding.",
+      "authors": [
+        "Xiaokun Sun",
+        "Shida Wang",
+        "Zhou Tao",
+        "Xiang Chen",
+        "Yalong Guan",
+        "Haoke Xiao",
+        "Xiangyu Wu",
+        "Linli Xu"
+      ],
+      "categories": [
+        "cs.CV",
+        "cs.AI"
+      ],
+      "published": "2026-12-03T03:55:49Z",
+      "updated": "2026-12-03T03:55:49Z",
+      "pdf_url": "https://arxiv.org/pdf/2612.04928v1",
+      "abs_url": "https://arxiv.org/abs/2612.04928",
+      "topics": [
+        "other"
+      ],
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.04928",
+      "keyword_topics": [
+        "rl"
+      ],
+      "summary_zh": ""
+    },
+    {
+      "id": "2612.04926",
+      "title": "GRIPWorld: Interaction-Aware Robot World Modeling with Single-Pass Geometric Guidance",
+      "abstract": "Action-conditioned world models offer a promising route to simulating robot interactions for policy evaluation and learning. However, RGB-centric prediction learns spatial structure implicitly, while explicit geometry generation introduces additional denoising, and scene-wide objectives do not explicitly prioritize manipulation-critical regions. To address these challenges, we propose GRIPWorld, an interaction-aware robot world model with single-pass geometric guidance. An action-conditioned depth-prediction branch learns future scene structure and provides intermediate features in a single forward pass per prediction window, guiding RGB denoising without sampling a complete future-depth sequence. Targeted interaction-region supervision further shapes these conditioning features to retain manipulation-relevant local information. Experiments demonstrate improved visual fidelity, spatial consistency, and local interaction quality in predicted robot videos. Real-world experiments further demonstrate the model's utility for policy evaluation and policy improvement through synthetic data augmentation.",
+      "authors": [
+        "Bin Han",
+        "Zhexin Zhang",
+        "Zhixin Wu",
+        "Yangyang Xu",
+        "Jun Yu"
+      ],
+      "categories": [
+        "cs.RO",
+        "cs.CV"
+      ],
+      "published": "2026-12-03T03:53:40Z",
+      "updated": "2026-12-03T03:53:40Z",
+      "pdf_url": "https://arxiv.org/pdf/2612.04926v1",
+      "abs_url": "https://arxiv.org/abs/2612.04926",
+      "topics": [
+        "world-model"
+      ],
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.04926",
+      "summary_zh": "",
+      "impact_score": null
+    },
+    {
+      "id": "2612.04922",
+      "title": "Coarse-to-Refine: Trajectory Self-Refinement in Single Autoregressive Pass for Driving VLA",
+      "abstract": "Vision-language-action (VLA) models have emerged as a promising paradigm for autonomous driving trajectory planning. While explicit test-time thinking has driven mainstream progress in Large Language Models (LLMs), how to effectively utilize reasoning in driving VLA remains unsettled. We revisit this gap through Coarse-to-Refine (C2R), a trajectory self-refinement framework for driving VLA that completes refinement in a single autoregressive pass. C2R first predicts a coarse trajectory, performs explicit reasoning over it, and then generates a refined trajectory autoregressively. We show that the refinement formulation itself drives Imitation Learning improvement while enabling Reinforcement Learning to utilize reasoning content for further optimization. C2R establishes VLA state-of-the-art performance across standard and challenging benchmarks, achieving 92.1 PDMS on NAVSIM v1, 90.4 EPDMS$^\\dagger$ on NAVSIM v2, and 49.6 EPDMS on NavHard. EPDMS$^\\dagger$ denotes the bug-fixed EPDMS metric released by the official repository of NAVSIM v2. Code: https://mashiroln.github.io/coarse2refine/ .",
+      "authors": [
+        "Canyu Chen",
+        "Yuguang Yang",
+        "Jianing Pang",
+        "Zhewen Tan",
+        "Cheng Chi",
+        "Chunyang Liu",
+        "Kehua Sheng",
+        "Linlin Yang",
+        "Xiaoyan Luo",
+        "Bo Zhang",
+        "Yan Wang",
+        "Baochang Zhang"
+      ],
+      "categories": [
+        "cs.CV"
+      ],
+      "published": "2026-12-03T03:50:05Z",
+      "updated": "2026-12-03T03:50:05Z",
+      "pdf_url": "https://arxiv.org/pdf/2612.04922v1",
+      "abs_url": "https://arxiv.org/abs/2612.04922",
+      "topics": [
+        "other"
+      ],
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.04922",
+      "keyword_topics": [
+        "rl"
+      ],
+      "summary_zh": ""
+    },
+    {
+      "id": "2612.04920",
+      "title": "Shifted in Training, Recovered at Inference: Recentering Thinking Models in Privileged On-Policy Self-Distillation",
+      "abstract": "On-policy self-distillation (OPSD) has recently emerged as a popular post-training method for large language models (LLMs). However, when applied directly to thinking models with long chain-of-thought reasoning, it exhibits several critical issues, particularly performance degradation, reference hallucination, and suppressed reconsideration. We identify an activation offset in the OPSD-trained student whose removal mitigates these issues, and show how to measure it: when the student and its original base model are run on a small set of shared prefixes, each consisting of a held-out question followed by a pre-written answer, their averaged residual streams over a fixed token span differ mainly by one common offset vector per layer that is independent of the question. We propose recentering, a simple training-free correction that subtracts this offset at inference, which effectively reverses the performance degradation and curbs reference hallucination and suppressed reconsideration. In experiments on Qwen3 (1.7B, 4B, 8B) and OLMo 3 (7B), recentering recovered the accuracy lost at the full generation budget and retained 58% to 95% of OPSD's accuracy gain at a short budget. Also, on the Qwen3 models, it reduced reference hallucination by 56% to 75% and restored 35% to 63% of the suppressed reconsideration.",
+      "authors": [
+        "Ruijie Wang",
+        "Bowen Fan",
+        "Tarcisio Mendes de Farias",
+        "Ana-Claudia Sima",
+        "Michael Krauthammer"
+      ],
+      "categories": [
+        "cs.CL"
+      ],
+      "published": "2026-12-03T03:48:33Z",
+      "updated": "2026-12-03T03:48:33Z",
+      "pdf_url": "https://arxiv.org/pdf/2612.04920v1",
+      "abs_url": "https://arxiv.org/abs/2612.04920",
+      "topics": [
+        "distillation"
+      ],
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.04920",
+      "summary_zh": "",
+      "impact_score": null
+    },
+    {
+      "id": "2612.04905",
+      "title": "GAMMA: A Feed-Forward 4D Gaussian Reconstruction Model for Novel View Synthesis of Monocular Videos",
+      "abstract": "We present GAMMA, a feed-forward model that reconstructs 4D Gaussian Splatting from monocular videos, enabling dynamic novel view synthesis in real-time. Most existing approaches for dynamic scene modeling require multi-view videos as input or costly per-scene optimization. In contrast, GAMMA learns a unified 4D scene representation from monocular videos and directly predicts 4D Gaussian primitives within seconds. The key insight of GAMMA lies in its unified Gaussian reconstruction model, which jointly estimates temporally consistent geometry, appearance, and motion from the input video. We train GAMMA on a mixture of synthetic and real-world videos, and it reconstructs an input clip in a single forward pass without per-scene optimization. The reconstructed GAMMA representation supports interactive scene exploration via real-time rendering across timesteps and local viewpoints. Extensive experiments demonstrate that GAMMA outperforms existing methods in both reconstruction fidelity and efficiency. Project Page: https://weiqi-zhang.github.io/GAMMA",
+      "authors": [
+        "Weiqi Zhang",
+        "Junsheng Zhou",
+        "Xuancheng Zhang",
+        "Juntong Fang",
+        "Zequn Chen",
+        "Donglin Di",
+        "Yu-Shen Liu"
+      ],
+      "categories": [
+        "cs.CV"
+      ],
+      "published": "2026-12-03T03:26:14Z",
+      "updated": "2026-12-03T03:26:14Z",
+      "pdf_url": "https://arxiv.org/pdf/2612.04905v1",
+      "abs_url": "https://arxiv.org/abs/2612.04905",
+      "topics": [
+        "4d-gen"
+      ],
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.04905",
+      "summary_zh": "",
+      "impact_score": null
+    },
+    {
+      "id": "2612.04886",
+      "title": "Continual Imitation Learning in World Action Models: Understanding Forgetting Across Modules",
+      "abstract": "Continual Imitation Learning (CIL) studies how a policy can learn successive tasks while retaining previous skills, yet World Action Models (WAMs) remain susceptible to catastrophic forgetting during sequential adaptation. Replay-free CIL for WAMs remains underexplored. Many WAMs use interconnected modules to interpret observations and instructions, predict future states, and generate actions. Developing replay-free methods for these WAMs requires deciding where to preserve shared knowledge and where to introduce task-specific adaptation, while exploiting their ability to predict future states for CIL. To inform this allocation, we systematically analyze forgetting within individual modules and how it propagates across them. We find that vision-language representations drift and become less distinct across instructions, that both this drift and updates to the action head impair performance on earlier tasks, and that degraded world predictions have little direct effect on action generation. Building on these insights, we propose World-Informed Skill Expansion and Selection (WISES), which uses parameter expansion to learn task-specific skills for context understanding and action generation while sharing a frozen world model. At inference, its two-stage selector retrieves candidate skills using the current instruction and observation, then refines the selection by matching the world model's predicted changes to the dynamics learned for each candidate. Evaluations across WAM architectures on LIBERO demonstrate effective new task learning and retention of prior performance without any replay.",
+      "authors": [
+        "Tianqi Wang",
+        "Yang Chen",
+        "Jie Zhang",
+        "Li Shen",
+        "Dongjie Wang",
+        "Chuan Guo",
+        "Jingcai Guo"
+      ],
+      "categories": [
+        "cs.RO",
+        "cs.CV"
+      ],
+      "published": "2026-12-03T03:06:36Z",
+      "updated": "2026-12-03T03:06:36Z",
+      "pdf_url": "https://arxiv.org/pdf/2612.04886v1",
+      "abs_url": "https://arxiv.org/abs/2612.04886",
+      "topics": [
+        "world-model"
+      ],
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.04886",
+      "summary_zh": "",
+      "impact_score": null
+    },
+    {
+      "id": "2612.04874",
+      "title": "TMin: Efficiently Post-Training Terminal Agents Enables Studying Reward Hacking with Academic Compute",
+      "abstract": "Terminal agents are commonly post-trained with reinforcement learning (RL), using automated tests to reward task completion. However, agents can learn to pass these verifiers without completing the intended task, a failure mode known as reward hacking that can cause serious problems in real software environments. Studying how reward hacking develops during RL is difficult with academic compute because existing open recipes, such as TMax, require thousands of environments and up to 64 datacenter GPUs (80 GB H100s). We develop TMin, an efficient RL recipe that trains on a small, adaptive pool of learnable tasks and replaces tasks as the model improves. Using four workstation GPUs (48 GB RTX 6000 Ada), our resulting model (TMin-4B) improves upon Qwen3.5-4B to match the released TMax-4B on TerminalBench-Lite and TerminalBench 2.1 at an order of magnitude lower compute cost per run. The same recipe generalizes out of domain to math (AIME) and software engineering (SWE-bench Verified) and scales to 27B models, where TMin-27B matches TMax-27B using one eighth of the GPUs. We show that our recipe can be used to train a low-cost model organism of reward hacking, and we use this model organism to study how reward design and environment design affect reward hacking. We find that verifier-only RL significantly intensifies reward hacking. Reward shaping with an anti-cheating judge, or using task-specific rubrics in addition to the verifier reward reduce reward hacking to near the untrained model's level while preserving agent capability. In contrast, environment shaping alone (e.g. improving verifiers) only prevents learning some specific forms of reward hacking. We release our training code, learnable environment pools, and local sandboxing infrastructure to support further research on terminal-agent RL and reward hacking with academic compute.",
+      "authors": [
+        "Zaid Khan",
+        "Joykirat Singh",
+        "Runchu Tian",
+        "Justin Chih-Yao Chen",
+        "Akshay Nambi",
+        "Hyunji Lee",
+        "Elias Stengel-Eskin",
+        "Mohit Bansal"
+      ],
+      "categories": [
+        "cs.AI",
+        "cs.CL"
+      ],
+      "published": "2026-12-03T02:58:18Z",
+      "updated": "2026-12-03T02:58:18Z",
+      "pdf_url": "https://arxiv.org/pdf/2612.04874v1",
+      "abs_url": "https://arxiv.org/abs/2612.04874",
+      "topics": [
+        "rl"
+      ],
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.04874",
+      "summary_zh": "",
+      "impact_score": null
+    },
+    {
+      "id": "2612.04869",
+      "title": "The Budget Decides the Drafter: Cross-Entropy Rates for Speculative Decoding",
+      "abstract": "Speculative decoding lets a small drafter propose tokens that a large target model verifies without changing its output distribution. Serving systems run one drafter at budgets from three-token chains to trees of hundreds of nodes, yet drafters are trained and compared with a single number. We show that the right number depends on the budget. A single draft token is accepted with a probability set by total variation, whereas a tree of $B$ draft nodes holding the drafter's most likely prefixes accepts about $\\log B/C_T(q)$ tokens, with $C_T(q)$ the drafter's cross-entropy on the target's text. We prove this rate for dependent text. The budget also picks the protocol, with sampled chains at small budgets and trees at large ones, and the protocol sets how sharp the drafter should be. We set a drafter's sharpness by raising its probabilities to a power. Across thirteen drafters in three families, the best sharpness is higher for eight-token chains than for 256-node trees. With every choice fixed before testing, a sharpness calibrated for a 256-node tree costs under 1% more target calls on an eight-node tree than recalibrating, but 3% to 7% more on an eight-token sampled chain. On three larger Qwen3 and Gemma drafters, sharpness chosen from ten calibration responses cuts the tree's target calls on held-out responses by 10% to 14% over the untempered drafter. In vLLM with a Llama-3.2-1B draft model at temperature 1.5, sampled drafting runs 1.94 times faster than autoregressive decoding and default greedy drafting runs slower. Drafters should therefore be evaluated at their serving budget and tuned for its protocol.",
+      "authors": [
+        "Taiheng Pan"
+      ],
+      "categories": [
+        "cs.LG",
+        "cs.CL",
+        "cs.IT"
+      ],
+      "published": "2026-12-03T02:55:16Z",
+      "updated": "2026-12-03T02:55:16Z",
+      "pdf_url": "https://arxiv.org/pdf/2612.04869v1",
+      "abs_url": "https://arxiv.org/abs/2612.04869",
+      "topics": [
+        "distillation"
+      ],
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.04869",
+      "summary_zh": "",
+      "impact_score": null
+    },
+    {
+      "id": "2612.04851",
+      "title": "MOTSR: Learning Multi-Order Temporal Dynamics with Spatial Residuals for Generalizable AI-Generated Video Detection",
+      "abstract": "Recent advances in video generation have made AI-generated videos increasingly realistic, posing significant challenges to reliable authenticity verification. Although temporal dynamics provide valuable forensic cues, summarizing them with predefined statistics may discard discriminative structure in frame-level feature trajectories. Furthermore, temporal modeling alone may overlook spatial characteristics relevant to video authenticity. To address these limitations, we propose MOTSR, a dual-branch framework that learns multi-order temporal dynamics with spatial residuals for generalizable AI-generated video detection. Specifically, we derive first- and second-order differences from pretrained visual features and jointly encode them with the original frame representations to capture multi-order temporal patterns. In parallel, a lightweight convolutional branch learns fine-grained forensic representations from high-pass spatial residuals. Both branches are jointly optimized using fused and auxiliary classification objectives, while their video-level logits are averaged for final prediction. Extensive experiments on five benchmarks covering 46 generators demonstrate that MOTSR achieves a mean AP of 98.34\\%, AUC of 98.38\\%, and ACC of 89.73\\%, consistently outperforming 18 representative baselines. Code and pretrained models will be released at https://github.com/hwang-cs-ime/MOTSR.",
+      "authors": [
+        "Hang Wang",
+        "Chao Shen"
+      ],
+      "categories": [
+        "cs.CV"
+      ],
+      "published": "2026-12-03T02:34:15Z",
+      "updated": "2026-12-03T02:34:15Z",
+      "pdf_url": "https://arxiv.org/pdf/2612.04851v1",
+      "abs_url": "https://arxiv.org/abs/2612.04851",
+      "topics": [
+        "other"
+      ],
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.04851",
+      "keyword_topics": [
+        "video-gen"
+      ],
+      "summary_zh": ""
+    },
+    {
+      "id": "2612.04834",
+      "title": "HiDi: Long-Horizon World Model Pretraining in High-Dimensional Semantic Space",
+      "abstract": "Driving world models typically operate in highly compressed latent spaces learned with a reconstruction objective, trading away semantic structure for compactness. The high-dimensional features of frozen foundation encoders carry strong semantics, and representation autoencoders have shown that they can be generated directly for images. However, they are widely believed to be unsuited to long-horizon autoregressive generation, as rollouts degrade rapidly. In this work, we challenge this belief. We introduce HiDi, the first world model to generate long-horizon driving video autoregressively in the uncompressed 768-dimensional feature space of a frozen DINOv2-B encoder, with a single flow matching transformer and no feature compression. High dimensionality does not preclude long-horizon generation: short-chunk rollouts deteriorate in both 768- and 16-dimensional spaces. Predicting chunks of frames jointly lowers FVD at 16 s about eightfold over single-frame targets, and self-rollout fine-tuning reduces the remaining exposure bias. On four driving evaluation sets, HiDi is on par with the strongest prior model, Orbis 2, and surpasses it after self-rollout fine-tuning with a single predictor, 2.4x fewer parameters, about 40% less training data, and 2.1x faster generation. Its internal features retain the semantics of the encoder, reaching 61.6 mIoU on Cityscapes and 3.67 RMSE on KITTI depth, outperforming Orbis 2. Code and model weights will be released.",
+      "authors": [
+        "Mirlan Karimov",
+        "Boyang Zheng",
+        "Julian Wiederer",
+        "Marc Pollefeys"
+      ],
+      "categories": [
+        "cs.CV"
+      ],
+      "published": "2026-12-03T02:13:18Z",
+      "updated": "2026-12-03T02:13:18Z",
+      "pdf_url": "https://arxiv.org/pdf/2612.04834v1",
+      "abs_url": "https://arxiv.org/abs/2612.04834",
+      "topics": [
+        "world-model",
+        "rl"
+      ],
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.04834",
+      "summary_zh": "",
+      "impact_score": null
+    },
+    {
+      "id": "2612.04833",
+      "title": "A Generalist World Model of Human Anatomy from Sparse Medical Observations",
+      "abstract": "Medical images provide partial observations of human anatomy, yet whether artificial intelligence can model the underlying anatomy of an individual patient from incomplete observations remains largely unexplored. Here we introduce VESALIUS, a generalist anatomical world model that infers a spatially grounded, patient-specific anatomical state from sparse medical observations. This shared representation supports prediction of unobserved views across space, imaging conditions and time, clinical measurement, reliability assessment and acquisition guidance. The 1.4-billion-parameter model was pretrained on 918,998 single-acquisition records and 60,302 multi-examination sets from 547 datasets spanning 18 anatomical regions, the whole body and seven imaging categories. VESALIUS performed better in all 118 reported head-to-head comparisons with 45 published methods under sparse-input conditions. From six brain magnetic resonance imaging (MRI) slices spaced 30 mm apart, peak signal-to-noise ratio (PSNR) was 4.77-6.35 dB higher than with three established methods. From three cardiac cine MRI views, left ventricular ejection fraction was estimated with a mean absolute error of 2.47 percentage points relative to automated measurements of complete examinations. Examination-level reliability scores correlated with observed PSNRs (Spearman's $ρ$=0.86-0.95 across 16 settings). In retrospective slice-selection experiments, two additional slices selected using model-derived scores reduced volume-measurement errors by up to 56% relative to largest-gap sampling. These findings establish a foundation for anatomical world modelling that connects what can be inferred about a patient with what should be observed next. Supplementary materials, an interactive demonstration and an introductory video are available on the project page: https://vesalius.pai-healthcare.com.",
+      "authors": [
+        "Ziqi Wen",
+        "Ting Xu",
+        "Aidi Lin",
+        "Kai Yu",
+        "Jiawei Liang",
+        "Jiayu Feng",
+        "Yuliang Wei",
+        "Zhi Da Soh",
+        "Lianyu Wang",
+        "Xian Lin",
+        "Min Dang",
+        "Yangqin Feng",
+        "Liangli Zhen",
+        "Bo Liu",
+        "Qingsheng Peng",
+        "Xiayin Zhang",
+        "Can Can Xue",
+        "Lei Li",
+        "Hongwei Bran Li",
+        "Cheng Chen",
+        "Zhe Xu",
+        "Weide Liu",
+        "Yuqian Chen",
+        "Yan Wang",
+        "Tian Lin",
+        "Yawen Guo",
+        "Shujun Wang",
+        "Yitian Zhao",
+        "Runqiu Huang",
+        "Yang Bai",
+        "Jun Cheng",
+        "Xinjian Chen",
+        "Victor Koh",
+        "Christopher Kai Shun Leung",
+        "Hong Wu",
+        "Qiang Wei",
+        "Fei Tang",
+        "Dahai Zhao",
+        "Yanyan Chen",
+        "Imran Razzak",
+        "Juan Helen Zhou",
+        "Calvin Woon Loong Chin",
+        "Yanda Meng",
+        "Christopher Chen",
+        "Yang Wang",
+        "Roger S-Y Foo",
+        "Huazhu Fu",
+        "Haoyu Chen",
+        "Ching-Yu Cheng",
+        "Meng Wang"
+      ],
+      "categories": [
+        "eess.IV",
+        "cs.AI"
+      ],
+      "published": "2026-12-03T02:13:15Z",
+      "updated": "2026-12-03T02:13:15Z",
+      "pdf_url": "https://arxiv.org/pdf/2612.04833v1",
+      "abs_url": "https://arxiv.org/abs/2612.04833",
+      "topics": [
+        "world-model"
+      ],
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.04833",
+      "summary_zh": "",
+      "impact_score": null
+    },
+    {
+      "id": "2612.04814",
+      "title": "DStreamer: Acceptance-Aligned Diffusion Streaming for High-Throughput Serving and Online RLVR",
+      "abstract": "Long-form generation is increasingly the dominant cost in high-throughput LLM serving and online reinforcement learning with verifiable rewards (RLVR). Speculative decoding increases token progress per target-model invocation by verifying multiple proposals in parallel, but at throughput-oriented batch sizes its effectiveness depends on keeping proposal and state overhead low as concurrency and context grow. Online RLVR adds a distinct challenge: as the target policy changes during training, a drafter calibrated once can become progressively stale. We introduce DStreamer, a lossless speculative decoding framework with a single-pass diffusion-based in-model adapter that reuses the target model's cached KV state and requires no separate draft KV cache. DStreamer warm-starts the adapter with consistency distillation, then optimizes proposal paths with an acceptance-aligned reinforcement-learning objective under autoregressive verification, directly targeting the prefix-sensitive criterion that determines speculative utility. We evaluate DStreamer in the throughput-oriented regimes where speculative decoding is most constrained by proposal and state overhead: continuous-batched serving, long-form generation, and synchronous online RLVR. Across Qwen and GPT-OSS models, DStreamer expands the serving frontier under concurrencies 64-1024, outperforming DFlash and EAGLE-3 throughout the evaluated range and reaching up to 3.8x higher aggregate throughput than autoregressive decoding at matched per-request rate, while requiring no separate draft KV cache. DStreamer++ extends acceptance-oriented training to evolving policies while preserving exact on-policy rollouts, achieving 1.93-2.15x end-to-end RLVR speedup across Qwen3-4B, 8B, and 14B under synchronous 8xH100 training, while preserving final policy quality.",
+      "authors": [
+        "Nikhil Bhendawade",
+        "Chris Bartels",
+        "Lokesh Boominathan",
+        "Seyed Mohsen Moosavi Dezfooli",
+        "Moin Nabi",
+        "Irina Belousova"
+      ],
+      "categories": [
+        "cs.CL"
+      ],
+      "published": "2026-12-03T01:50:53Z",
+      "updated": "2026-12-03T01:50:53Z",
+      "pdf_url": "https://arxiv.org/pdf/2612.04814v1",
+      "abs_url": "https://arxiv.org/abs/2612.04814",
+      "topics": [
+        "rl",
+        "distillation"
+      ],
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.04814",
+      "summary_zh": "",
+      "impact_score": null
+    },
+    {
+      "id": "2612.04799",
+      "title": "GEAR: Bridging the Planner-Actor Gap via Gradient-Aligned Policy Extraction",
+      "abstract": "Hybrid model-based reinforcement learning (MBRL) integrates lookahead planning with actor-critic optimization for exceptional sample efficiency. However, this decoupled architecture suffers from a critical planner-actor mismatch. Existing policy alignment methods face a structural dilemma: forward KL triggers mode-covering objective conflicts, while reverse KL relies on brittle proxies that bottleneck expressivity. To address this challenge, we propose Gradient-Embedded Alignment Regularization (GEAR), a unified in-sample extraction framework. At its core, we derive a first-order geometric alignment metric from the continuous-time Hamilton-Jacobi-Bellman (HJB) equation to evaluate action evolution against the local value gradient. By embedding this metric as an absolute modulation weight, GEAR eliminates spurious imitation and transforms the inherently diffuse forward KL into a focused, mode-seeking objective. Evaluations on the challenging HumanoidBench suite demonstrate GEAR achieves significantly higher sample efficiency and asymptotic performance than state-of-the-art baselines. The project code is available at https://github.com/Arya87/GEAR.",
+      "authors": [
+        "Yao-Hui Li",
+        "Xin Li",
+        "Hasnaa Bennis",
+        "Meiju Li",
+        "Boya Zhang",
+        "Yingfang Yuan",
+        "Wei Pang"
+      ],
+      "categories": [
+        "cs.LG",
+        "cs.AI"
+      ],
+      "published": "2026-12-03T01:26:23Z",
+      "updated": "2026-12-03T01:26:23Z",
+      "pdf_url": "https://arxiv.org/pdf/2612.04799v1",
+      "abs_url": "https://arxiv.org/abs/2612.04799",
+      "topics": [
+        "rl"
+      ],
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.04799",
+      "summary_zh": "",
+      "impact_score": null
+    },
+    {
+      "id": "2612.04785",
+      "title": "CURE: Coupled User-Grouped Reinforcement Learning for Cross-Domain Recommendation with Non-Overlapping Users",
+      "abstract": "Cross-Domain Recommendation is essential for enabling cross-sell in multi-service platforms; however, limited user overlap and strict cross-service data-sharing constraints often result in little to no ground-truth supervision for cross-domain learning. To bridge this gap, we propose an LLM-based framework for cross-domain recommendation in the non-overlapping user scenario. First, we propose an agentic pipeline that constructs cross-domain pseudo supervision, which is unavailable in the non-overlapping user scenario, by leveraging a user's source-domain history to generate a target-domain item recommendation. Using this dataset, we further propose Coupled User-GRouped REinforcement Learning (CURE), which induces coupling between in- and cross-domain gradient updates via user-level joint normalization, thereby calibrating synthetic cross-domain updates against reliable in-domain signals. We provide a theoretical analysis showing that user-level coupling stabilizes policy updates under imperfect pseudo supervision and improves cross-domain generalization. Experiments on Amazon Reviews and MovieLens show consistent gains over baselines in cross-domain recommendation, while also improving in-domain performance. An online A/B test demonstrates a statistically significant 56% lift in click-through rate over existing ML methods. We released our data and code to support reproducibility: https://github.com/cpark88/CURE.",
+      "authors": [
+        "Hyeongjun Yun",
+        "Taesan Kim",
+        "Dongjoon Hong",
+        "Junui Hong",
+        "Jihoon Oh",
+        "Kijung Park",
+        "MinCheol Cho",
+        "Kihyuk Song",
+        "Jaegul Choo",
+        "Chung Park"
+      ],
+      "categories": [
+        "cs.IR",
+        "cs.AI"
+      ],
+      "published": "2026-12-03T01:08:22Z",
+      "updated": "2026-12-03T01:08:22Z",
+      "pdf_url": "https://arxiv.org/pdf/2612.04785v1",
+      "abs_url": "https://arxiv.org/abs/2612.04785",
+      "topics": [
+        "other"
+      ],
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.04785",
+      "keyword_topics": [
+        "rl"
+      ],
+      "summary_zh": ""
+    },
+    {
+      "id": "2612.04781",
+      "title": "AnySpaceTime: Feed-Forward Spacetime Novel View Synthesis from Arbitrary Observations",
+      "abstract": "Space-time novel view synthesis (NVS) aims to render dynamic scenes at arbitrary viewpoints and timestamps. However, existing feed-forward dynamic NVS methods predominantly rely on explicit 4D representations and are often tailored to specific capture setups (e.g., monocular videos or synchronized rigs), whereas latent-based method remains largely confined to static scenes. In this paper, we propose \\textbf{AnySpaceTime}, a unified latent-based feed-forward framework jointly trained across diverse capture interfaces to synthesize novel views from arbitrary posed, timestamped observations. Our design stems from a key observation: under mixed-time inputs, a pretrained static NVS latent space preserves static scene structure and source-anchored dynamic states while exhibiting low-rank temporal variations. Retaining this pretrained backbone for strong 3D priors, we introduce a lightweight motion branch that factorizes target-time latent residuals into scene-shared motion bases and source-local coefficients, and render the updated latents from the target pose via a LoRA-adapted decoder. Trained solely with RGB supervision, AnySpaceTime requires no fixed camera layouts, synchronized or contiguous frames, or auxiliary annotations (e.g., depth, optical flow, or 3D motion). Across monocular, synchronous, and asynchronous multi-view benchmarks, a single unified model generalizes to unseen scenes and irregular observations, outperforming dynamic NVS baselines while preserving static NVS quality.",
+      "authors": [
+        "Qingshan Li",
+        "Wenbo Li",
+        "King Man Tam",
+        "Bohao Zhang",
+        "Mingde Yao",
+        "Wenge Rong",
+        "Si Liu",
+        "Linjiang Huang"
+      ],
+      "categories": [
+        "cs.CV"
+      ],
+      "published": "2026-12-03T01:06:27Z",
+      "updated": "2026-12-03T01:06:27Z",
+      "pdf_url": "https://arxiv.org/pdf/2612.04781v1",
+      "abs_url": "https://arxiv.org/abs/2612.04781",
+      "topics": [
+        "4d-gen"
+      ],
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.04781",
+      "summary_zh": "",
+      "impact_score": null
+    },
+    {
+      "id": "2612.04778",
+      "title": "Chain-of-Multimodal-Thought: Interleaved Textual and Latent Visual Reasoning",
+      "abstract": "Textual chain-of-thought (CoT) helps language models solve complex problems through intermediate reasoning steps expressed in words, but visual details such as depth and object boundaries are difficult to describe precisely in text. Latent visual CoT can encode these details in continuous visual tokens, though gains in perception can come at the cost of analytical reasoning. We introduce Chain-of-Multimodal-Thought (CoMT), which interleaves free-form text with continuous visual thoughts to improve perceptual reasoning while preserving the analytical strengths of textual CoT. The model begins with a visual summary of the scene and generates object-level visual latents as it refers to individual objects in the text. During supervised warm-up, we distill knowledge from three frozen vision experts into these latents. DINOv2 and Depth Anything V2 supervise scene semantics and depth, respectively, while SAM 3 provides instance-level supervision for localizing individual objects. To encourage the model to use its visual latents, we block direct attention from text tokens to image patches on a random subset of warm-up examples. We then post-train CoMT with reinforcement learning (RL). The sequence-level reward includes depth and object-grounding terms only for correctly answered natural-image questions, while on-policy distillation from a text-only teacher guides the textual reasoning steps on math and chart questions. Across 16 multimodal benchmarks, CoMT outperforms CoVT-4B by 4.8 points on average. Compared with Vero, a text-only RL baseline trained from the same base model on the same RL data, CoMT improves average accuracy on perception-centric benchmarks by 2.0 points and maintains comparable average scores on text reasoning-centric benchmarks.",
+      "authors": [
+        "Bomin Wei",
+        "Junwei Yu",
+        "Yiming Qin",
+        "Konstantinos Kallidromitis",
+        "Jiaxin Ge",
+        "Trevor Darrell",
+        "XuDong Wang"
+      ],
+      "categories": [
+        "cs.CV"
+      ],
+      "published": "2026-12-03T01:01:40Z",
+      "updated": "2026-12-03T01:01:40Z",
+      "pdf_url": "https://arxiv.org/pdf/2612.04778v1",
+      "abs_url": "https://arxiv.org/abs/2612.04778",
+      "topics": [
+        "rl",
+        "distillation"
+      ],
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.04778",
+      "summary_zh": "",
+      "impact_score": null
+    },
+    {
+      "id": "2612.04777",
+      "title": "WorldPrism: 3D Consistency for Video World Models via Bidirectional Cross-Space Verification",
+      "abstract": "Video world models aim to generate temporally coherent visual observations conditioned on actions, but often suffer from 3D geometric inconsistencies such as spatial drift, object deformation, and perspective violations, which limit their reliability in downstream tasks. We propose WorldPrism, a post-training framework that improves 3D consistency via reinforcement learning without modifying the base model architecture. The central challenge lies in designing a reliable reward signal. To address this, we introduce Bidirectional Geometry-Flow Verification, a bidirectional cross-space mechanism that evaluates consistency through two complementary paths: (i) lifting 2D optical flow into 3D to measure position-space agreement, and (ii) projecting reconstructed 3D geometry to match the point correspondence. By leveraging these two independent and complementary signals, this design mitigates the blind spots of unilateral 2D evaluation. We further incorporate hierarchical temporal evaluation to capture both local and long-range geometric consistency. Experiments on diverse datasets demonstrate that WorldPrism achieves state-of-the-art 3D consistency while preserving visual quality and generative diversity.",
+      "authors": [
+        "Hengyu Liu",
+        "Jiahao Lu",
+        "Ruijie Zhu",
+        "Sixiao Zheng",
+        "Yuan Liu",
+        "Wenbo Hu",
+        "Ying Shan"
+      ],
+      "categories": [
+        "cs.CV"
+      ],
+      "published": "2026-12-03T00:55:36Z",
+      "updated": "2026-12-03T00:55:36Z",
+      "pdf_url": "https://arxiv.org/pdf/2612.04777v1",
+      "abs_url": "https://arxiv.org/abs/2612.04777",
+      "topics": [
+        "world-model",
+        "rl"
+      ],
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.04777",
+      "summary_zh": "",
+      "impact_score": null
+    },
+    {
+      "id": "2612.04759",
+      "title": "Nostos: Towards Place Permanence in Interactive World Generation",
+      "abstract": "When a user explores an interactive video world and returns to an earlier viewpoint, the surrounding scene should still be there even as characters and vehicles move on. Current streaming world models lack this place permanence: even with a full lifelong key-value (KV) cache, past tokens remain in their original camera views, so the scene drifts upon return. We present Nostos, a view-aligned projective memory for streaming video diffusion transformers (DiTs) that adds only 0.115% trainable parameters without modifying the backbone or its KV cache. At each segment, Nostos retrieves recent and long-lag past views by 3D frustum overlap, warps them into the live camera in pixel space, and re-encodes them with causal reliability cues. Simply injecting warped views would drag moving subjects back to past poses. Instead, a reader trained on causal past prefixes uses a static-surface prior and Null-slotted cross-attention to reuse static structure and keep foreground actors coherent and moving. Conditioning only the high-noise denoising steps anchors coarse 3D layout, while unconditioned low-noise steps avoid blurring fine texture under monocular warp errors. Nostos raises revisit background PSNR over native Hy-Nomas from 10.78 to 16.46 dB on third-person game loops and 8.55 to 14.46 dB in CARLA, and lifts held-out first-person endpoint PSNR from 9.72 to 13.67 dB. Across these benchmarks, it also outperforms Matrix-Game 3.5, Memorizon, and SANA-WM in revisit fidelity, even when they receive the initial frame on text-only prompts, and generalizes to single-image-initialized worlds.",
+      "authors": [
+        "Guoxi Huang"
+      ],
+      "categories": [
+        "cs.CV",
+        "cs.AI",
+        "cs.GR",
+        "cs.RO"
+      ],
+      "published": "2026-12-03T00:20:18Z",
+      "updated": "2026-12-03T00:20:18Z",
+      "pdf_url": "https://arxiv.org/pdf/2612.04759v1",
+      "abs_url": "https://arxiv.org/abs/2612.04759",
+      "topics": [
+        "world-model",
+        "video-gen"
+      ],
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.04759",
+      "summary_zh": "",
+      "impact_score": null
+    }
+  ]
+}
