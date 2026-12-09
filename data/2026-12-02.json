@@ -1,6 +1,6 @@
 {
   "date": "2026-12-02",
-  "generated_at": "2026-12-08T14:38:41.108452+00:00",
+  "generated_at": "2026-12-09T15:30:57.523800+00:00",
   "topics": {
     "world-model": {
       "name_zh": "世界模型",
@@ -3148,7 +3148,7 @@
     {
       "id": "2612.03069",
       "title": "Learning Reusable Skills from Self-Correction for Mathematical Reasoning",
-      "abstract": "Recent advances in self-correction (SC) and self-improvement (SI) offer new ways to improve large language models' reasoning. A natural approach is to accumulate correction experience as reusable skills to guide subsequent problem solving. To this end, we propose Self-Correction to Self-Evolution (SC2SE), an agentic test-time learning framework for mathematical reasoning. With model parameters frozen and without requiring ground-truth answers as learning feedback, SC2SE learns from its own verification and revision experience through four collaborating agents for problem solving, stepwise correction, skill evolution, and role calibration. These agents distill correction experience into skills; role calibration checks each skill's suitability for the solver role before and after skill aggregation, turning diagnoses of existing solutions into actionable guidance for subsequent problem solving. The updated skill library guides the next round of problem solving (correction $\\rightarrow$ skill accumulation $\\rightarrow$ skill-assisted answering $\\rightarrow$ further correction). We conduct same-pool evaluation on four mainstream large language models and five public mathematics datasets. With the learned skills, mean initial-answer accuracy (ACC) is 4.9 percentage points higher than for the shared initial answers. After correction, the mean ACC of full SC2SE is 14.3 percentage points higher than the highest mean ACC among the baselines. Together with component comparisons and process case studies, these results support the complementary roles of self-correction and skill accumulation: correction provides experience for skill learning, while accumulated skills guide the solver before correction.",
+      "abstract": "Recent advances in self-correction (SC) and self-improvement (SI) offer new ways to improve large language models' reasoning. A natural approach is to accumulate correction experience as reusable skills to guide subsequent problem solving. To this end, we propose Self-Correction to Self-Evolution (SC2SE), an agentic test-time learning framework for mathematical reasoning. With model parameters frozen and without requiring ground-truth answers as learning feedback, SC2SE learns from its own verification and revision experience through four collaborating agents for problem solving, stepwise correction, skill evolution, and role calibration. These agents distill correction experience into skills; role calibration checks each skill's suitability for the solver role before and after skill aggregation, turning diagnoses of existing solutions into actionable guidance for subsequent problem solving. The updated skill library guides the next round of problem solving (correction $\\rightarrow$ skill accumulation $\\rightarrow$ skill-assisted answering $\\rightarrow$ further correction). We conduct same-pool evaluation on four mainstream large language models and five public mathematics datasets. With the learned skills, mean initial-answer accuracy (ACC) is 4.0 percentage points higher than for the shared initial answers. After correction, the mean ACC of full SC2SE is 11.2 percentage points higher than the highest mean ACC among the baselines. Together with component comparisons and process case studies, these results support the complementary roles of self-correction and skill accumulation: correction provides experience for skill learning, while accumulated skills guide the solver before correction.",
       "authors": [
         "Rui Zou",
         "Yutao Zhu",
@@ -3159,8 +3159,8 @@
         "cs.AI"
       ],
       "published": "2026-12-02T03:27:36Z",
-      "updated": "2026-12-06T14:54:04Z",
-      "pdf_url": "https://arxiv.org/pdf/2612.03069v2",
+      "updated": "2026-12-08T15:29:50Z",
+      "pdf_url": "https://arxiv.org/pdf/2612.03069v3",
       "abs_url": "https://arxiv.org/abs/2612.03069",
       "topics": [
         "other"
@@ -3399,8 +3399,8 @@
     },
     {
       "id": "2612.02954",
-      "title": "Beyond Routing Flips: Asymmetric Silencing, Phase Bifurcation, and Bitwise-Exact Diagnosis of MoE Reinforcement Learning",
-      "abstract": "Prior work links train-inference mismatch to RL instability and MoE routing flips, yet leaves open how much mismatch survives routing replay, how upstream BF16 divergence interacts with PPO clipping at fixed weights, and why larger mismatch acts non-monotonically online. Using a bitwise-exact reference across three MoE families (16-48 layers) and 15 GRPO runs, we quantitatively resolve all three questions. Our row-scaled Ozaki integer reference reduces BF16 routing flips from 40.4% on OLMoE-1B-7B (16L), 59.7% on DeepSeek-V2-Lite (26L), and 95.8% on Qwen3-30B-A3B-Base (48L) to 0.000% ($|Δ\\mathrm{ppl}| \\le 0.04\\%$), with zero divergence across RTX 4090, A100, H100, and 4.87M online RL tokens; full-layer integer KV caching speeds its A100 decoder $14.16\\times$ (223.5 to 15.6 s, 0/788.6M BF16 diffs). When mismatch enters clipped GRPO ratios, PPO clipping--not ratio reweighting alone--induces asymmetric silencing that suppresses high-entropy positive-advantage signal ~2:1 over negative signal (-3.17% vs. -1.66%, driven by 3,427 unclipped $A<0, r>1.2$ tokens; 100/100 batches). Routing flips cascade $14.7\\times$ across depth yet explain ~70% of silencing, leaving a ~30% zero-flip floor beyond single-step routing replay; paradoxically, low-entropy tokens flip routes more (48.3% vs. 42.1%) with 0.00% silencing, and silencing peaks at prefill position 0 (1.09%) rather than sequence tails. Finally, warm AdamW curvature damps step-50 parameter shifts $4.6$--$14.5\\times$ below cold-start probes, and online rollouts decouple local clipping from endpoints: native logged runs over-sharpen in 3/3 seeds (exploratory -2.58 pp, 74.5% of the net drop on solidly solvable items), while $10\\times$ heavier noisy clipping blocks sharpening in 3/3 seeds, producing an orthogonal phase bifurcation and a null preregistered interaction (+0.20 pp, 90% CI [-5.60, +6.00]).",
+      "title": "Beyond Routing Flips: Asymmetric Silencing, Entropy Divergence, and Bitwise-Exact Diagnosis of MoE Reinforcement Learning",
+      "abstract": "In reinforcement learning for sparse Mixture-of-Experts (MoE) models, clipped objectives convert numerical differences between sampler and trainer into directional training-signal bias. We trace this effect with a bitwise-consistent reference across three MoE families and 15 GRPO runs. Under reduction-order perturbations, row-scaled Ozaki reduces BF16 routing flips from 40.4% (OLMoE, A100), 59.7% (DeepSeek-V2-Lite, H100), and 95.8% (Qwen3-30B-A3B-Base, H100) to zero (absolute relative perplexity change at most 0.04%). Separate OLMoE checks cover RTX 4090/A100 replay and 4.87 million online A5 tokens. Optimized Ozaki decoding achieves a 14.16x median paired speedup over the original implementation on A100. Across 300 replay batches, 4,741 of 15,911 silenced tokens (29.80%) had identical expert sets at the current position. Replaying only that position restored none. Causal-prefix replay restored 4,432 of 4,741 (93.48%). Full-batch replay restored 15,301 original events but newly silenced 1,033 tokens. In all four step-zero disagreements between replay scopes, changing only the expert assignments of zero-valued peer rows reversed silencing in both directions with focal prefix routes fixed. In the highest entropy quartile of the A0-s2 repeat, PPO clipping reduced positive and negative coefficient mass by 3.17% and 1.66% relative to detached ratios. Their pooled ratio fell 1.54%, with decreases in 95 of 100 batches. Tightening the lower clipping bound or relaxing the upper bound narrowed the gap through different mechanisms in offline replay. Warm AdamW state attenuated step-50 perturbations by 4.6-14.5x relative to cold probes. Across all three seeds, visited-prefix entropy was lower in native logged than detached runs and higher in the noisy comparison. Accuracy contrasts remained inconclusive (preregistered A5 minus A0_det: -0.68 percentage points, 90% Welch CI [-2.08,+0.71]).",
       "authors": [
         "Zhiyuan Zhang"
       ],
@@ -3408,8 +3408,8 @@
         "cs.LG"
       ],
       "published": "2026-12-02T01:04:18Z",
-      "updated": "2026-12-02T01:04:18Z",
-      "pdf_url": "https://arxiv.org/pdf/2612.02954v1",
+      "updated": "2026-12-08T09:34:10Z",
+      "pdf_url": "https://arxiv.org/pdf/2612.02954v2",
       "abs_url": "https://arxiv.org/abs/2612.02954",
       "topics": [
         "rl"
