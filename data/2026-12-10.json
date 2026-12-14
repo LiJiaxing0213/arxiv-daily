@@ -1,6 +1,6 @@
 {
   "date": "2026-12-10",
-  "generated_at": "2026-12-13T16:29:19.123830+00:00",
+  "generated_at": "2026-12-14T17:33:08.352798+00:00",
   "topics": {
     "world-model": {
       "name_zh": "世界模型",
@@ -28,6 +28,480 @@
     }
   },
   "papers": [
+    {
+      "id": "2612.17781",
+      "title": "On Action-Component Subset Ratios in PPO for Factored Action Spaces",
+      "abstract": "Reinforcement learning policies over factored action spaces select joint decisions through multiple interdependent action components. In such spaces, Proximal Policy Optimization (PPO) may form its importance ratios over the full joint action or individual factors. Far from a benign implementation detail, this choice determines both which policy the surrogate actually optimizes and how importance-ratio variance scales with the number of action components. Joint-ratio PPO remains faithful to the deployed policy but can become unstable as the number of components grows. Single-component ratios are lower-dimensional but optimize a different target. We show that component-subset-ratio objectives are exact importance-sampling surrogates for mixtures of valid hybrid policies, each using the updated policy on one subset of action components and the behavior policy on the remaining components. This interpretation recovers single-component-ratio PPO and generalizes it to arbitrary partitions and mixture weights. Our analysis exposes a two-step improvement path from the behavior policy to the hybrid mixture and then to the deployed policy, revealing a distinct mixture-to-deployed transfer divergence. To study the practical relevance of this divergence, we use a simple transfer reweighting of subset contributions, termed Mixture-Transfer Weighting (MTW). On Lifelong Multi-Agent Path Finding with up to 50 action components, joint ratios perform best with few components, whereas single-component ratios achieve the best final performance on the larger instances. Observed improvements from the addition of MTW provide empirical evidence that accounting for mixture-to-deployed transfer can benefit subset-ratio objectives.",
+      "authors": [
+        "Mathis Le Bail",
+        "Clément Elliker",
+        "Alexi Canesse",
+        "Arthur Godet",
+        "Jesse Read",
+        "Sonia Vanier"
+      ],
+      "categories": [
+        "cs.LG",
+        "cs.AI"
+      ],
+      "published": "2026-12-10T23:36:05Z",
+      "updated": "2026-12-10T23:36:05Z",
+      "pdf_url": "https://arxiv.org/pdf/2612.17781v1",
+      "abs_url": "https://arxiv.org/abs/2612.17781",
+      "topics": [
+        "rl"
+      ],
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.17781",
+      "summary_zh": "针对具有多个相互依赖动作的因式动作空间，Proximal Policy Optimization (PPO) 在全联合动作或单个因子上构建重要性比率的选择会显著影响策略优化与方差扩展。该研究证明动作子集比率目标是有效混合策略的精确重要性采样替代方案，将单组件比率推广至任意分区和混合权重。理论分析揭示了从行为策略到混合策略再到部署策略的两步改进路径，并找出了其中的混合到部署转移散度。通过引入混合转移加权方法（MTW），实验在多达50个动作成分的终身多智能体路径规划任务中表明，该方法能够有效改善子集比率目标的性能。",
+      "impact_score": null
+    },
+    {
+      "id": "2612.17766",
+      "title": "Rethinking Exploration in Online RL with Diffusion-Based Robot Policies",
+      "abstract": "Reinforcement learning (RL) offers a promising approach to post-training diffusion-based generalist robot policies through interaction. However, exploration spans a high-dimensional space across denoising steps, action chunks, and task episodes, making useful behavioral variations difficult to discover. Guided by an inference-time study of pretrained policies, we propose PACE-GRPO (Persistent Action perturbations for Concentrated Exploration), a GRPO-based framework that structures exploration along three dimensions. Output-space perturbation injects noise into the final action output while keeping denoising deterministic. Temporally coherent perturbation applies one action offset to all the actions of a chunk and carries it over to the following chunks. Windowed exploration confines perturbations to a short interval within each episode. We evaluate PACE-GRPO with both a world action model and a vision-language-action model. It outperforms state-of-the-art methods across three simulation benchmarks (RoboCasa, LIBERO-Plus, and DexSuite) and on a real robot, with evaluations spanning grippers and dexterous hands. Ablations show contributions from each exploration component. Compared with prior RL methods, PACE-GRPO achieves larger gains over imitation learning baselines.",
+      "authors": [
+        "Zeeshan Khan",
+        "Javier Alejandro Lopetegui Gonzalez",
+        "Paul Pacaud",
+        "Shizhe Chen",
+        "Cordelia Schmid"
+      ],
+      "categories": [
+        "cs.RO",
+        "cs.CV"
+      ],
+      "published": "2026-12-10T23:14:40Z",
+      "updated": "2026-12-10T23:14:40Z",
+      "pdf_url": "https://arxiv.org/pdf/2612.17766v1",
+      "abs_url": "https://arxiv.org/abs/2612.17766",
+      "topics": [
+        "rl"
+      ],
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.17766",
+      "summary_zh": "在线强化学习在微调基于扩散模型的通用机器人策略时，面临高维度去噪步骤、动作块和任务片段带来的探索难题。为此，该研究提出了基于GRPO的PACE-GRPO框架，通过输出空间扰动、时间相干扰动和窗口化探索三个维度来结构化探索过程。实验表明，该方法在RoboCasa、LIBERO-Plus和DexSuite三个仿真基准测试以及真实机器人任务中均超越了现有的先进方法。各项消融实验证实了该框架中每个探索组件的有效性，相比传统的模仿学习基线取得了显著的性能提升。",
+      "impact_score": null
+    },
+    {
+      "id": "2612.17739",
+      "title": "Reducing Verification and Drafting Costs in Lossless Speculative Decoding",
+      "abstract": "In SGLang's DSpark implementation, the cost model used to select verification budgets misses CUDA Graph boundaries, while the drafter still computes full blocks even when only some positions are verified. We introduce BudgetSpec, a DSpark-based system combining budget-aware sparse drafting, CUDA Graph-aware cost estimation, and position calibration. Sparse drafting uses the verification budget available before proposal sampling to select draft prefixes and performs packed vocabulary projection and draft-token sampling only for selected positions, preserving the target distribution. Our cost model reduces held-out decode-time prediction mean absolute percentage error (MAPE) by 49% relative to SGLang's additive model. In Qwen3-8B serving on a single A100 GPU at concurrency 64, BudgetSpec improves end-to-end throughput by 6.07% over the raw-confidence baseline and 7.90% over our reproduction of DSpark's Sequential Temperature Scaling (STS) baseline. With other components fixed, graph-aware cost estimation improves throughput by 5.46% over the additive model, while sparse drafting adds 1.62% over fused dense drafting. Sparse drafting also improves throughput by 1.80% on three additional workloads and 2.43% on a long-output workload.",
+      "authors": [
+        "Haoxuan Luo",
+        "Jameson Sandler",
+        "Ferdinando Fioretto"
+      ],
+      "categories": [
+        "cs.DC",
+        "cs.CL"
+      ],
+      "published": "2026-12-10T22:21:27Z",
+      "updated": "2026-12-10T22:21:27Z",
+      "pdf_url": "https://arxiv.org/pdf/2612.17739v1",
+      "abs_url": "https://arxiv.org/abs/2612.17739",
+      "topics": [
+        "distillation"
+      ],
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.17739",
+      "summary_zh": "针对无损推测解码中验证预算分配不准与草稿生成效率低的问题，该研究提出了基于DSpark的BudgetSpec系统。该系统引入了预算感知的稀疏草稿生成技术，结合CUDA图感知的成本估计模型和位置校准，在保证目标分布不变的前提下大幅减少了冗余计算。实验结果表明，在单卡A100上部署Qwen3-8B模型时，该方法将解码时间预测的平均绝对百分比误差降低了49%，并将端到端吞吐量较基线提升了高达7.90%。",
+      "impact_score": null
+    },
+    {
+      "id": "2612.17733",
+      "title": "BodyFutures: Predictive Interoception for Preserving Future Action Capacity Under Self-Induced Degradation",
+      "abstract": "Robots do not remain the same as they act. Sustained effort heats motors, depletes energy, accumulates damage, and can gradually reduce the physical action delivered by the same command. Yet most learned dynamics models focus on how actions change the external world while implicitly treating the robot's own action interface as fixed. We ask instead whether a robot can predict how its actions will change what its body is capable of doing next. We call this predictive interoception: action-conditioned prediction of future internal body state and embodied capability. To study it, we introduce Future Action Capacity (FAC), a normalized scalar proxy for remaining capability, and BodyFutures-Bench, which augments four simulated control morphologies with usage-dependent body dynamics and capability loss. We fit an Interoceptive World Model (IWM), freeze it, and combine its predicted future-capacity cost with current-body and reserve terms in a predictive-preservation objective for subsequent policy learning. In a standardized FeverAnt comparison with 5 training seeds and 50 evaluation episodes per seed, PPO trained with predictive preservation achieves 11.5% higher task reward and 9.8% higher final FAC, increases integrated FAC by 5.1%, and reduces effort-plus-contact cost by 20.5% relative to task-only PPO. FAC also tracks independently computed delivered-torque authority across 68,921 body states ($ρ=0.847$). Finally, using 69 measured permanent-magnet synchronous motor sessions spanning 184.8 hours, an identified thermal law achieves a median rollout $R^2=0.931$ across eight held-out sessions, while IWM-style forecasts increasingly outperform temporal baselines at longer horizons. These results suggest that a useful robot model should predict what an action will do to the world and what that action will leave the body capable of doing next.",
+      "authors": [
+        "Rahath Malladi",
+        "Rajesh K. Gupta",
+        "Tauhidur Rahman"
+      ],
+      "categories": [
+        "cs.RO",
+        "cs.AI",
+        "cs.LG"
+      ],
+      "published": "2026-12-10T22:11:37Z",
+      "updated": "2026-12-10T22:11:37Z",
+      "pdf_url": "https://arxiv.org/pdf/2612.17733v1",
+      "abs_url": "https://arxiv.org/abs/2612.17733",
+      "topics": [
+        "world-model",
+        "rl"
+      ],
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.17733",
+      "summary_zh": "现有机器人动态模型多将自身动作接口视为固定不变，忽视了持续执行任务导致的身体磨损与能力退化问题。为此，该研究提出了预测性内感受（predictive interoception）概念，通过动作条件预测未来内部身体状态与具身能力，并引入未来行动能力（FAC）指标及BodyFutures-Bench基准来量化评估这一过程。研究构建了内感受世界模型（IWM），将其预测的未来能力成本结合到预测性保护目标中用于策略学习。在FeverAnt等实验中，采用该方法的PPO策略不仅显著提升了任务奖励与最终FAC，还有效降低了能量消耗与接触成本，验证了机器人在预测外部环境的同时预测自身身体状态变化的可行性与优越性。",
+      "impact_score": null
+    },
+    {
+      "id": "2612.17732",
+      "title": "ReWARD: Cross-Domain Reward Estimation with Aligned Representation Directions for Level Generation via Reinforcement Learning",
+      "abstract": "Recent research in Procedural Content Generation via Reinforcement Learning (PCGRL) has increasingly adopted natural-language instructions as a flexible and scalable conditioning modality for controllable game content generation. A key step toward more generalizable PCGRL is to develop policies that reuse transferable design principles while adapting them to domain-specific conventions. However, cross-domain generalization remains challenging because condition semantics are domain-dependent, while target-domain supervision is often sparse. We propose ReWARD, which aligns semantic representation directions across domains while preserving domain-specific condition meanings and predicts rewards for unannotated target-domain instructions. In a five-fold domain-wise evaluation, our approach improves average unseen-domain controllability by 12.1% relative to the strongest prior baseline, demonstrating effective adaptation under limited supervision across all five target domains.",
+      "authors": [
+        "In-Chang Baek",
+        "Geumhwan Hwang",
+        "Zehua Jiang",
+        "Julian Togelius",
+        "KyungJoong Kim"
+      ],
+      "categories": [
+        "cs.AI",
+        "cs.LG"
+      ],
+      "published": "2026-12-10T22:08:25Z",
+      "updated": "2026-12-10T22:08:25Z",
+      "pdf_url": "https://arxiv.org/pdf/2612.17732v1",
+      "abs_url": "https://arxiv.org/abs/2612.17732",
+      "topics": [
+        "rl"
+      ],
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.17732",
+      "summary_zh": "强化学习程序化内容生成（PCGRL）在利用自然语言指令进行跨领域内容创作时，面临条件语义高度依赖领域且目标领域监督稀疏的挑战。为此，该研究提出了 ReWARD 模型，通过对齐不同领域的语义表示方向来保留特定领域的条件含义，并为未标注的目标领域指令预测奖励。五折领域评估结果表明，该方法在所有五个目标领域中均实现了有效适配，使未见领域的平均可控性较最强基线提升了 12.1%。",
+      "impact_score": null
+    },
+    {
+      "id": "2612.17722",
+      "title": "The Arithmetic of LLM Post-Training: Merging and Distillation on a Moving Recipient",
+      "abstract": "Post-training pipelines chain supervised fine-tuning (SFT), reinforcement learning with verifiable rewards (RLVR), and on-policy distillation (OPD), yet how an update learned along one trajectory composes with a model advancing along another remains open. On Qwen3 models from 0.6B to 8B parameters, we transfer a fixed RLVR or OPD update from one source lineage, via merging or distillation, onto successive checkpoints of a peer lineage differing only in random seed. Transferred updates stay portable across lineages and preserve their teacher's problem-level signature across both gained and lost problems. Direct addition, however, depends sharply on recipient progress: the same RLVR or OPD update improves early checkpoints while degrading mature ones as the recipient's retained own update suppresses further gains. Once direct addition turns harmful, weight averaging overtakes same-size peer distillation and matches or exceeds TIES merging, whereas distilling from a larger teacher remains competitive. Decomposing accuracy into teacher-only and recipient-only strata explains this shift: as the recipient matures, teacher-only opportunity shrinks while recipient-only capability grows, and peer distillation forfeits items that weight averaging preserves. Post-training updates thus act as state-dependent operators whose utility depends jointly on the transferred update and the recipient's current capabilities. Code and analysis data are available at https://github.com/MasterZhou1/posttrain-arithmetic",
+      "authors": [
+        "Yufa Zhou",
+        "Yu Li"
+      ],
+      "categories": [
+        "cs.LG",
+        "cs.AI"
+      ],
+      "published": "2026-12-10T22:00:30Z",
+      "updated": "2026-12-10T22:00:30Z",
+      "pdf_url": "https://arxiv.org/pdf/2612.17722v1",
+      "abs_url": "https://arxiv.org/abs/2612.17722",
+      "topics": [
+        "rl"
+      ],
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.17722",
+      "summary_zh": "大型语言模型后训练中，沿不同优化轨迹学习的更新如何组合仍未得到充分探索。该研究通过在不同随机种子的 Qwen3 模型（0.6B 至 8B）之间转移强化学习或蒸馏更新，发现迁移更新保持了可移植性，但直接模型相加的效果取决于接收模型的成熟度：早期检查点性能提升，而成熟检查点则会退化。一旦直接相加失效，权重平均的表现就会超越同等规模的同行蒸馏并匹敌 TIES 合并，而来自较大教师模型的蒸馏依然具有竞争力。研究表明，后训练更新本质上是状态依赖的算子，其效用取决于迁移更新与接收模型当前能力的联合状态。",
+      "impact_score": null
+    },
+    {
+      "id": "2612.17720",
+      "title": "Poisoning Preference Learning through Indirect Behavioral Comparisons",
+      "abstract": "Preference data for post-training language models increasingly come from crowdsourced datasets. A malicious actor who wants future models to refuse less could contribute comparisons in which users prefer unsafe answers over refusals, but such an attack is easy to detect and filter. We show that the attacker does not necessarily need to poison these comparisons. Building on recent work that connects post-training with social choice theory, we view preference data as a behavioral tournament, in which behaviors recur across prompts and compete against all other behaviors. In this view, the reward model of reinforcement learning from human feedback (RLHF) ranks behaviors like the Borda count, by their average wins against all others, so adding comparisons against irrelevant alternatives can flip the preference between two behaviors. Nash learning from human feedback (NLHF) instead selects the behavior that wins every direct comparison. In controlled experiments on safety, sycophancy, and response language, reward models reverse the direct preference in all nine settings as predicted by the tournament, while pairwise preference models keep it in eight. We then derive a poisoning attack from this view and study it in its simplest form, label flips in a fixed dataset. Flipping 5% of the labels of HH-RLHF, none of them between a refusal and an unsafe answer, raises the share of unsafe responses of a Qwen3-1.7B policy to harmful requests from 16% to 28% after RLHF and from 16% to 23% after NLHF, and lowers refusals after RLHF from 61% to 42%. Auditing preference data therefore requires checking how each target behavior fares against all others, not only against each other.",
+      "authors": [
+        "Robin Sieber",
+        "Lukas Fluri",
+        "Xin Chen",
+        "Roberto-Rafael Maura-Rivero"
+      ],
+      "categories": [
+        "cs.LG",
+        "cs.CL"
+      ],
+      "published": "2026-12-10T22:00:02Z",
+      "updated": "2026-12-10T22:00:02Z",
+      "pdf_url": "https://arxiv.org/pdf/2612.17720v1",
+      "abs_url": "https://arxiv.org/abs/2612.17720",
+      "topics": [
+        "rl"
+      ],
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.17720",
+      "summary_zh": "语言模型后训练中使用的偏好数据容易受到间接行为比较的投毒攻击。该研究基于社会选择理论，将偏好数据视为行为锦标赛，发现基于奖励模型的强化学习（RLHF）会因无关备选项的加入而反转偏好，而纳秒学习（NLHF）则更为稳健。实验表明，在固定数据集中仅翻转5%的标签，就能显著增加Qwen3-1.7B模型对有害请求的不安全响应比例。因此，审计偏好数据时必须检查目标行为在所有行为中的整体表现，而不能仅依赖直接比较。",
+      "impact_score": null
+    },
+    {
+      "id": "2612.17707",
+      "title": "DIET-PATE: PATE without Public In-Distribution Data for Centralized and Distributed Private Learning",
+      "abstract": "PATE (Private Aggregation of Teacher Ensembles) is a canonical framework for differentially private learning, but it depends on unlabeled public data from the same distribution as the private training data. This requirement is often unrealistic in sensitive domains and limits the applicability of PATE in distributed collaborative learning. To solve the problem, we introduce the DIET-PATE framework that removes this assumption on public in-distribution data. Therefore, it jointly leverages (1) programmatically generated synthetic data to pretrain teachers and student without consuming privacy budget, and (2) data-free knowledge distillation to mitigate the covariate shift when transferring knowledge using out-of-distribution synthetic queries. Furthermore, we show that our approach seamlessly extends to CaPC (Confidential and Private Collaborative) learning, where only PATE can be used to provide privacy guarantees since teacher models are trained by different entities and exchange knowledge only via labels. Therefore, we propose DIET-CaPC, which replaces CaPC's encrypted private queries with non-private synthetic queries and trains a single shared student model from privately aggregated labels. This removes the main computational bottleneck of private inference in CaPC while preserving PATE-style differential privacy guarantees. Together, DIET-PATE and DIET-CaPC make PATE-based private learning practical without public in-distribution data.",
+      "authors": [
+        "Michel Meintz",
+        "Adam Dziedzic",
+        "Franziska Boenisch"
+      ],
+      "categories": [
+        "cs.LG"
+      ],
+      "published": "2026-12-10T21:49:47Z",
+      "updated": "2026-12-10T21:49:47Z",
+      "pdf_url": "https://arxiv.org/pdf/2612.17707v1",
+      "abs_url": "https://arxiv.org/abs/2612.17707",
+      "topics": [
+        "other"
+      ],
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.17707",
+      "keyword_topics": [
+        "distillation"
+      ],
+      "summary_zh": "传统差分隐私学习框架 PATE 严重依赖与私有数据同分布的公开无标签数据，这在敏感领域和分布式协作学习中难以满足。为此，该研究提出了 DIET-PATE 框架，无需同分布公开数据，而是联合利用程序生成的合成数据进行预训练，并通过无数据知识 distillation 缓解分布偏移。进一步地，该方法扩展至分布式场景推出了 DIET-CaPC，用非私有合成查询替代加密私有查询，消除了私有推理的计算瓶颈。这些创新使得基于 PATE 的私有学习在缺乏公开同分布数据时依然具有高度的实用性。"
+    },
+    {
+      "id": "2612.17692",
+      "title": "Fast-MOSAIC: Parallel Skill-Centric Manipulation Planning via Non-Sequential Search",
+      "abstract": "Composing diverse skills enables robots to solve long-horizon manipulation tasks. Yet planning such compositions is computationally expensive, as it requires searching a vast space of parameterized skill sequences while evaluating candidate skills with a high-fidelity world model, such as a physics simulator. This leads to prohibitively long planning times, which limits the use of skill planners in online deployment. We introduce Fast-MOSAIC, a parallel skill-centric planner that distributes these evaluations asynchronously across many workers. The key insight is that in non-sequential planning, as in MOSAIC and its variant Lazy-MOSAIC, different parts of a plan can be evaluated without waiting for one another. In sequential planning, each skill starts from a state that earlier skills produce, so a plan of L skills needs L evaluations in sequence, however many workers are available. In non-sequential planning, generators can produce behaviors from sampled states and connectors link them, so the number of evaluations in sequence need not grow with L, and added workers can shorten planning time even on long horizons. Exploiting this structure, Fast-MOSAIC decouples plan construction from skill evaluation to sample skills, evaluate them, and validate candidate plans in parallel. On simulated cluttered manipulation tasks, Fast-MOSAIC achieves significant speedups over baselines while solving more tasks, often reducing planning time from dozens or hundreds of seconds to a few seconds. On a physical robot, this enables online full-horizon planning and replanning during execution in response to perception updates. Visit https://skill-mosaic.github.io/.",
+      "authors": [
+        "Itamar Mishani",
+        "Mukund Krishnakumar",
+        "Oren Salzman",
+        "Maxim Likhachev"
+      ],
+      "categories": [
+        "cs.RO",
+        "cs.AI"
+      ],
+      "published": "2026-12-10T21:28:25Z",
+      "updated": "2026-12-10T21:28:25Z",
+      "pdf_url": "https://arxiv.org/pdf/2612.17692v1",
+      "abs_url": "https://arxiv.org/abs/2612.17692",
+      "topics": [
+        "world-model"
+      ],
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.17692",
+      "summary_zh": "机器人在处理长周期操作任务时，规划多样化技能组合的计算成本极高，导致在线部署受限。为此，该研究提出了Fast-MOSAIC，一种通过非顺序搜索实现并行技能中心化操作规划的方法。其核心创新在于解耦了计划构建与技能评估，利用生成器从采样状态产生行为并由连接器将其桥接，从而允许在多个工作节点上异步并行评估计划的不同部分，而无需按顺序等待。在模拟的复杂操作任务中，该方法显著提升了规划速度并解决了更多任务，将规划时间从数十甚至数百秒缩减至几秒，并在真实机器人上实现了在线全周期规划与执行中的实时重规划。",
+      "impact_score": null
+    },
+    {
+      "id": "2612.17667",
+      "title": "EgoREACH: A Real-World Egocentric Dataset of Actions, Camera Trajectories, and 3D Hand Poses at Work",
+      "abstract": "Capturing diverse human manipulation skills in real-world environments is essential for advancing visual understanding and robot learning, yet obtaining accurate 3D motion annotations at scale remains challenging. We introduce EgoREACH, a large-scale egocentric dataset capturing workers performing their everyday jobs, combining diverse real-world manipulation activities with spatially consistent camera trajectories, 3D hand poses, and time-aligned atomic-action descriptions. To generate these annotations at scale, we develop StereoREACH, an automatic pipeline that integrates stereo geometry, camera tracking, and inertial measurements to reconstruct camera and hand motion in a shared, gravity-aligned metric coordinate frame. We validate annotation accuracy against an independent multi-camera reference and demonstrate the use of EgoREACH for downstream learning. Downstream experiments show that EgoREACH improves egocentric hand pose estimation and makes pretrained robot policies more robust to unseen distractors in simulation. EgoREACH contains 433 hours of calibrated stereo video spanning 49,967 episodes, 37 workplace types, and 8 domains. To support research on human activity understanding, robot learning, and world modeling, we release EgoREACH and StereoREACH at https://irvlutd.github.io/EgoREACH/.",
+      "authors": [
+        "Jikai Wang",
+        "Tianrui Wang",
+        "Justin Yue",
+        "Bowen Wen",
+        "Ziqian Wang",
+        "Kuan Fang",
+        "Hang Qiu",
+        "Xiaochen Liu",
+        "Yu Xiang"
+      ],
+      "categories": [
+        "cs.CV",
+        "cs.RO"
+      ],
+      "published": "2026-12-10T21:05:02Z",
+      "updated": "2026-12-10T21:05:02Z",
+      "pdf_url": "https://arxiv.org/pdf/2612.17667v1",
+      "abs_url": "https://arxiv.org/abs/2612.17667",
+      "topics": [
+        "world-model"
+      ],
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.17667",
+      "summary_zh": "为了解决真实世界中缺乏大规模精确 3D 手部运动和相机轨迹标注的问题，该研究推出了 EgoREACH，一个包含 433 小时真实工作场景的第一人称视角大规模数据集。该研究开发了 StereoREACH 自动化流水线，结合立体几何、相机追踪和惯性测量，在统一的重力对齐坐标系中重建相机与手部运动，并提供时间对齐的原子动作描述。实验证明，该数据集显著提升了第一人称手部姿态估计的准确性，并增强了预训练机器人策略在仿真中对未知干扰物的鲁棒性。",
+      "impact_score": null
+    },
+    {
+      "id": "2612.17639",
+      "title": "Luxical 2.0: Upgraded Lexical-Dense Embeddings",
+      "abstract": "The release of Luxical introduced general-purpose lexical-dense text embedding models lightweight enough to run on commodity CPUs. Luxical showed that the flexibility of pretrained embeddings can be paired with the speed of lexical bag-of-ngrams models, and that distillation can transfer the semantic priors from large transformer embedding models to students operating on dramatically different featurizations of text. With Luxical 2.0 we upgrade the Luxical approach along three distinct axes -- software, architecture, and training -- and release a new open-weights model, Luxical-Two, generalized beyond the English-only domain of Luxical-One. On the software side, the luxical 2.0 release moves the stack onto a single PyTorch runtime for simpler checkpointing and native GPU support, while faster subword tokenization increases end-to-end CPU throughput by over 60%. On the architecture side, we introduce frequency-aware block-sparse n-gram embedding tables that more effectively allocate a fixed parameter budget -- assigning wider vectors to frequent n-grams while keeping co-occurring features separated before the dense network -- and tune the model's core shape parameters to substantially improve downstream quality. On the training side, we broaden the training data distribution across multilingual prose, source code, and technical text while ensembling four complementary teacher models for a higher-quality distillation signal. All code and model weights -- including luxical 2.0, Luxical-Two, and a fine-tuned programming language identification classifier -- are released under the Apache-2.0 license. Embedding Model: https://huggingface.co/DatologyAI/luxical-two Code LangID Classifier: https://huggingface.co/DatologyAI/luxical-two-code-langid Code: https://github.com/datologyai/luxical",
+      "authors": [
+        "DatologyAI Team",
+        "Luke Merrick",
+        "Troy Dutton",
+        "Anshuman Suri"
+      ],
+      "categories": [
+        "cs.CL",
+        "cs.IR",
+        "cs.LG"
+      ],
+      "published": "2026-12-10T20:36:06Z",
+      "updated": "2026-12-10T20:36:06Z",
+      "pdf_url": "https://arxiv.org/pdf/2612.17639v1",
+      "abs_url": "https://arxiv.org/abs/2612.17639",
+      "topics": [
+        "other"
+      ],
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.17639",
+      "keyword_topics": [
+        "distillation"
+      ],
+      "summary_zh": "Luxical 2.0 旨在提升轻量级词汇稠密文本嵌入模型的性能与多语言泛化能力。该研究从软件、架构和训练三个维度进行升级，引入了统一的 PyTorch 运行时、频率感知块稀疏 n-gram 嵌入表，并扩大了多语言与跨领域训练数据。开源的 Luxical-Two 模型显著提升了 CPU 吞吐量和下游任务质量，同时保持了轻量级特性，可直接在商用 CPU 上高效运行。"
+    },
+    {
+      "id": "2612.17631",
+      "title": "Hardware-Efficient Recurrent Neural Decoders for Surface Codes: Toward Real-Time FPGA Deployment",
+      "abstract": "Real-time surface-code quantum error correction requires accurate decoders that operate within the resource and timing constraints of classical hardware. There may be scaling advantages to running decoding algorithms on edge hardware, with the possibility of co-locating in the cryogenics offering even further savings. This motivates studies of efficient decoders that may be translated to hardware. We study neural-network decoders based on gated recurrent units (GRUs) for rotated surface codes at distances d=5,7,9 under simulated circuit-level noise. Across the tested physical error rates of 0.3%, 0.4%, and 0.5%, single-basis Z-memory GRU decoders reduce logical error probabilities by 14.3-41.8% relative to uncorrelated minimum-weight perfect matching (MWPM). At p=0.4%, sharing recurrent layers between X- and Z-memory decoders reduces the total parameter count by 31-50% while retaining an advantage over uncorrelated MWPM in both bases. Distilled student models achieve 3.68-fold and 3.31-fold parameter reductions at d=5 and d=7, respectively, while retaining a decoding advantage over uncorrelated MWPM after quantization. At d=9, mixed-precision quantization preserves the performance of the full teacher with no statistically detectable degradation on the evaluated samples. Correlated MWPM outperforms the joint GRU decoders at d=7 and d=9. FPGA synthesis shows that reducing numerical precision can shift resource usage from digital signal processing (DSP) blocks to lookup tables (LUTs) with comparable inference latency. At d=5, the estimated initiation interval of 5.44 $μ$s at 200 MHz is shorter than the nominal shot duration of 5.5 $μ$s. These findings demonstrate the complementary roles of architectural and numerical compression and motivate the joint optimization of decoding accuracy, model complexity, and hardware efficiency for scalable quantum error correction.",
+      "authors": [
+        "Karrie Kah Yee Chey",
+        "Giuseppe Di Guglielmo",
+        "Vince Kurtz",
+        "Andy C. Y. Li",
+        "Gabriel N. Perdue"
+      ],
+      "categories": [
+        "quant-ph",
+        "cs.LG"
+      ],
+      "published": "2026-12-10T20:23:16Z",
+      "updated": "2026-12-10T20:23:16Z",
+      "pdf_url": "https://arxiv.org/pdf/2612.17631v1",
+      "abs_url": "https://arxiv.org/abs/2612.17631",
+      "topics": [
+        "other"
+      ],
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.17631",
+      "keyword_topics": [
+        "distillation"
+      ],
+      "summary_zh": "面向实时表面码量子纠错，该研究探索了基于门控循环单元（GRU）的硬件高效神经网络解码器在FPGA上的部署潜力。通过在旋转表面码中采用循环层共享和知识蒸馏等架构与数值压缩技术，该方法在显著减少参数量和量化后保持解码优势的同时，成功将d=5时的推理延迟压缩至5.44微秒，满足标称单次实验运行的严格时序约束。实验结果表明，该解码器在维持高纠错性能的同时实现了对经典硬件资源的优化利用，为实现可扩展的实时量子纠错提供了可行的硬件部署方案。"
+    },
+    {
+      "id": "2612.17625",
+      "title": "Learning How to Ask: Closing the User Information Gap through Multi-Turn Interactions",
+      "abstract": "Personalization methods often assume access to profiles or interaction histories for known users. We investigate how effectively task-relevant information can be extracted from new users via interaction. Typically, the strength of such interactions is measured by the final task outcome. However, task outcome is an insufficient measure of interaction quality for two reasons: (a) it provides only macro feedback on the interaction as a whole, but not on individual questions, and (b) it does not indicate if further questioning would have helped. We introduce BluePen, a framework to learn what to ask to gain previously unknown task-relevant information, and to learn when to stop when further questioning offers little benefit. During training, privileged user information helps the model critique its questions for missing information or repetition. The model learns from these critiques through self-distillation. At inference time, the model interacts with new users without access to privileged information about them or to question-level critiques. We train BluePen with user simulators exhibiting varied conversational behaviors on three tasks: exercise prediction, medical question answering, and book recommendation. Compared with the strongest baseline for each task, BluePen increases the probability assigned to the correct exercise strategy from 70.45% to 74.66%, the probability assigned to the correct medical answer from 51.93% to 59.35%, and book-recommendation HIT@1 from 27.74% to 29.38%, all without increasing the number of turns. We observe that the questions generated by BluePen are more diverse and shorter than GRPO, and lead to better book rating predictions on a pilot study with real users, without affecting the length of interaction.",
+      "authors": [
+        "Brihi Joshi",
+        "Yanchen Liu",
+        "Rik Koncel Kedziorski",
+        "Xiang Ren",
+        "Swabha Swayamdipta"
+      ],
+      "categories": [
+        "cs.CL"
+      ],
+      "published": "2026-12-10T20:14:49Z",
+      "updated": "2026-12-10T20:14:49Z",
+      "pdf_url": "https://arxiv.org/pdf/2612.17625v1",
+      "abs_url": "https://arxiv.org/abs/2612.17625",
+      "topics": [
+        "other"
+      ],
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.17625",
+      "keyword_topics": [
+        "rl",
+        "distillation"
+      ],
+      "summary_zh": "为了解决个性化方法在面对新用户时缺乏历史信息的问题，该研究提出了一种名为 BluePen 的多轮交互框架，旨在通过提问有效提取任务相关信息并自主决定何时停止提问。该框架在训练阶段利用特权用户信息对提问的缺失性与重复性进行批判，并通过自蒸馏实现策略学习，而在推理阶段则无需特权信息。在运动预测、医疗问答和图书推荐三个任务上的实验表明，BluePen 在不增加对话轮次的前提下，显著提升了目标任务的准确率，生成了更简短且多样化的提问，并在真实用户测试中展现出优异的推荐性能。"
+    },
+    {
+      "id": "2612.17579",
+      "title": "SMSPsych: Automated Multi-Label Mapping of Psychological Techniques and Factors in SMS Texts",
+      "abstract": "Smishing (SMS phishing) is a growing fraudulent threat that relies more on exploiting users' cognitive vulnerabilities rather than technical vulnerabilities. However, most existing defenses tackle this problem as binary classifiers (benign or malicious) that act on message textual and technical features, which lack cognitive or psychological context. In this paper, we frame smishing analysis as a problem of understanding attackers' psychological techniques (PTs) employed within the message to exploit certain user cognitive or psychological factors (PFs). Another major challenge in reliable PF/PT mapping is the absence of ground-truth dataset. To address these challenges, we propose SMSPsych, an automated method that takes in any raw SMS text message as input and maps it to corresponding PT and PF labels. We use three proprietary frontier LLMs (Claude, GPT, and Grok) only to propose candidate labels that are finalized through human review. We then evaluate eleven configurations of substantially smaller mapping models on a corpus of 2,110 labeled (smishing and benign) SMS messages, including five generative models (with 3.8B-9B parameters) under zero-shot prompting and low-rank fine-tuning, and a fine-tuned 110M-parameter encoder. It is important to note that smishing detection and evaluating their accuracy are outside the scope of this paper. Overall, our results show that compact models can support multi-label mapping of SMSes to PT and PF labels.",
+      "authors": [
+        "Seyed Mohammad Sanjari",
+        "Mir Mehedi A. Pritom",
+        "Cori Faklaris"
+      ],
+      "categories": [
+        "cs.CL",
+        "cs.CR",
+        "cs.DB"
+      ],
+      "published": "2026-12-10T19:24:01Z",
+      "updated": "2026-12-10T19:24:01Z",
+      "pdf_url": "https://arxiv.org/pdf/2612.17579v1",
+      "abs_url": "https://arxiv.org/abs/2612.17579",
+      "topics": [
+        "other"
+      ],
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.17579",
+      "keyword_topics": [
+        "distillation"
+      ],
+      "summary_zh": "针对短信诈骗（smishing）主要利用人类心理脆弱性而非纯技术漏洞的问题，该研究摒弃了传统的二分类防御方法，转而从认知与心理学角度分析攻击者在短信中采用的心理技术（PT）以及所针对的心理因素（PF）。由于缺乏真实标注数据集，研究提出了SMSPsych自动化映射方法，结合前沿大模型生成候选标签并通过人工审核，构建了包含2,110条短信的语料库。在此基础上，研究评估了十一种紧凑型模型的性能，涵盖零样本提示、低秩微调的生成式模型及微调编码器。实验结果表明，紧凑型模型能够有效支持短信中心理技术与因素的多标签映射，为理解和防御社会工程学攻击提供了新的认知分析路径。"
+    },
+    {
+      "id": "2612.17576",
+      "title": "Lightweight Transformer Autoencoders Efficiently Compress 3D Molecular Structures",
+      "abstract": "Diffusion models have emerged as central pillars in structural biology and computational chemistry, underpinning state-of-the-art pipelines for \\emph{de novo} 3D molecular design and structure-based generative modeling. While many generative systems rely on $SE(3)$-equivariant graph neural networks for molecular generation, recent Latent Diffusion Model (LDM) architectures have demonstrated that unconstrained, Transformer-based networks operating over continuous latent spaces can achieve competitive generative performance. Such two-stage frameworks typically pair a high-capacity Variational Autoencoder (VAE) with an accompanying Diffusion Transformer (DiT). Drawing inspiration from the paradigm of Small Language Models (SLMs), rooted in targeted parameter reduction to yield competitive representational capability at lower computational cost, we investigate the parameter and dimensional ablation of the open LDM molecular generator All-atom Diffusion Transformer (ADiT). We construct a controlled hierarchy of ablated VAE configurations, reducing model depth, hidden dimensions, and continuous latent channel bottlenecks down to compact variants of 6.5M and 1.65M parameters. When evaluated on QM9 small molecules and MP20 crystals, our results reveal that an $8\\times$ parameter reduction in the VAE backbone (6.5M parameters) preserves near-perfect reconstruction and achieves downstream crystal generation validity virtually identical to that of the 51M-parameter baseline. In conclusion, we show that even shallow transformer-based VAE models are highly efficient at three-dimensional molecular representation, enabling fast and lightweight molecular generative pipelines.",
+      "authors": [
+        "Alex Souza Carvalho",
+        "Alessandro S. Nascimento"
+      ],
+      "categories": [
+        "cs.LG",
+        "q-bio.BM"
+      ],
+      "published": "2026-12-10T19:20:04Z",
+      "updated": "2026-12-10T19:20:04Z",
+      "pdf_url": "https://arxiv.org/pdf/2612.17576v1",
+      "abs_url": "https://arxiv.org/abs/2612.17576",
+      "topics": [
+        "other"
+      ],
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.17576",
+      "keyword_topics": [
+        "distillation"
+      ],
+      "summary_zh": "针对三维分子生成中扩散模型计算成本高的问题，该研究探索了基于Transformer的变分自编码器（VAE）在分子结构压缩中的参数和维度消融。通过系统性地裁剪模型深度、隐藏维度和潜在通道瓶颈，构建了参数量低至6.5M和1.65M的轻量化VAE变体。在QM9和MP20数据集上的实验表明，将VAE骨干网络的参数量减少8倍（至6.5M）仍能保持近乎完美的重构能力，且下游晶体生成的有效性与51M参数的基线模型几乎一致。这一结果证明了浅层Transformer-based VAE在三维分子表征上的高效性，为构建快速轻量化的分子生成管路奠定了基础。"
+    },
+    {
+      "id": "2612.17570",
+      "title": "Evaluating Parallelism Strategies in LLM Inference via Performance Modeling and Benchmarking",
+      "abstract": "Large language models (LLMs) are increasingly important for agentic and scientific computing workflows. With large open-weight models exceeding the aggregate HBM capacity of a single GPU-based node, inference deployments often span multiple nodes over heterogeneous interconnects. Choosing the appropriate parallelization strategy is crucial for efficient hardware utilization and optimal performance. However, this is challenging because the configuration space grows combinatorially and the compute, memory, and communication bottlenecks vary across inference phases, workloads, and model architectures. Consequently, multi-node inference performance remains poorly characterized on current-generation HPC systems. Our work addresses this gap by conducting a large-scale empirical study of multi-node LLM inference on two TOP500 supercomputers. Using vLLM, we evaluate combinations of tensor, pipeline, data, and expert parallelism for dense and mixture-of-experts models across a range of workloads. We develop a performance model based on KV-cache capacity and communication costs to explain the empirical trends. The results reveal the key throughput and latency bottlenecks, which we distill into observations that guide HPC and ML researchers deploying LLM inference.",
+      "authors": [
+        "Prajwal Singhania",
+        "Emir Gencer",
+        "Abhinav Bhatele"
+      ],
+      "categories": [
+        "cs.DC",
+        "cs.AI"
+      ],
+      "published": "2026-12-10T19:15:40Z",
+      "updated": "2026-12-10T19:15:40Z",
+      "pdf_url": "https://arxiv.org/pdf/2612.17570v1",
+      "abs_url": "https://arxiv.org/abs/2612.17570",
+      "topics": [
+        "other"
+      ],
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.17570",
+      "keyword_topics": [
+        "distillation"
+      ],
+      "summary_zh": "大型语言模型在多节点推理部署中面临复杂的并行策略选择难题，因为配置空间呈组合级增长且不同阶段的瓶颈各异。该研究在两大TOP500超级计算机上对vLLM进行大规模实证评估，系统测试了稠密模型与混合专家模型的张量、流水线、数据及专家并行策略。同时，开发了基于KV缓存容量和通信成本的性能模型来解释实验趋势，揭示了关键的吞吐量与时延瓶颈。相关结论为高性能计算与机器学习研究人员在异构互联集群上部署大模型推理提供了重要的优化指南。"
+    },
+    {
+      "id": "2612.17569",
+      "title": "Mix Once, Learn Together: Budgeted Latent Mixing for One-Shot Federated Learning",
+      "abstract": "One-shot federated learning aggregates client information in a single communication round. Compact feature summaries reduce transmission costs but may omit information useful for classification. We propose FedLatMix, a generator-free framework combining budgeted latent mixing with knowledge distillation. Clients train affine classifiers on normalized frozen-encoder features and transmit sampled feature midpoints with classifier parameters. The server generates source-client soft targets and trains a global classifier through confidence-weighted distillation, without public proxy data or synthetic-example optimization. Across six datasets, three CNN encoders, and three heterogeneity levels, FedLatMix achieves the highest mean accuracy in 48 of 54 settings against three statistical baselines. On CIFAR-100 with ResNet-18 under severe heterogeneity, it reaches 67.17%, exceeding the strongest of these baselines by 10.59 percentage points. Controlled comparisons show that randomized interpolation approaches unmixed-transfer accuracy, while fixed midpoints reduce measured information leakage at an accuracy cost. Non-private FedLatMix remains vulnerable to membership inference; optional differential privacy extensions quantify additional privacy--utility trade-offs.",
+      "authors": [
+        "Ripu Daman Singh Bankawat",
+        "Bikash Santra"
+      ],
+      "categories": [
+        "cs.LG",
+        "cs.AI",
+        "cs.CV"
+      ],
+      "published": "2026-12-10T19:15:12Z",
+      "updated": "2026-12-10T19:15:12Z",
+      "pdf_url": "https://arxiv.org/pdf/2612.17569v1",
+      "abs_url": "https://arxiv.org/abs/2612.17569",
+      "topics": [
+        "other"
+      ],
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.17569",
+      "keyword_topics": [
+        "distillation"
+      ],
+      "summary_zh": "针对单次联邦学习中紧凑特征摘要易丢失分类信息的问题，该研究提出了免生成器的FedLatMix框架，结合预算潜在混合与知识蒸馏技术。客户端在冻结编码器特征上训练仿射分类器，并将采样的特征中点与分类器参数传输至服务端，服务端随后利用置信度加权蒸馏训练全局分类器，无需公开代理数据或合成样本优化。在六个数据集、三个CNN编码器和三种异构性设置的综合评估中，该方法在54种配置中有48种取得了最高平均准确率。"
+    },
+    {
+      "id": "2612.17524",
+      "title": "Detecting memorization in jet generative models with neural scaling laws",
+      "abstract": "Given the rapid adoption of generative models across many areas of high energy physics, developing an understanding of their properties and shortcomings, especially in high-dimensional spaces, is of paramount importance. Building on work on scaling laws for neural networks, we introduce a test that identifies memorization of training events by a generative model. This kink test relies on a telltale deviation in the scaling of an additional classifier model when training on synthetic data (over)sampled from a generative model. Applying this test to generative models for jets at the LHC, we find evidence for memorization in models based on the autoregressive GPT architecture, but not models based on conditional flow matching. This confirms previous evidence for memorization and overfitting from earlier studies of the performance gap between state-of-the-art classifiers and the Neyman-Pearson optimal classification score. Our results further underscore how subtle and difficult to detect memorization can be in high-dimensional generative models, and the importance of carefully validating their performance.",
+      "authors": [
+        "Gregor Kasieczka",
+        "Ian Pang",
+        "Agni Purani",
+        "David Shih"
+      ],
+      "categories": [
+        "hep-ph",
+        "cs.LG",
+        "hep-ex",
+        "physics.data-an"
+      ],
+      "published": "2026-12-10T19:00:01Z",
+      "updated": "2026-12-10T19:00:01Z",
+      "pdf_url": "https://arxiv.org/pdf/2612.17524v1",
+      "abs_url": "https://arxiv.org/abs/2612.17524",
+      "topics": [
+        "other"
+      ],
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.17524",
+      "keyword_topics": [
+        "rl"
+      ],
+      "summary_zh": "高能物理领域中快速发展的生成模型常面临高维空间下的过拟合与训练样本记忆问题。该研究基于神经网络缩放定律（neural scaling laws），提出了一种利用分类器在超采样合成数据上训练时表现出偏差的“拐点测试（kink test）”，以此精准检测生成模型的记忆现象。将其应用于大型强子对撞机（LHC）的喷注（jet）生成模型时，发现基于自回归 GPT 架构的模型存在明显的记忆现象，而条件流匹配（conditional flow matching）模型则未发现。这一方法有效解决了高维生成模型中记忆行为隐蔽且难以检测的难题，凸显了对其性能进行严格验证的重要性。"
+    },
     {
       "id": "2612.17344",
       "title": "SoPhy: Physically Plausible Video Generation via Self-Distillation",
@@ -214,8 +688,7 @@
         "world-model"
       ],
       "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.17284",
-      "summary_zh": "视频和世界模型在评估时间箭头（AoT）理解能力时，往往会意外依赖非对称的视频编码器伪影作为捷径，而非真正理解时间语义。为此，研究引入了 COCOCHAOS 和 AoT Codec-Free 两种互补方法，分别用于测量对编码器信息的敏感度以及在无编码器线索时的性能表现。实验表明，现有的 AoT 评估极易受视频编解码器伪影的影响，此前归因于语义理解的性能提升可能源于对这些编码捷径的利用。",
-      "impact_score": null
+      "summary_zh": "视频和世界模型在评估时间箭头（AoT）理解能力时，往往会意外依赖非对称的视频编码器伪影作为捷径，而非真正理解时间语义。为此，研究引入了 COCOCHAOS 和 AoT Codec-Free 两种互补方法，分别用于测量对编码器信息的敏感度以及在无编码器线索时的性能表现。实验表明，现有的 AoT 评估极易受视频编解码器伪影的影响，此前归因于语义理解的性能提升可能源于对这些编码捷径的利用。"
     },
     {
       "id": "2612.17263",
@@ -325,8 +798,7 @@
         "rl"
       ],
       "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.17213",
-      "summary_zh": "该论文旨在解决自动时序规划中学习领域特定启发式函数的问题。传统方法通过强化学习在马尔可夫决策过程（MDP）上训练价值函数并将其转化为启发式，而该研究提出了一种在训练实例上建模队列式搜索行为的新型 MDP。其核心创新在于将 MDP 状态定义为任意大小的搜索前沿，直接学习前沿上的策略来代替价值函数，并从中提取排序函数嵌入标准的贪婪最佳优先搜索（GBFS）框架中。在多个时序表达性规划域上的实验表明，该方法在缺少符号启发式的情况下，能用更少的时间学到更优的搜索引导策略。",
-      "impact_score": null
+      "summary_zh": "该论文旨在解决自动时序规划中学习领域特定启发式函数的问题。传统方法通过强化学习在马尔可夫决策过程（MDP）上训练价值函数并将其转化为启发式，而该研究提出了一种在训练实例上建模队列式搜索行为的新型 MDP。其核心创新在于将 MDP 状态定义为任意大小的搜索前沿，直接学习前沿上的策略来代替价值函数，并从中提取排序函数嵌入标准的贪婪最佳优先搜索（GBFS）框架中。在多个时序表达性规划域上的实验表明，该方法在缺少符号启发式的情况下，能用更少的时间学到更优的搜索引导策略。"
     },
     {
       "id": "2612.17207",
@@ -347,8 +819,7 @@
         "rl"
       ],
       "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.17207",
-      "summary_zh": "该研究针对传统 Flow Matching 中直接速度预测的局限性，提出了代数速度场（Algebraic Velocity Fields, AVF），通过在速度预测中引入显式的加法和乘法交互来优化结构化神经参数化。AVF 在保留概率路径与聚合回归目标的同时，提供了显式的速度分配与数值积分机制，其核心理论结果已通过 Lean 4 进行了机器形式化验证。大量实验表明，该方法在生成式传输、自然图像恢复和语音去噪等任务中表现优异，例如 LearnedAffine 使场均方误差（MSE）降低了 21.8% 至 33.6%，并全面提升了图像和语音恢复的质量。",
-      "impact_score": null
+      "summary_zh": "该研究针对传统 Flow Matching 中直接速度预测的局限性，提出了代数速度场（Algebraic Velocity Fields, AVF），通过在速度预测中引入显式的加法和乘法交互来优化结构化神经参数化。AVF 在保留概率路径与聚合回归目标的同时，提供了显式的速度分配与数值积分机制，其核心理论结果已通过 Lean 4 进行了机器形式化验证。大量实验表明，该方法在生成式传输、自然图像恢复和语音去噪等任务中表现优异，例如 LearnedAffine 使场均方误差（MSE）降低了 21.8% 至 33.6%，并全面提升了图像和语音恢复的质量。"
     },
     {
       "id": "2612.17181",
@@ -397,8 +868,7 @@
         "rl"
       ],
       "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.17181",
-      "summary_zh": "现代三维生成模型缺乏用于编辑、仿真和制造的显式结构，而三维编码通过将空间与动态内容表示为可执行程序来解决这一问题。该研究首次将参数化CAD、程序化几何、着色器及物理动画等技术纳入统一的形式化分类体系，系统梳理了代码预训练、监督微调、强化学习及符号搜索在生成与重建中的应用。同时，文章归纳了50个数据集与71个 benchmark，指出了当前评估分数的比较难点，并提出了验证程序设计意图的计数反事实协议。最后，该工作深入探讨了其在工程、具身智能及机器人等领域的广泛应用与未来挑战。",
-      "impact_score": null
+      "summary_zh": "现代三维生成模型缺乏用于编辑、仿真和制造的显式结构，而三维编码通过将空间与动态内容表示为可执行程序来解决这一问题。该研究首次将参数化CAD、程序化几何、着色器及物理动画等技术纳入统一的形式化分类体系，系统梳理了代码预训练、监督微调、强化学习及符号搜索在生成与重建中的应用。同时，文章归纳了50个数据集与71个 benchmark，指出了当前评估分数的比较难点，并提出了验证程序设计意图的计数反事实协议。最后，该工作深入探讨了其在工程、具身智能及机器人等领域的广泛应用与未来挑战。"
     },
     {
       "id": "2612.17179",
@@ -461,8 +931,7 @@
         "rl"
       ],
       "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.17163",
-      "summary_zh": "现有机器人奖励模型主要依赖视觉-语言粗粒度标签，难以捕捉细粒度的物理接触，导致纯视觉评估容易混淆手臂运动与真实任务进展。该研究提出了TouchMeter，一个基于物理交互事件的事件感知奖励模型，通过构建包含数百万记录的大规模多模态数据集进行预训练。模型引入Tactile Bridge Encoder（TBE），融合触觉、视觉与机械臂状态流，联合预测任务进展、交互关键帧和事件倒计时。实验表明，该模型在RBM-EVAL、LIBERO和UniVTAC等基准测试中显著提升了接触感知能力以及离线和在线策略性能。",
-      "impact_score": null
+      "summary_zh": "现有机器人奖励模型主要依赖视觉-语言粗粒度标签，难以捕捉细粒度的物理接触，导致纯视觉评估容易混淆手臂运动与真实任务进展。该研究提出了TouchMeter，一个基于物理交互事件的事件感知奖励模型，通过构建包含数百万记录的大规模多模态数据集进行预训练。模型引入Tactile Bridge Encoder（TBE），融合触觉、视觉与机械臂状态流，联合预测任务进展、交互关键帧和事件倒计时。实验表明，该模型在RBM-EVAL、LIBERO和UniVTAC等基准测试中显著提升了接触感知能力以及离线和在线策略性能。"
     },
     {
       "id": "2612.17162",
@@ -487,8 +956,7 @@
         "video-gen"
       ],
       "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.17162",
-      "summary_zh": "多人世界模型需要同步合成共享环境的多视角视图，同时准确保留每个玩家的操作后果。为此，该研究提出了 DONK，一个能够联合生成多视角视频与显式实体状态的多人世界模型。通过共享状态扩散与蒸馏技术，该方法将物理动力学与视觉合成紧密耦合，使所有视角均基于共同的世界状态进行渲染。在四人 Rocket League 和 Counter-Strike 2 的实验中，该模型实现了 SOTA 性能，其单步版本不仅能实时运行，还在视觉质量、控制精度和跨视角一致性上超越了现有方法。",
-      "impact_score": null
+      "summary_zh": "多人世界模型需要同步合成共享环境的多视角视图，同时准确保留每个玩家的操作后果。为此，该研究提出了 DONK，一个能够联合生成多视角视频与显式实体状态的多人世界模型。通过共享状态扩散与蒸馏技术，该方法将物理动力学与视觉合成紧密耦合，使所有视角均基于共同的世界状态进行渲染。在四人 Rocket League 和 Counter-Strike 2 的实验中，该模型实现了 SOTA 性能，其单步版本不仅能实时运行，还在视觉质量、控制精度和跨视角一致性上超越了现有方法。"
     },
     {
       "id": "2612.17132",
@@ -512,15 +980,14 @@
         "cs.CV"
       ],
       "published": "2026-12-10T17:13:33Z",
-      "updated": "2026-12-10T17:13:33Z",
-      "pdf_url": "https://arxiv.org/pdf/2612.17132v1",
+      "updated": "2026-12-11T14:56:51Z",
+      "pdf_url": "https://arxiv.org/pdf/2612.17132v2",
       "abs_url": "https://arxiv.org/abs/2612.17132",
       "topics": [
         "world-model"
       ],
       "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.17132",
-      "summary_zh": "视觉语言动作模型在机器人实时控制中面临高推理延迟和观测执行不对齐的痛点。为此，该研究提出了WM4VLA框架，通过世界模型前瞻预测执行时刻的视觉观测来解决上述错位。该方法采用执行对齐调度机制，利用地平线条件世界模型直接预测目标观测，并通过端到端加速方案将单卡RTX 4090上的延迟大幅降至31.3毫秒。仿真与真实动态传送带抓取实验表明，该方法显著优于现有的实时异步VLA基线，验证了世界模型前瞻在高保真实时控制中的可行性。",
-      "impact_score": null
+      "summary_zh": "视觉语言动作模型在机器人实时控制中面临高推理延迟和观测执行不对齐的痛点。为此，该研究提出了WM4VLA框架，通过世界模型前瞻预测执行时刻的视觉观测来解决上述错位。该方法采用执行对齐调度机制，利用地平线条件世界模型直接预测目标观测，并通过端到端加速方案将单卡RTX 4090上的延迟大幅降至31.3毫秒。仿真与真实动态传送带抓取实验表明，该方法显著优于现有的实时异步VLA基线，验证了世界模型前瞻在高保真实时控制中的可行性。"
     },
     {
       "id": "2612.17126",
@@ -546,8 +1013,7 @@
         "video-gen"
       ],
       "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.17126",
-      "summary_zh": "现有的自动驾驶世界模型主要依赖图像几何监督，忽略了高精度的 $360^\\circ$ 激光雷达数据。为此，该研究提出了 JoLI，这是首个联合生成 RGB 视频和 LiDAR 深度图像的开源驾驶世界模型。该模型采用双流架构，通过基于射线的跨模态注意力机制利用雷达数据增强视频生成，且在推理时无需雷达输入，同时引入轨迹对齐的 AdaLN 和射线局部坐标系实现精确的空间运动引导与几何对齐。在 nuScenes 数据集上的实验表明，该方法实现了最先进的视频质量与轨迹贴合度，FVD 达到 59，并将平均 ADE 降低了 43%，同时展现出优秀的零样本泛化能力。",
-      "impact_score": null
+      "summary_zh": "现有的自动驾驶世界模型主要依赖图像几何监督，忽略了高精度的 $360^\\circ$ 激光雷达数据。为此，该研究提出了 JoLI，这是首个联合生成 RGB 视频和 LiDAR 深度图像的开源驾驶世界模型。该模型采用双流架构，通过基于射线的跨模态注意力机制利用雷达数据增强视频生成，且在推理时无需雷达输入，同时引入轨迹对齐的 AdaLN 和射线局部坐标系实现精确的空间运动引导与几何对齐。在 nuScenes 数据集上的实验表明，该方法实现了最先进的视频质量与轨迹贴合度，FVD 达到 59，并将平均 ADE 降低了 43%，同时展现出优秀的零样本泛化能力。"
     },
     {
       "id": "2612.17100",
@@ -570,8 +1036,7 @@
         "rl"
       ],
       "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.17100",
-      "summary_zh": "传统安全强化学习中的原始-对偶方法由于滞后响应约束违背，容易产生振荡并损害性能。该研究从变分不等式视角揭示了该缺陷源于算子雅可比矩阵中乘子块曲率缺失的结构简并性，并据此提出了预测对偶上升算法。该方法通过下三角预处理将曲率注入乘子方向，使乘子能够基于策略更新后的约束值一阶估计进行前瞻性调整，从而在保证解集不变的同时实现局部稳定。在 Safety Gymnasium 基准测试中的实验表明，该方法在多数任务中实现了最高的泛化回报，并将累积违规成本平均降低了百分之三十四点三。",
-      "impact_score": null
+      "summary_zh": "传统安全强化学习中的原始-对偶方法由于滞后响应约束违背，容易产生振荡并损害性能。该研究从变分不等式视角揭示了该缺陷源于算子雅可比矩阵中乘子块曲率缺失的结构简并性，并据此提出了预测对偶上升算法。该方法通过下三角预处理将曲率注入乘子方向，使乘子能够基于策略更新后的约束值一阶估计进行前瞻性调整，从而在保证解集不变的同时实现局部稳定。在 Safety Gymnasium 基准测试中的实验表明，该方法在多数任务中实现了最高的泛化回报，并将累积违规成本平均降低了百分之三十四点三。"
     },
     {
       "id": "2612.17071",
@@ -600,8 +1065,7 @@
         "video-gen"
       ],
       "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.17071",
-      "summary_zh": "为解决现有驾驶世界模型中交通事件依赖外部输入而非自主演化的局限，该研究提出了 DriveVerse，一个集成了基于视觉语言模型的子代理、交通执行层和多-view视频生成器的智能驾驶世界模型。该模型通过内外双层交互循环，能够自主构建安全关键场景并支持与驾驶策略的闭环交互，实现事件组合、在线参与者控制和多-view合成的深度耦合。依托此框架构建的 DriveVerse Benchmark 包含 90 个复杂交通冲突场景，在 720 次闭环测试中暴露出当前驾驶策略仅有 20-50% 成功率的显著性能差距。实验结果充分验证了该方法在目标在线参与者控制、参考策略能力以及经验引导场景细化方面的有效性。",
-      "impact_score": null
+      "summary_zh": "为解决现有驾驶世界模型中交通事件依赖外部输入而非自主演化的局限，该研究提出了 DriveVerse，一个集成了基于视觉语言模型的子代理、交通执行层和多-view视频生成器的智能驾驶世界模型。该模型通过内外双层交互循环，能够自主构建安全关键场景并支持与驾驶策略的闭环交互，实现事件组合、在线参与者控制和多-view合成的深度耦合。依托此框架构建的 DriveVerse Benchmark 包含 90 个复杂交通冲突场景，在 720 次闭环测试中暴露出当前驾驶策略仅有 20-50% 成功率的显著性能差距。实验结果充分验证了该方法在目标在线参与者控制、参考策略能力以及经验引导场景细化方面的有效性。"
     },
     {
       "id": "2612.17062",
@@ -781,7 +1245,7 @@
     {
       "id": "2612.16990",
       "title": "PersistentMem: Continual 3D Memory for Long-Horizon Video World Models",
-      "abstract": "Video world models predict future states through video generation conditioned on scene history and interactive controls.Maintaining spatial consistency remains challenging over long-horizons, particularly when revisiting previously established scenes. Recent advances in memory mechanisms have improved generation consistency, yet their effectiveness degrades as generation extends. We present PersistentMem, a continual 3D memory mechanism for long-horizon video world models. Our method maintains a persistent RGB-D memory through geometric alignment and constructs 3D geometry for subsequent video generation. We further introduce a training strategy to effectively integrate this memory into long-term video generation. Extensive experiments demonstrate that PersistentMem maintains more stable spatial consistency than existing methods over extended rollouts.",
+      "abstract": "Video world models predict future states through video generation conditioned on scene history and interactive controls. Maintaining spatial consistency remains challenging over long-horizons, particularly when revisiting previously established scenes. Recent advances in memory mechanisms have improved generation consistency, yet their effectiveness degrades as generation extends. We present PersistentMem, a continual 3D memory mechanism for long-horizon video world models. Our method maintains a persistent RGB-D memory through geometric alignment and constructs 3D geometry for subsequent video generation. We further introduce a training strategy to effectively integrate this memory into long-term video generation. Extensive experiments demonstrate that PersistentMem maintains more stable spatial consistency than existing methods over extended rollouts.",
       "authors": [
         "Jiaxing Yu",
         "Dongyang Ren",
@@ -798,8 +1262,8 @@
         "cs.AI"
       ],
       "published": "2026-12-10T16:02:38Z",
-      "updated": "2026-12-10T16:02:38Z",
-      "pdf_url": "https://arxiv.org/pdf/2612.16990v1",
+      "updated": "2026-12-11T05:44:25Z",
+      "pdf_url": "https://arxiv.org/pdf/2612.16990v2",
       "abs_url": "https://arxiv.org/abs/2612.16990",
       "topics": [
         "world-model",
@@ -956,8 +1420,8 @@
         "cs.LG"
       ],
       "published": "2026-12-10T15:17:10Z",
-      "updated": "2026-12-10T15:17:10Z",
-      "pdf_url": "https://arxiv.org/pdf/2612.16912v1",
+      "updated": "2026-12-11T07:34:52Z",
+      "pdf_url": "https://arxiv.org/pdf/2612.16912v2",
       "abs_url": "https://arxiv.org/abs/2612.16912",
       "topics": [
         "rl"
@@ -1461,8 +1925,8 @@
         "cs.CV"
       ],
       "published": "2026-12-10T11:43:50Z",
-      "updated": "2026-12-10T11:43:50Z",
-      "pdf_url": "https://arxiv.org/pdf/2612.16588v1",
+      "updated": "2026-12-11T14:16:30Z",
+      "pdf_url": "https://arxiv.org/pdf/2612.16588v2",
       "abs_url": "https://arxiv.org/abs/2612.16588",
       "topics": [
         "other"
@@ -1878,8 +2342,8 @@
         "cs.MM"
       ],
       "published": "2026-12-10T08:17:32Z",
-      "updated": "2026-12-10T08:17:32Z",
-      "pdf_url": "https://arxiv.org/pdf/2612.16323v1",
+      "updated": "2026-12-11T18:40:34Z",
+      "pdf_url": "https://arxiv.org/pdf/2612.16323v2",
       "abs_url": "https://arxiv.org/abs/2612.16323",
       "topics": [
         "video-gen"
