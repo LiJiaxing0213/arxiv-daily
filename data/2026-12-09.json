@@ -1,6 +1,6 @@
 {
   "date": "2026-12-09",
-  "generated_at": "2026-12-14T17:33:08.356909+00:00",
+  "generated_at": "2026-12-15T22:19:00.646670+00:00",
   "topics": {
     "world-model": {
       "name_zh": "世界模型",
@@ -991,6 +991,34 @@
       "summary_zh": "Sparrow 旨在解决物理信息受限情况下边缘设备的高效自适应学习难题，提出了一种算法与系统协同设计的轻量化框架。该方法通过应用定义的分类分布表征物理行为，并利用局部灵敏度将概率质量的重新分配映射到控制器参数更新中，同时限制更新范围和频率以降低开销。在多个控制 benchmark 和硬件在环实验中，该框架在极低的自适应状态内存消耗下，保持了接近传统强化学习基线的性能，并在 STM32 微控制器上显著提升了任务成功率。"
     },
     {
+      "id": "2612.19176",
+      "title": "KRIOS: Knowledge Boundary-Grounded On-Policy Self-Distillation for Medical Vision-Language Models",
+      "abstract": "Medical Large Vision-Language Models (Med-LVLMs) have demonstrated promising capabilities in medical image interpretation and clinical reasoning. However, limited visual grounding and overreliance on linguistic priors may lead to unsupported diagnostic inferences that exceed the imaging modality's capabilities. Existing hallucination mitigation methods primarily focus on generation reliability and knowledge supplementation, while current alignment strategies lack explicit modality-specific diagnostic guidance. To address these limitations, we propose KRIOS, a knowledge boundary-aware Med-LVLM that integrates modality-specific knowledge boundary rules with clinical boundary-aware on-policy self-distillation. First, we introduce Modality-Specific Knowledge Boundary Rules to characterize finding assessability, descriptive granularity, and diagnostic support strength, constraining unsupported clinical inferences. Second, we develop Clinical Boundary-Aware On-Policy Self-Distillation (CB-OPSD), which moves beyond static rule prompting by integrating modality-specific diagnostic boundaries into on-policy self-distillation, leveraging teacher-guided learning on student-generated trajectories to promote clinically grounded diagnostic reasoning. Complementary reference-sequence supervision further reinforces clinically relevant information. Experiments on IU-Xray and MIMIC-CXR demonstrate that KRIOS outperforms existing methods in both medical report generation and visual question answering. Notably, KRIOS achieves an average report generation score of 30.55 on MIMIC-CXR and a VQA F1 score of 88.98 on IU-Xray, surpassing the strongest baselines by 5.23 and 3.09 points.",
+      "authors": [
+        "Guanyu Chen",
+        "Jia Han",
+        "Ying Chen",
+        "Jingchi Liao",
+        "Zengxiang Li",
+        "Qiankun Li"
+      ],
+      "categories": [
+        "cs.CV"
+      ],
+      "published": "2026-12-09T13:10:24Z",
+      "updated": "2026-12-09T13:10:24Z",
+      "pdf_url": "https://arxiv.org/pdf/2612.19176v1",
+      "abs_url": "https://arxiv.org/abs/2612.19176",
+      "topics": [
+        "other"
+      ],
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.19176",
+      "keyword_topics": [
+        "distillation"
+      ],
+      "summary_zh": ""
+    },
+    {
       "id": "2612.14941",
       "title": "From Local Scores to Local Laws: Limits and Guarantees of Temporal Locality in Video Diffusion",
       "abstract": "Temporally local scores are attractive for long-video diffusion, but local denoising accuracy need not imply a correct local output law. We locate this implication boundary for variance-preserving reverse diffusions. First, an exact Gaussian VP counterexample has zero score residual on an observed coordinate at every time and state, yet a hidden-coordinate perturbation changes its output marginal. We then prove continuous-time and Gaussian-innovation Euler buffered finite-propagation bounds. A row-hybrid and coalescing-control argument bounds observed-path TV by residual energy inside a buffer plus a Poisson-tail propagation factor multiplying controlled exterior energy; the Euler factor truncates at its finite step cone. For fixed windows the bounds have no explicit clip-length factor when these quantities are uniform. For Gaussian autoregressive videos with banded precision and uniform spectral bounds, we prove geometric decay of noised-score interactions and, for a fixed noise schedule, an end-to-end, clip-length-uniform worst-window TV rate from \\(N(0,I)\\) for an oracle, symmetrically precision-truncated reverse Euler sampler. Full-joint error can accumulate, and its bound carries a \\(\\sqrt L\\) factor. A secondary global decomposition separates initialization, approximation, temporal truncation, and discretization; bounding its approximation term by training-law error requires a separate sampler-law transfer condition. Controlled checks reported in the extended version, using exact Gaussian calculations and a nonlinear mixture-of-AR score oracle, exhibit the predicted global/local separation and radius-versus-estimation tradeoff; they are not evidence that current video generators satisfy the assumptions. The results identify the dynamical control missing between local score accuracy and local-law convergence.",
@@ -1427,8 +1455,8 @@
     },
     {
       "id": "2612.14710",
-      "title": "Vectaix C1: Compact Bilingual Chemistry Reasoning, Calibrated Verification, and Budget-Optimal Multi-Model Fusion",
-      "abstract": "We introduce Vectaix C1, an open-weight family of compact English and Chinese chemistry reasoning models and calibrated verifiers spanning 0.75B to 8.95B parameters: Vectaix C1 Pro (8.95B), Vectaix C1 (4.21B), Vectaix C1 Lite (0.75B), the calibrated verifier Vectaix C1 Decision (4.21B), and the 1.01B from-scratch Dense Llama control Vectaix C1 Exp. Guarded by bilingual Aho-Corasick contamination auditing, Vectaix C1 executes a four-stage full-parameter pipeline: 337.98M-token Chemistry Continued Pretraining with 12% bilingual STEM replay, ChatML Hybrid-Thinking SFT on 18,008 bilingual chemistry and olympiad problems, hard-mined verifiable GRPO across 21 deterministic quantitative chemistry generators, and post-hoc temperature-calibrated verification reaching T* = 3.4327, ECE = 0.0251, AUROC = 0.9531, and ABSTAIN F1 = 1.0000. Specialization compresses reasoning traces by 4.3x to 4.7x down to 324-352 mean tokens with under 0.5% truncation, enabling a five-member local committee on OpenMined ScreamingFace 0.1.19 to run in 1.47x the token budget of a single verbose 9B base call with zero extra VRAM via virtual route aliases. Across all 2,785 items of official inspect-chembench with zero failures, Vectaix C1 Fusion Adjudicator reaches 0.5867 (+10.88 pp over Qwen3.5-9B nothink, p = 1.79e-28; +48.80 pp over ChemDFM-v1.5-8B) and 69.14% on open-ended numeric items (+13.99 pp, p = 2.04e-6; oracle 0.7350). On external out-of-distribution MMLU-Pro Chemistry (1,132 ten-option items), Vectaix C1 Fusion Vote achieves 0.7420 (+7.07 pp over Pro-Solo, p = 1.66e-13; +8.30 pp over Qwen3.5-9B nothink, p = 6.00e-10; oracle 0.8772). Formulating test-time orchestration as a strictly causal two-stage MILP solved with Gurobi 14.0.0 under five-fold out-of-fold validation yields up to 2.9x compute speedup, -38.7% training-free OOD compute reduction, and 94.88% selective accuracy at 50% coverage (AURC = 0.0874).",
+      "title": "Vectaix C1: Bilingual and Multimodal Chemistry Reasoning, Calibrated Verification, and Budget-Optimal Multi-Model Fusion",
+      "abstract": "We introduce Vectaix C1, an open-weight family of seven bilingual chemistry models spanning 0.75B dense weights to a 35B-A3B Hybrid-MoE architecture with 3.0B active parameters: multimodal Vectaix C1 Ultra and verifier Vectaix C1 Decision Pro at 35B-A3B, compact solvers Vectaix C1 Pro at 8.95B, Vectaix C1 at 4.21B, and Vectaix C1 Lite at 0.75B, compact verifier Vectaix C1 Decision at 4.21B, and the 1.01B from-scratch control Vectaix C1 Exp. Guarded by bilingual Aho-Corasick contamination auditing, four-stage specialization across 337.98M-token CPT, 18,008-example Hybrid-Thinking SFT, and 21-generator verifiable GRPO compresses compact traces by 4.3x to 4.7x down to 324-352 mean tokens with under 0.5% truncation, enabling five-member ScreamingFace committees with zero extra VRAM. Across all 2,785 items of official ChemBench 2.0.9, compact Fusion Adjudicator reaches 0.5867, ahead of Qwen3.5-9B nothink by +10.88 pp at p = 1.79e-28 with 69.14% on open-numeric items, and compact Fusion Vote reaches 0.7420 on 1,132-item OOD MMLU-Pro Chemistry, +8.30 pp at p = 6.00e-10. Single-GPU 96 GB Blackwell Hybrid-MoE specialization via CPU-pinned N-gram embeddings, Gurobi 14.0.0 MILP packing and heterogeneous LoRA, native reasoning_content supervision, and Modality-Decoupled WiSE-FT lifts standalone 3B-active Vectaix C1 Ultra to 0.6582 on ChemBench, 0.9583 on ChemVision-120, and 0.8657 on MMLU-Pro; Ultra Cross-Scale Fusion reaches 0.6948 on ChemBench, 0.9595 on mol2d stereochemistry, and 0.8825 on MMLU-Pro with a 0.9408 Family Oracle. Vectaix C1 Decision Pro achieves 92.13% three-way accuracy, 0.9598 AUROC, 0.0087 ECE at T* = 1.1850, and 0.9503 visual AUROC, lifting compact committees to 0.6018 on ChemBench and 0.7898 on MMLU-Pro, while five-fold OOF Gurobi MILP routing delivers 2.9x speedups, +4.33 pp OOD cascade gains, and 95.58% OOD / 83.48% ChemBench selective accuracy at 50% coverage.",
       "authors": [
         "Shuai Wu",
         "Zhijun Wang"
@@ -1437,8 +1465,8 @@
         "cs.CL"
       ],
       "published": "2026-12-09T10:12:07Z",
-      "updated": "2026-12-09T10:12:07Z",
-      "pdf_url": "https://arxiv.org/pdf/2612.14710v1",
+      "updated": "2026-12-13T11:09:00Z",
+      "pdf_url": "https://arxiv.org/pdf/2612.14710v2",
       "abs_url": "https://arxiv.org/abs/2612.14710",
       "topics": [
         "rl"
@@ -1497,6 +1525,41 @@
       "summary_zh": "传统 Transformer 中用于实体交互的 QKV 注意力机制被一个共享的反对称比较算子所取代，该算子通过单个网络对每对实体进行双向评估。这种设计将反对称交互、相对几何特征和无偏聚合相结合，在无需训练的情况下即可实现精确的离散守恒、平移不变性和层级动量守恒。在 N-body 动力学、QM9 和 MD17 数据集上的实验表明，该方法可实现浮点精度级别的平移不变性，其守恒残差比注意力基线缩小 500 万倍，并在 QM9 上将平均绝对误差（MAE）从 Transformer 的 15.62 大幅降低至 2.11。该研究建立了一种摆脱 QKV 依赖的比较机器架构，为物理基础的神经世界模型提供了一种高效且具备强数学保证的新范式。"
     },
     {
+      "id": "2612.19171",
+      "title": "KwaiMuse Technical Report",
+      "abstract": "Video generation models can now synthesize compelling content with smooth motion, yet e-commerce applications impose additional requirements on representation. Product videos must faithfully preserve brand features and structural details, present each product from suitable viewpoints, and maintain plausible and continuous interactions. We present KwaiMuse, a video generation framework that combines high-quality synthesis with domain-specific capabilities for e-commerce. KwaiMuse integrates a commerce-oriented data pipeline, a Skill-guided prompting mechanism, a joint training strategy, and a dedicated E-ComVideoBench. The data pipeline constructs approximately 288K video-text pairs through quality filtering, systemic annotation, and multi-granularity caption refinement. We develop presentation Skills from high-performing videos. It can expand brief user requests into product-appropriate prompts. We perform supervised fine-tuning on general and e-commerce data, adapting the model to multiple reference types, including multi-view images and diverse keyframes. We then apply specialized rewards to improve overall video quality. For few-step generation, we develop a joint training strategy, allowing the quality of the final demonstration to guide earlier denoising steps. We introduce E-ComVideoBench to evaluate visual quality, consistency and product fidelity. KwaiMuse achieves the highest imaging quality and motion smoothness among the evaluated image-to-video systems. Among the evaluated closed-source baselines, KwaiMuse surpasses Vidu Q3 by 8.74% and ranks first on three of the four audio-visual alignment metrics. In pairwise human evaluations, KwaiMuse holds an overall preference advantage over HappyHorse 1.0, with its strongest result on product fidelity. Evaluators prefer KwaiMuse to Kling O3 on all four dimensions, with the largest margin in audio-visual alignment.",
+      "authors": [
+        "Boheng Zhang",
+        "Dewen Fan",
+        "Fan Yang",
+        "Fei Zuo",
+        "Huan Ouyang",
+        "Jianzhong Xu",
+        "Weiquan Xu",
+        "Wenwu Ou",
+        "Xinran Deng",
+        "Yibing Han",
+        "Zeyang Chen",
+        "Huaiqing Wang",
+        "Jia Sun",
+        "Jiuzhou Lin",
+        "Jiyuan Wang"
+      ],
+      "categories": [
+        "cs.CV"
+      ],
+      "published": "2026-12-09T09:37:39Z",
+      "updated": "2026-12-09T09:37:39Z",
+      "pdf_url": "https://arxiv.org/pdf/2612.19171v1",
+      "abs_url": "https://arxiv.org/abs/2612.19171",
+      "topics": [
+        "distillation",
+        "video-gen"
+      ],
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.19171",
+      "summary_zh": ""
+    },
+    {
       "id": "2612.14631",
       "title": "Latent Motion Alignment for Video Diffusion",
       "abstract": "Video diffusion models often fail in precisely the dimension that distinguishes videos from images: motion. Standard reconstruction and flow-matching objectives in pixel or VAE-latent space are dominated by appearance, so visually similar clips can be treated as close even when their underlying dynamics differ. We propose Latent Motion Alignment, a training-time objective that compares predicted and ground-truth videos in a learned motion space. This space is learned by training a compact encoder to describe how one latent frame changes into the next, while a decoder ensures that the resulting token captures information needed to model the transition. Once learned, the encoder is frozen and used as an auxiliary loss for fine-tuning video diffusion models. The motion module is used only during training and adds no inference-time cost. We validate that the learned space separates motion rather than appearance shortcuts, improves motion-sensitive generation metrics, and enables fine-grained Olympic diving generation where jump type and score depend on subtle temporal structure.",
@@ -1541,6 +1604,34 @@
         "world-model"
       ],
       "summary_zh": "工业控制系统中的跨厂异常检测面临操作工况差异大、难以准确预测水位或流量等过程变量的难题。本研究提出一种基于潜空间世界模型（latent world model）的方法，通过引入执行器控制条件（action conditioning）、基于正常运行历史的工况聚类（regime matching）以及多步传感器预测，将源厂区的动态学知识迁移至目标厂区，并利用校准后的预测意外分数生成异常警报。在 Secure Water Treatment 和 Water Distribution 测试集上的双向评估表明，该方法能够有效区分动作条件、多步预测和工况匹配的贡献，显著提升了复杂工业环境下的异常检测准确率。"
+    },
+    {
+      "id": "2612.19307",
+      "title": "Free360Head: Continuous-View Full-Head Generation via 3D-Aware Guidance",
+      "abstract": "Generating a continuous free-viewpoint video of a complete human head from a single portrait requires plausible completion of unseen regions, identity preservation, precise trajectory control, and cross-view consistency. Existing 3D-based approaches provide consistent rendering but are limited by the quality of single-image reconstruction, whereas generative approaches produce realistic details but may drift in geometry and identity under large viewpoint changes. We present Free360Head, to the best of our knowledge the first reference-independent 3D-aware trajectory control framework, combining the strengths of both routes. Our method explicitly disentangles identity from trajectory: an arbitrary-view reference portrait specifies identity without defining any output viewpoint, while an identity-agnostic depth sequence independently controls the target trajectory. Compared with camera-pose conditioning, the depth sequence provides dense, frame-aligned cues for projected silhouette, visible surface, and depth ordering, enabling fine-grained geometric control. Built on the pretrained Open-Sora video diffusion Transformer, Free360Head uses a reference-prefixed latent injection scheme to propagate identity throughout depth-guided video generation. Experiments demonstrate improved target-view fidelity, identity preservation, and trajectory control over existing approaches.",
+      "authors": [
+        "Weichao Liu",
+        "Weijie Wang",
+        "Jichao Zhang",
+        "Jingbo Zhang",
+        "Zhenyu Wu",
+        "Zheng Gu",
+        "Kun Wang",
+        "Bruno Lepri",
+        "Weizhi Nie"
+      ],
+      "categories": [
+        "cs.CV"
+      ],
+      "published": "2026-12-09T09:17:39Z",
+      "updated": "2026-12-09T09:17:39Z",
+      "pdf_url": "https://arxiv.org/pdf/2612.19307v1",
+      "abs_url": "https://arxiv.org/abs/2612.19307",
+      "topics": [
+        "video-gen"
+      ],
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.19307",
+      "summary_zh": ""
     },
     {
       "id": "2612.14607",
@@ -1856,9 +1947,12 @@
       "pdf_url": "https://arxiv.org/pdf/2612.14469v1",
       "abs_url": "https://arxiv.org/abs/2612.14469",
       "topics": [
-        "rl"
+        "other"
       ],
       "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.14469",
+      "keyword_topics": [
+        "rl"
+      ],
       "summary_zh": "NaviCraft 旨在解决现有 3D 场景编辑方法依赖图像或视频中介表示、难以保持多视点一致性的问题，提出了一种在原生 3D 潜在空间中进行直接场景操作的通用框架。核心创新包括引入 NaviVAE 将任意无姿态视角压缩至原生 3D 潜在表示，并结合预训练 Diffusion Transformer 与 Flow Matching 实现文本引导编辑。研究团队还构建了大规模数据集 NaviEdit-1M 及评测基准 NaviEdit-Bench。实验结果表明，该方法能够实现精准编辑，并在多样化场景中展现出强大的跨视角一致性与泛化能力。"
     },
     {
