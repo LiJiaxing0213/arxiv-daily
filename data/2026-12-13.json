@@ -1,6 +1,6 @@
 {
   "date": "2026-12-13",
-  "generated_at": "2026-12-15T22:19:00.639089+00:00",
+  "generated_at": "2026-12-16T14:26:29.847390+00:00",
   "topics": {
     "world-model": {
       "name_zh": "世界模型",
@@ -66,9 +66,12 @@
       "pdf_url": "https://arxiv.org/pdf/2612.21192v1",
       "abs_url": "https://arxiv.org/abs/2612.21192",
       "topics": [
-        "distillation"
+        "other"
       ],
       "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.21192",
+      "keyword_topics": [
+        "distillation"
+      ],
       "summary_zh": ""
     },
     {
@@ -89,9 +92,12 @@
       "pdf_url": "https://arxiv.org/pdf/2612.21190v1",
       "abs_url": "https://arxiv.org/abs/2612.21190",
       "topics": [
-        "video-gen"
+        "other"
       ],
       "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.21190",
+      "keyword_topics": [
+        "video-gen"
+      ],
       "summary_zh": ""
     },
     {
@@ -307,6 +313,29 @@
       "summary_zh": ""
     },
     {
+      "id": "2612.23083",
+      "title": "FleetAlign: Aligning Embodied Multi-Agent Systems against Compounding Gray Failure",
+      "abstract": "Multi-Agent Systems (MAS), widely studied with language-model agents, are increasingly extending to embodied agents that collaborate toward a shared goal. In these systems, agents hand off physical work, and each agent builds on the state left by its predecessors. Small errors in the resulting physical states can persist across handovers and compound through subsequent work, jeopardizing the shared goal. We term this error propagation across successive handovers Compounding Gray Failure (CGF), as errors can remain undetected even when an agent considers its own work complete. Preventing CGF is particularly challenging in real-world online scenarios, where unknown future inputs make downstream feasibility difficult to assess using geometric algorithms or predefined geometric checks alone. Existing approaches use vision-language models and world models to assess completed work, monitor execution, or predict immediate action outcomes; these checks can detect local errors yet overlook how seemingly acceptable outputs compromise downstream work. Moreover, practical deployments may combine agents from different vendors accessible only as black boxes, limiting approaches that require inspecting or modifying the agents' internal models. We therefore introduce FleetAlign, a method that aligns black-box agents' decisions with the shared goal by planning across handovers under uncertainty about future inputs. It estimates whether choices keep the acting role's remaining work attainable and, when needed, compares rollouts over sampled future inputs using a world model predicting next states and violation probabilities. We also introduce CGF-Bench, a benchmark for evaluating error propagation across online physical handovers among embodied agents, and demonstrate that FleetAlign achieves lower mean CGF and task failure degree than all evaluated baselines at larger handover scales.",
+      "authors": [
+        "Wonyong Jeong",
+        "Sowon Kim",
+        "Gunhee Kim"
+      ],
+      "categories": [
+        "cs.MA",
+        "cs.AI"
+      ],
+      "published": "2026-12-13T16:02:13Z",
+      "updated": "2026-12-13T16:02:13Z",
+      "pdf_url": "https://arxiv.org/pdf/2612.23083v1",
+      "abs_url": "https://arxiv.org/abs/2612.23083",
+      "topics": [
+        "world-model"
+      ],
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.23083",
+      "summary_zh": ""
+    },
+    {
       "id": "2612.20878",
       "title": "DIGE: Granularity-Decoupled On-Policy Distillation for Reasoning Tasks",
       "abstract": "On-policy distillation (OPD) mitigates exposure bias by training on student-generated rollouts while providing dense token-level teacher supervision. However, because the teacher signal is conditioned on student prefixes, it remains local and provides limited guidance on how intermediate decisions affect the final answer. Existing privileged OPD methods introduce additional information during training but typically conflate heterogeneous signals and optimize them at the same granularity. We propose DIGE, a granularity-decoupled on-policy post-training framework for reasoning tasks, consisting of two stages. In Stage I, DIGE uses the ground-truth answer as privileged information and decomposes the privileged distillation signal into an imitation signal and an information signal. The former captures the distributional discrepancy between the student and teacher, whereas the latter measures how each token changes the teacher's belief in the ground-truth answer. DIGE optimizes the imitation signal at the token level and the information signal at the reasoning-step level. It further uses discounted future-information returns to assign credit from later reasoning steps to earlier ones. Stage II removes the teacher and continues self-improvement through reinforcement learning with verifiable rewards (RLVR). Across nine benchmarks, DIGE achieves the highest average performance among all evaluated post-training baselines for both model sizes, improving the initial 4B and 8B models by 24.33 and 21.77 percentage points, respectively. The resulting non-thinking models attain comparable performance to their thinking-mode counterparts.",
@@ -364,7 +393,7 @@
     {
       "id": "2612.20844",
       "title": "Delta-Softmax Attention: Unbounded Recall with Key-Selective Erasure and Constant-Memory Scaling",
-      "abstract": "Long-context reasoning must keep persistent facts accessible while discarding overwritten states and closed drafts. Yet append-only attention grows memory linearly, fixed-size recurrences hit a strict rank ceiling, and decaying attention variants weaken persistent facts. We present \\textbf{Delta-Softmax Attention}, equipping full attention with key-selective erasure via a thresholded cosine kernel. Its interference-free erasure capacity scales exponentially with dimension while co-aged persistent facts have zero decay. Page-aligned kernels and Survival-Time RoPE convert soft decay during parallel training into physical page removal at inference, unlocking $0.0\\text{ B/tok}$ $3{:}1$ hybrids and doubling the asymptotic log-slope of test-time compute scaling. Delta-Softmax solves $8\\times$ super-rank overwriting and removes outdated pages at zero perplexity gap in native pretraining. For frozen models, Zero-LoRA self-distillation and Reinforcement Learning for Selective Erasure (RLSE) adapt Qwen3.5-9B with $0.38\\%$ added parameters, outperforming full memory on LongBench v2 ($54.87\\%$ vs.\\ $53.28\\%$ in $2048\\text{ MB}$) and compressing $262\\text{K}$-token state by $12.0\\times$ to $689\\text{ MB}$ at $0.0\\text{ B/tok}$.",
+      "abstract": "Long-context reasoning must keep persistent facts accessible while discarding overwritten states and closed drafts. Yet append-only attention grows memory linearly, fixed-size recurrences hit a strict rank ceiling, and decaying attention weakens persistent facts. We present \\textbf{Delta-Softmax Attention}, making full attention key-selectively erasable. A thresholded cosine kernel gives exponential interference-free capacity with exact zero decay on co-aged facts. Page-aligned erasure and Survival-Time RoPE convert training decay into physical page removal, unlocking $0.0\\text{ B/tok}$ $3{:}1$ hybrids and doubling the test-time scaling log-slope. Delta-Softmax solves super-rank overwriting and lowers pretraining perplexity at reduced KV memory. For frozen models, Zero-LoRA self-distillation and Reinforcement Learning for Selective Erasure (RLSE) adapt Qwen3.5-9B with $0.38\\%$ parameters, beating full memory on EvalScope and LongBench v2 ($54.87\\%$ vs.\\ $53.28\\%$ in a fixed $2048\\text{ MB}$ pool) while shrinking $262\\text{K}$ state by $12.0\\times$ at $0.0\\text{ B/tok}$.",
       "authors": [
         "Ping Guo",
         "Tiantian Zhang",
@@ -378,8 +407,8 @@
         "cs.AI"
       ],
       "published": "2026-12-13T15:00:41Z",
-      "updated": "2026-12-13T15:00:41Z",
-      "pdf_url": "https://arxiv.org/pdf/2612.20844v1",
+      "updated": "2026-12-15T13:24:06Z",
+      "pdf_url": "https://arxiv.org/pdf/2612.20844v2",
       "abs_url": "https://arxiv.org/abs/2612.20844",
       "topics": [
         "rl",
@@ -438,7 +467,7 @@
     {
       "id": "2612.20754",
       "title": "SSGraph: Learning Visually Grounded Scene Graphs for Surgical Understanding",
-      "abstract": "Surgical scene understanding requires identifying interactions and spatial relations among instruments and anatomical structures. Scene graphs encode these relationships, but instrument-anatomy combinations alone do not determine current actions, making visual grounding essential for relation prediction. We introduce SSGraph, an instrument-centered scene graph representation that organizes localized entities around surgical instruments and explicitly encodes their action and spatial relations. Building on this representation, we develop SSGraph-R1, an 8B vision-language model for visually grounded surgical scene graph generation.In Stage I, Visually Grounded Supervised Fine-Tuning augments graph supervision with local feature recovery and an image-attention constraint to encourage relation predictions grounded in current visual evidence. Stage II, Graph-Centered Reinforcement Learning, uses GRPO with a graph-quality reward to address the mismatch between token-level supervision and graph-level evaluation, while a quality-gated visual-attention reward maintains visual guidance. We curate SSGraph-Scenes, a laparoscopic cholecystectomy image-graph dataset for graph generation, and introduce SSGraph-Bench, a multitask visual question-answering benchmark for downstream understanding. With generated graphs as context, our approach achieves 70.20% average accuracy across the seven task families in SSGraph-Bench, exceeding its backbone and GPT-6 Astra by 17.93 and 11.35 percentage points, respectively.",
+      "abstract": "Surgical scene understanding requires identifying interactions and spatial relations among instruments and anatomical structures. Scene graphs encode these relationships, but instrument-anatomy combinations alone do not determine current actions, making visual grounding essential for relation prediction. We introduce SSGraph, an instrument-centered scene graph representation that organizes localized entities around surgical instruments and explicitly encodes their action and spatial relations. Building on this representation, we develop SSGraph-R1, an 8B vision-language model for visually grounded surgical scene graph. In Stage I,Visually Grounded Supervised Fine-Tuning augments graph supervision with local feature recovery and an image-attention constraint to encourage relation predictions grounded in current visual evidence. Stage II, Graph-Centered Reinforcement Learning, uses GRPO with a graph-quality reward to address the mismatch between token-level supervision and graph-level evaluation, while a quality-gated visual-attention reward maintains visual guidance. We curate SSGraph-Scenes, a laparoscopic cholecystectomy image-graph dataset for graph generation, and introduce SSGraph-Bench, a multitask visual question-answering benchmark for downstream understanding. With generated graphs as context, our approach achieves 70.20% average accuracy across the seven task families in SSGraph-Bench, exceeding its backbone and GPT-6 Astra by 17.93 and 11.35 percentage points, respectively.",
       "authors": [
         "Yiguo Fan",
         "Chen Zhang",
@@ -455,8 +484,8 @@
         "cs.AI"
       ],
       "published": "2026-12-13T13:23:37Z",
-      "updated": "2026-12-13T13:23:37Z",
-      "pdf_url": "https://arxiv.org/pdf/2612.20754v1",
+      "updated": "2026-12-15T09:00:10Z",
+      "pdf_url": "https://arxiv.org/pdf/2612.20754v2",
       "abs_url": "https://arxiv.org/abs/2612.20754",
       "topics": [
         "other"
@@ -512,6 +541,30 @@
         "rl"
       ],
       "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.20734",
+      "summary_zh": ""
+    },
+    {
+      "id": "2612.23080",
+      "title": "Length Feedback and Reversed Sample Rankings in Direct Preference Optimization",
+      "abstract": "Even when its inputs distinguish flipped from intact preference pairs, a meta-learner may assign more weight to the flips. We observe this reversal in direct preference optimization (DPO) for summarization under injected label noise. Among pairs whose observed labels favor the shorter summary, the implicit reward margin supplied to a two-network model ranks intact pairs above flips with an AUC of 0.739, whereas the learned weights yield only 0.261. A supervised outer loss can reward this reversal: when it favors shorter responses, a flipped label that conflicts with the policy can exert a particularly strong push toward brevity. In Dr.DPO, by contrast, a length component can reverse the input-margin ranking. We derive a negative-feedback law along the length coordinate and quantify how adaptive weights attenuate it. In Llama 2 7B experiments with 30% label noise, removing the fitted length component from the weighting score (SDR) raises weight AUC from 0.266 to 0.687 among pairs originally labeled in favor of brevity. Aligning the outer length equilibrium with recent training (SH1-Align) yields 0.742 among observed preferences for brevity, compared with 0.458 for a shared-network baseline. Against a common reference, SDR and SH1-Align improve win rates over their respective baselines by 8.66 and 8.85 percentage points.",
+      "authors": [
+        "Hua Qu",
+        "Yifan Li",
+        "Xiaodong Yuan",
+        "Jihong Zhao",
+        "Zhaodong Wang"
+      ],
+      "categories": [
+        "cs.LG"
+      ],
+      "published": "2026-12-13T12:19:25Z",
+      "updated": "2026-12-13T12:19:25Z",
+      "pdf_url": "https://arxiv.org/pdf/2612.23080v1",
+      "abs_url": "https://arxiv.org/abs/2612.23080",
+      "topics": [
+        "rl"
+      ],
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.23080",
       "summary_zh": ""
     },
     {

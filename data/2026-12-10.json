@@ -1,6 +1,6 @@
 {
   "date": "2026-12-10",
-  "generated_at": "2026-12-15T22:19:00.643711+00:00",
+  "generated_at": "2026-12-16T14:26:29.855308+00:00",
   "topics": {
     "world-model": {
       "name_zh": "世界模型",
@@ -196,9 +196,12 @@
       "pdf_url": "https://arxiv.org/pdf/2612.17732v1",
       "abs_url": "https://arxiv.org/abs/2612.17732",
       "topics": [
-        "rl"
+        "other"
       ],
       "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.17732",
+      "keyword_topics": [
+        "rl"
+      ],
       "summary_zh": "强化学习程序化内容生成（PCGRL）在利用自然语言指令进行跨领域内容创作时，面临条件语义高度依赖领域且目标领域监督稀疏的挑战。为此，该研究提出了 ReWARD 模型，通过对齐不同领域的语义表示方向来保留特定领域的条件含义，并为未标注的目标领域指令预测奖励。五折领域评估结果表明，该方法在所有五个目标领域中均实现了有效适配，使未见领域的平均可控性较最强基线提升了 12.1%。"
     },
     {
@@ -1696,6 +1699,28 @@
       "summary_zh": "本研究构建了人工智能与监督系统的有限状态马尔可夫模型，重点探讨了在 AI 能力超越人类监管时操作员的安全关闭能力与干预时机。通过理论推导，研究证明了由于终端超额危险率的存在，临近规划时段时最优人口生存率的基准将无法企及，并定量分解了延迟执行停止指令所带来的生存成本。合成部署实验表明，在九年扩张期后发出停止请求相比立即执行会造成显着的生存率损失，而强化学习训练的策略能在部署时提供微弱的性能增益。"
     },
     {
+      "id": "2612.24314",
+      "title": "Where to Learn the Flow: Adaptive Collocation for Flow Matching",
+      "abstract": "Flow matching (FM) trains a neural velocity field by regression onto the velocities of paths joining source and target samples, at training times typically drawn from a single schedule shared by all pairs. Yet paths are not equally hard to learn everywhere: some pass through regions where many paths cross in conflicting directions, while others pass only through regions where flow is simple. We propose \\emph{pair-conditioned adaptive collocation}, in which each source-target pair $(x_0,x_1)$ draws its training times from its own distribution $q_φ(t\\mid x_0,x_1)$, concentrated where its path is difficult, while importance weighting keeps the original FM objective, and the velocity field it targets, unchanged. Our main signal of difficulty is the local disagreement between path directions, measured by the conditional covariance $Σ_U$ around the mean velocity $v^\\star$; other signals include acceleration, curvature, sensitivity, solver error, and the training loss and gradient. We show that the reweighting is essential for pair-dependent schedules, derive the variance-minimizing schedules that practical signals should approximate, and show that a practical schedule lowers the variance exactly when it is closer to them, in the $χ^2$ sense, than the standard schedule is. Mixing with the standard schedule bounds the worst-case increase in variance, and, when gradient noise dominates, lower variance reduces the number of training steps sufficient to approach a stationary point. We also give a deterministic quadrature analogue and an online training algorithm. Our proposed method thus aims to reach the same target with fewer model evaluations, rather than to learn a different flow; empirical evaluation is left to future work.",
+      "authors": [
+        "Yongchao Huang",
+        "Seongmin Kim"
+      ],
+      "categories": [
+        "stat.ML",
+        "cs.LG"
+      ],
+      "published": "2026-12-10T13:56:02Z",
+      "updated": "2026-12-10T13:56:02Z",
+      "pdf_url": "https://arxiv.org/pdf/2612.24314v1",
+      "abs_url": "https://arxiv.org/abs/2612.24314",
+      "topics": [
+        "rl"
+      ],
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.24314",
+      "summary_zh": ""
+    },
+    {
       "id": "2612.16783",
       "title": "CARE-OPD: CAlibrated Reward Extrapolation for Multi-Teacher On-Policy Distillation of Flow-Matching Models",
       "abstract": "On-Policy Distillation (OPD) sidesteps the conflicting gradients of joint multi-reward optimization by replacing it with distillation from several reward-specialized teachers. The resolution, however, is bought with a hard capability ceiling: the student can only inherit what its teachers already achieve. Consequently, the next leap forward in OPD will not come from tighter imitation, but from distillation schemes that let the student move beyond the teachers. To this end, we propose CAlibrated Reward Extrapolation OPD (CARE-OPD), which lifts this ceiling by training the composed student toward a per-teacher extrapolation rather than the teacher itself. For the training loss, we show that the candidate OPD objectives differ only in how they weight the velocity residual at each step of the flow trajectory. Based on the analysis of this weighting family, we formulate the loss function for multi-reward OPD. Finally, to further improve training efficiency, we supervise the student at a single, uniformly drawn query point per rollout, which is an unbiased estimator of the dense, all-step objective. In experiments on SD3.5-M with three reward teacher models, CARE-OPD surpasses the teacher models on both structured tasks without sacrificing preference alignment and outperforms all OPD baselines, setting a new state-of-the-art for multi-reward on-policy distillation. Single-point supervision further improves update throughput by $1.45\\times$ while maintaining quality comparable to that of dense supervision.",
@@ -2590,7 +2615,7 @@
     {
       "id": "2612.16238",
       "title": "When Style Overrides Correctness: Post-Hoc Correctness Strengthening in Reward Models",
-      "abstract": "Scalar reward models (RMs) compress cues, such as correctness and style, into a single score. When these cues conflict, style can override correctness, causing an incorrect but polished response to outrank a correct one. Existing post-hoc corrections often require identifying and suppressing bias-related signals, potentially disrupting useful preference information. We instead use verifiable correctness supervision to strengthen correctness without explicitly targeting individual bias features. Using controlled response variants with varying styles, we propose two post-hoc interventions requiring no access to the RM's original preference data or training pipeline. Weight-space editing uses task arithmetic to reshape the backbone while retaining the original reward head at inference; score-space correction combines the base reward with a style-regularized linear probe trained on frozen hidden representations. Across four RMs, our interventions improve conflict ranking while largely preserving broader performance, with benefits extending to Best-of-N selection and DPO. In contrast, length corrections can achieve larger conflict gains at the expense of preservation, whereas neuron suppression provides limited conflict correction. The two interventions exhibit distinct correction-preservation trade-offs: weight-space editing more consistently preserves broader performance, while score-space correction often achieves larger conflict gains. They also correct partially distinct errors, and their relative reliability is predictable to some extent from hidden representations, motivating example-adaptive composition.",
+      "abstract": "Scalar reward models (RMs) compress cues, such as correctness and style, into a single score. When these cues conflict, style can override correctness, causing an incorrect but polished response to outrank a correct one. Existing post-hoc corrections often require identifying and suppressing bias-related signals, potentially disrupting useful preference information. We instead use verifiable correctness supervision to mitigate reward biases by strengthening correctness. Using controlled response variants with varying styles, we propose two post-hoc interventions requiring no access to the RM's original preference data or training pipeline. Weight-space editing uses task arithmetic to reshape the backbone while retaining the original reward head at inference; score-space correction combines the base reward with a style-regularized linear probe trained on frozen hidden representations. Across four RMs, our interventions improve ranking accuracy when style favors incorrect responses while largely preserving broader performance. Despite using only mathematical supervision, we observe transfer to non-mathematical domains and further benefits in Best-of-N selection and DPO. Prior post-hoc methods that adjust rewards for response length can achieve larger gains on conflicting pairs but degrade accuracy when style favors correct responses, whereas suppressing bias-related neurons yields limited gains. The two interventions exhibit distinct correction-preservation trade-offs: weight-space editing more consistently preserves broader performance, while score-space correction often achieves larger gains under style-correctness conflict. They also correct partially distinct errors, and hidden representations help predict which intervention is more reliable, motivating adaptive selection between them.",
       "authors": [
         "Changhee Cho",
         "Donghyun Yun",
@@ -2602,8 +2627,8 @@
         "cs.CL"
       ],
       "published": "2026-12-10T06:58:19Z",
-      "updated": "2026-12-10T06:58:19Z",
-      "pdf_url": "https://arxiv.org/pdf/2612.16238v1",
+      "updated": "2026-12-15T03:10:39Z",
+      "pdf_url": "https://arxiv.org/pdf/2612.16238v2",
       "abs_url": "https://arxiv.org/abs/2612.16238",
       "topics": [
         "rl"
