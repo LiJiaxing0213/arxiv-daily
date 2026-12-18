@@ -1,6 +1,6 @@
 {
   "date": "2026-12-15",
-  "generated_at": "2026-12-17T09:03:03.072331+00:00",
+  "generated_at": "2026-12-18T07:48:09.094512+00:00",
   "topics": {
     "world-model": {
       "name_zh": "世界模型",
@@ -121,6 +121,28 @@
       ],
       "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.25553",
       "summary_zh": "论文针对带约束控制的模型强化学习缺乏物理可解释性的问题，提出将微分形式的随机变分不等式（SVIs）作为可解释的动态学建模框架。该框架将系统动力学严格划分为外力驱动、随机扰动、内部阻尼和边界反应，并开发了联合（Joint）与分裂（Split）近端SVI规划器用于反馈策略构建。理论上通过固定时钟动态规划原理和条件误差界建立了模型近似与策略损失的关联。强噪声基准测试与机电定位仿真表明，该方法在满足均值代价等效的前提下，计算速度比传统有限体积动态编程快3到4倍，实现了物理可解释的转移动态与高效规划的结合。"
+    },
+    {
+      "id": "2612.27703",
+      "title": "Harness engineering as a capacity substitute for small language models on commodity hardware",
+      "abstract": "Agent performance increasingly depends on the harness that surrounds a language model, and a recent position holds that hand-designed harness presets are a crutch for weak models that strong models will outgrow. Many organisations, however, must run small language models locally, on commodity CPUs, against proprietary data whose schema and semantics no pretrained model has seen. We argue that in this regime the crutch is the point: harness engineering is a deliberate capacity substitute that moves every decision with a deterministic specification out of the model and into inspectable software. We formalise a harness as a context function, an action interface, a control policy and an acceptance function, and define the model's residual role as the decisions that remain stochastic under the harness. Building on this view we propose KEEL, a six-layer reference architecture for small-model data agents -- semantic context, typed intent compilation with text-anchored entity linking, deterministic temporal grounding, coverage contracts, budgeted control with graceful degradation, and model-free output verification -- each tied to a failure class observed in a deployed analytics assistant. An ablation on a synthetic warehouse evaluates cumulative harness conditions with five open-weight models from 0.8B to 4B parameters, 4-bit quantised on a four-core CPU without a GPU. Moving from raw text-to-SQL to the full harness raises accuracy from 17--37% to 75--85% for models of 0.8--2B parameters, whereas the gain shrinks to 16--17 points at 3--4B; a harnessed 1B model is more accurate than a raw 4B model at about a quarter of its latency. Deterministic temporal grounding alone lifts relative-date questions to 100%, richer context by itself increases hallucination, and once computation is deterministic the residual errors concentrate on intent selection, where a one-line interface repair removes them.",
+      "authors": [
+        "Abdüssamet Sökel"
+      ],
+      "categories": [
+        "cs.SE",
+        "cs.AI",
+        "math.OC"
+      ],
+      "published": "2026-12-15T21:22:11Z",
+      "updated": "2026-12-15T21:22:11Z",
+      "pdf_url": "https://arxiv.org/pdf/2612.27703v1",
+      "abs_url": "https://arxiv.org/abs/2612.27703",
+      "topics": [
+        "distillation"
+      ],
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.27703",
+      "summary_zh": ""
     },
     {
       "id": "2612.25474",
@@ -531,7 +553,6 @@
         "Kaifeng Zhang",
         "Yunzhe Pan",
         "Guanqi He",
-        "Xinyu Chen",
         "Letian Wang",
         "Jianyu Chen",
         "Lixin Xu",
@@ -553,8 +574,8 @@
         "cs.CV"
       ],
       "published": "2026-12-15T18:01:01Z",
-      "updated": "2026-12-15T18:01:01Z",
-      "pdf_url": "https://arxiv.org/pdf/2612.24999v1",
+      "updated": "2026-12-17T08:32:07Z",
+      "pdf_url": "https://arxiv.org/pdf/2612.24999v2",
       "abs_url": "https://arxiv.org/abs/2612.24999",
       "topics": [
         "rl"
@@ -1629,7 +1650,7 @@
     {
       "id": "2612.24105",
       "title": "KernelRank: Benchmarking LLM Kernel Optimization for RSI Infrastructure across GPU, PPU, and NPU",
-      "abstract": "As AI workloads demand more computation, accelerating operators that account for a substantial share of runtime can reduce overall latency. Large language models (LLMs) can use hardware feedback to iteratively refine kernel implementations and adapt them to different accelerators. However, existing benchmarks provide limited insight into how effectively LLMs optimize performance-critical operators across diverse hardware platforms under a common evaluation protocol. We introduce KernelRank, a comprehensive benchmark for evaluating how LLMs optimize kernels through recursive self-improvement (RSI). Hotspot-20 covers 20 kernel optimization tasks from language, image, and video workloads with 114 test cases. We evaluate eight LLMs on an NVIDIA GPU, Zhenwu 810E, and Ascend 950PR, with 80 counted candidate evaluations per search trajectory. For each search with a valid candidate, we independently retest the fastest eligible implementation against device-local PyTorch eager. Our results reveal substantial differences in optimization difficulty across platforms, with models facing the greatest challenges on Ascend. On all three platforms, operators from language models in Hotspot-20 achieve greater average latency savings than those from image and video models. Across devices, the largest gains come early in the search. On Ascend, Model A leads at both 1M and 7M reported tokens per task, while Model N leads after 80 candidate evaluations. Model N also tops the cross-platform leaderboard with 57.83 points out of 100. Model A achieves a comparable overall speedup at about 40% of Model N's estimated API cost. These findings highlight the importance of evaluating both the performance gains and the resources required to achieve them across hardware platforms.",
+      "abstract": "As AI applications demand more computation, faster kernels can reduce the cost of training and running models. Autonomous kernel optimization is a foundational capability for building efficient infrastructure for recursive self-improvement (RSI). Yet existing benchmarks offer limited evidence of how well large language models (LLMs) can autonomously optimize performance-critical kernels across accelerators under a common protocol. We introduce KernelRank, a benchmark for evaluating this capability in the context of RSI infrastructure. Hotspot-20 covers 20 kernel optimization tasks from language, image, and video workloads with 114 test cases. We evaluate eight LLMs on an NVIDIA GPU, Zhenwu 810E, and Ascend 950PR, with 80 counted candidate evaluations per search trajectory. For each search with a valid candidate, we independently retest the fastest eligible implementation against device-local PyTorch eager. Our results reveal substantial differences in optimization difficulty across platforms, with models facing the greatest challenges on Ascend. On all three platforms, operators from language models in Hotspot-20 achieve greater average latency savings than those from image and video models. Across devices, the largest gains come early in the search. On Ascend, Model A leads at both 1M and 7M reported tokens per task, while Model N leads after 80 candidate evaluations. Model N also tops the cross-platform leaderboard with 57.83 points out of 100. Model A achieves a comparable overall speedup at about 40% of Model N's estimated API cost. These findings highlight the importance of evaluating both the performance gains and the resources required to achieve them across hardware platforms.",
       "authors": [
         "Yuheng Si",
         "Jiacheng Lu",
@@ -1650,8 +1671,8 @@
         "cs.AI"
       ],
       "published": "2026-12-15T09:43:57Z",
-      "updated": "2026-12-15T09:43:57Z",
-      "pdf_url": "https://arxiv.org/pdf/2612.24105v1",
+      "updated": "2026-12-17T02:04:44Z",
+      "pdf_url": "https://arxiv.org/pdf/2612.24105v2",
       "abs_url": "https://arxiv.org/abs/2612.24105",
       "topics": [
         "other"
@@ -2164,8 +2185,8 @@
         "cs.RO"
       ],
       "published": "2026-12-15T07:04:27Z",
-      "updated": "2026-12-15T07:04:27Z",
-      "pdf_url": "https://arxiv.org/pdf/2612.23883v1",
+      "updated": "2026-12-17T05:34:14Z",
+      "pdf_url": "https://arxiv.org/pdf/2612.23883v2",
       "abs_url": "https://arxiv.org/abs/2612.23883",
       "topics": [
         "rl"

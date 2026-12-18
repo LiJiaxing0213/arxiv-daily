@@ -1,6 +1,6 @@
 {
   "date": "2026-12-16",
-  "generated_at": "2026-12-17T09:03:03.069129+00:00",
+  "generated_at": "2026-12-18T07:48:09.092255+00:00",
   "topics": {
     "world-model": {
       "name_zh": "世界模型",
@@ -28,6 +28,269 @@
     }
   },
   "papers": [
+    {
+      "id": "2612.27663",
+      "title": "Streaming Contextual Biasing for On-Device Speech LLMs",
+      "abstract": "Prompt-based contextual biasing, which gives a speech large language model (speech LLM) a list of relevant names in its prompt, improves automatic speech recognition, but current models are too large and too slow with long lists for devices such as wearables. We bring prompt-based biasing to a small streaming speech LLM through two parallel efforts. For accuracy, biasing supervised fine-tuning (SFT) on lists that mix true entities with many distractors is followed by biasing-aware reinforcement learning (RL) that rewards the right list entries and penalizes wrong ones. For efficiency, batch-shared lists let training utterances share one list, masked list attention exposes the list to only a few decoder layers, and a train-free per-step top-k retrieval keeps only the best-matching entries visible at each step. With 1000-entry lists, the model reduces word error rate (WER) by 10% on six public test sets, with 69% fewer entity-word errors, and by 46% on non-public test sets with each user's contact list, all relative to non-biasing baselines. On device with 4-bit weights, top-k retrieval makes each decoding step 1.9x faster than attending to the whole list, and without a list, the model stays within 0.2 WER points of a model trained without lists.",
+      "authors": [
+        "Mohammad Sadegh Rasooli",
+        "Chao-Wei Huang",
+        "Suwon Shon"
+      ],
+      "categories": [
+        "cs.CL",
+        "cs.SD"
+      ],
+      "published": "2026-12-16T23:53:16Z",
+      "updated": "2026-12-16T23:53:16Z",
+      "pdf_url": "https://arxiv.org/pdf/2612.27663v1",
+      "abs_url": "https://arxiv.org/abs/2612.27663",
+      "topics": [
+        "rl"
+      ],
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.27663",
+      "summary_zh": ""
+    },
+    {
+      "id": "2612.27653",
+      "title": "SkipBand: Training VLMs on Questions That Are Hard, but Not Too Hard",
+      "abstract": "Vision-language models show an impressive ability to interpret images and text together, and reinforcement learning with verifiable rewards strengthens it on tasks whose answers can be checked. Selectors that estimate each question's difficulty from sampled responses must generate responses to the whole pool before training begins, which in our setting costs a fifth as many generated responses as the training run itself. UFO-RL avoids this cost by ranking questions in one forward pass, by the model's confidence in the correct answer, and it trains on the questions nearest the pool's mean confidence, based on the assumption that questions of intermediate difficulty are the most useful. We apply this score to visual multiple-choice questions but train on a different part of the ranking. UFO-RL trains on the middle of the ranking, whereas SkipBand skips the questions the model is least confident on and trains on the band of questions that comes next, questions that are hard for the model but not the hardest. We train Qwen3-VL-8B-Instruct on 1,000 of 3,023 perception questions about DOCCI photographs, with the same number of training steps for every selection, and test it on held-out DOCCI questions and on 691 held-out geometry problems that never enter training. On DOCCI, where the untrained model scores 38%, SkipBand skips the 500 questions the model is least confident on and reaches a mean accuracy of 49.9% across three runs, against 47.4% for random selection and 48.8% for the 1,000 questions the model is least confident on. In a single run it is 2.82 points above a band of the same size around the pool mean, as in UFO-RL. On geometry it reaches 84.5%, against 83.2% for random selection, and it has the highest mean accuracy among the selections of the same size on both holdouts. Applied to a pool of 5,808 geometry questions, the same rule scores 0.98 points above random selection.",
+      "authors": [
+        "Shahrzad Esmat",
+        "Sriram Chakaravarthy",
+        "Kiran Byadarhaly",
+        "Ali Jannesari",
+        "Harish Kashyap"
+      ],
+      "categories": [
+        "cs.CV",
+        "cs.LG"
+      ],
+      "published": "2026-12-16T23:42:02Z",
+      "updated": "2026-12-16T23:42:02Z",
+      "pdf_url": "https://arxiv.org/pdf/2612.27653v1",
+      "abs_url": "https://arxiv.org/abs/2612.27653",
+      "topics": [
+        "rl"
+      ],
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.27653",
+      "summary_zh": ""
+    },
+    {
+      "id": "2612.27620",
+      "title": "Inlining MLIR with Machine Learning Guided Optimization",
+      "abstract": "Compiler optimization involves selecting transformations under competing objectives, including execution performance, code size, and compilation cost. Because evaluating all possible optimization decisions and transformation sequences is generally impractical, compilers rely on heuristics and cost models to estimate the profitability of individual transformations. Traditional LLVM Intermediate Representation (IR) optimization passes rely largely on manually designed heuristics, which can perform well across common workloads but may not generalize effectively across structurally unique codes. This work investigates the use of reinforcement learning (RL) with a combination of imitation learning (IL) within an extension of the LLVM Machine Learning Guided Optimization (MLGO) framework to learn inlining policies directly from Multi-Level IR (MLIR). Specifically, the proposed approach applies learned inlining decisions to the LLVM dialect of MLIR, which can be generated by lowering C/C++ programs through ClangIR (CIR). In the context of RL, inlining is formulated as an iterative decision-making problem in which an agent observes IR-derived program features and selects whether to inline individual call sites. An RL policy is trained offline using compilation-derived optimization feedback; the resulting policy is then deployed during ClangIR compilation. Evaluation across C/C++ program corpora examines optimization effectiveness, generalization to unseen programs, and the stability of RL policy learning. Additionally, a comparative experiment applies a learned inlining policy at the LLVM IR stage to investigate the relative effectiveness of learned inlining decisions made by the existing MLGO framework. Overall, this work enforces the potential of reinforcement learning to improve compiler MLIR inlining decisions when optimizing for binary size reduction.",
+      "authors": [
+        "Andrew Kallai",
+        "Sunita Chandrasekaran"
+      ],
+      "categories": [
+        "cs.PL",
+        "cs.LG"
+      ],
+      "published": "2026-12-16T22:52:12Z",
+      "updated": "2026-12-16T22:52:12Z",
+      "pdf_url": "https://arxiv.org/pdf/2612.27620v1",
+      "abs_url": "https://arxiv.org/abs/2612.27620",
+      "topics": [
+        "other"
+      ],
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.27620",
+      "keyword_topics": [
+        "rl"
+      ],
+      "summary_zh": ""
+    },
+    {
+      "id": "2612.27546",
+      "title": "Mobilizing Patient Outcome Analysis by Small Language Models",
+      "abstract": "Small language models (SLMs) offer a promising foundation for privacy-preserving and resource-efficient mobile health systems, but processing lengthy clinical records can still impose substantial memory, latency, and energy costs. We develop and evaluate an efficient clinical inference pipeline that reduces the amount of patient-note context while preserving information relevant to patient outcomes. We compare full-note processing, position-based head-tail truncation, and task-aware clinical evidence selection for mortality, 30-day readmission, and ICU length-of-stay predictions. The system leverages three 4B SLMs under zero-shot prompting, in-context demonstrations, and supervised fine-tuning and jointly measures predictive performance, retained context, end-to-end inference latency, throughput, peak memory, and GPU energy. Our task-aware selection reduces note context by 63-91%, substantially reduces peak inference memory, and improves performance in general, while the improvements vary across tasks and adaptations. Our system-level evaluation also shows that context reduction alone does not guarantee efficient deployment: lightweight lexical selection can reduce inference cost, whereas semantic selection overhead can outweigh the savings from processing fewer tokens. Comparisons with 27B-32B models further show that increased model scale does not consistently improve outcome performance under matched adaptation settings. These findings identify context allocation and selection overhead as important systems-level design considerations for deploying SLM-based clinical decision-support workloads on resource-constrained health platforms.",
+      "authors": [
+        "Ibra Niang",
+        "Yu Wu",
+        "Franck Dernoncourt",
+        "Ryan A. Rossi",
+        "I-Chan Huang",
+        "Qiunan Zhang",
+        "Xiaolei Huang"
+      ],
+      "categories": [
+        "cs.CL",
+        "cs.AI"
+      ],
+      "published": "2026-12-16T21:25:19Z",
+      "updated": "2026-12-16T21:25:19Z",
+      "pdf_url": "https://arxiv.org/pdf/2612.27546v1",
+      "abs_url": "https://arxiv.org/abs/2612.27546",
+      "topics": [
+        "other"
+      ],
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.27546",
+      "keyword_topics": [
+        "distillation"
+      ],
+      "summary_zh": ""
+    },
+    {
+      "id": "2612.27534",
+      "title": "IsoExec: Eliminating Training-Inference Mismatch in LLM Reinforcement Learning Systems",
+      "abstract": "In reinforcement learning (RL) systems for large language models, the trainer and inference engine can compute different token log-probabilities despite identical weights, prefixes, and scoring settings. Prior work shows that eliminating this training-inference mismatch can improve training stability and model quality. We present IsoExec, a deterministic execution system that produces bitwise-identical model outputs across training and inference runtimes, even with different execution configurations. The key idea is to explicitly express a model's numerical requirements as scheduling constraints. IsoExec partitions the model into regions. Each region contains contracts that specify its data types and require its outputs to be bitwise invariant to execution choices such as batching and sharding. Any compute schedule that meets these contracts preserves every output bit across executions. IsoExec selects an efficient schedule for the target hardware and workload, leaving numerics-neutral choices such as placement and pipelining free to each runtime. We implement IsoExec as a model library that enforces each region's contracts through a verified schedule shared by training and inference. We integrate IsoExec into the RL frameworks SkyRL, veRL, and Slime. On Qwen3.5, Qwen3.8, DeepSeek-V4.1-Flash, and GLM-5.3-Flash, IsoExec achieves zero mismatch with end-to-end throughput comparable to that of native implementations. With a shared numerical schedule, IsoExec also produces bitwise-identical log-probabilities for BF16 models across NVIDIA Hopper and Blackwell GPUs.",
+      "authors": [
+        "Alexander Jiang",
+        "Han-Ju Chen",
+        "Jia-Wei Jiang",
+        "Charlie Ruan",
+        "Shushi Hong",
+        "Sumanth Hegde",
+        "Eric Tang",
+        "Philipp Moritz",
+        "Lingxiao Ma",
+        "Tianqi Chen",
+        "Ion Stoica"
+      ],
+      "categories": [
+        "cs.LG"
+      ],
+      "published": "2026-12-16T21:08:49Z",
+      "updated": "2026-12-16T21:08:49Z",
+      "pdf_url": "https://arxiv.org/pdf/2612.27534v1",
+      "abs_url": "https://arxiv.org/abs/2612.27534",
+      "topics": [
+        "rl"
+      ],
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.27534",
+      "summary_zh": ""
+    },
+    {
+      "id": "2612.27450",
+      "title": "On Target Update Schedules in Q-learning Under Independent and Markovian Sampling",
+      "abstract": "The target network update frequency (TUF) is a central stabilization mechanism in (deep) Q-learning. However, its selection remains poorly understood and it is often treated as a tunable hyperparameter rather than a principled design decision. This work provides a theoretical analysis of target fixing in tabular Q-learning through the lens of approximate dynamic programming. We view periodic Q-learning as a nested optimization scheme in which each outer iteration applies an inexact Bellman optimality operator, approximated by a generic inner loop optimizer. Specializing to stochastic gradient descent, we establish finite-time convergence bounds for exogenous asynchronous sampling with uniformly lower bounded probabilities and for Markov trajectories under uniform reachability, without stationary initialization or mixing-time burn-in. State-action dependent stepsizes retain the error rate without MDP-dependent coefficient calibration. Lower-bound examples establish that key dependencies of the inner loop bounds are unavoidable. Our results explicitly characterize the bias-variance trade-off induced by the target update period and provide a principled schedule for this hyperparameter. Optimizing the resulting inner-outer error bound yields geometrically decreasing TUFs and removes the additional logarithmic accuracy dependence in the corresponding fixed-period sample-complexity bound. This allocation is quasi-optimal for the derived bound.",
+      "authors": [
+        "Benedikt Wille",
+        "Simon Weissmann",
+        "Tilman Aach",
+        "Sebastian Kassing",
+        "Leif Döring"
+      ],
+      "categories": [
+        "cs.LG"
+      ],
+      "published": "2026-12-16T19:30:07Z",
+      "updated": "2026-12-16T19:30:07Z",
+      "pdf_url": "https://arxiv.org/pdf/2612.27450v1",
+      "abs_url": "https://arxiv.org/abs/2612.27450",
+      "topics": [
+        "rl"
+      ],
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.27450",
+      "summary_zh": ""
+    },
+    {
+      "id": "2612.27424",
+      "title": "From Explainability to Operational Verification using Symbolic AI for Deep Reinforcement Learning in Mobile Networks",
+      "abstract": "The operational success of future 6th-generation (6G) mobile networks will depend on the effective deployment of Deep Reinforcement Learning (DRL) agents that optimize network decisions in real-time. However, their closed-box nature hinders adoption, as they lack both explainability and inherent methods for operational verification. In this paper, we present SYMBXRL, a comprehensive framework that addresses this challenge by creating a complete explain, verify, and control loop for DRL agents using symbolic AI. First, SYMBXRL generates human-interpretable explanations of the agent's learned policy. Second, it uses this symbolic model to power a novel Operational Verification Engine (OVE) that provides statistical runtime diagnosis by comparing observed symbolic trajectories and reward outcomes against trusted behavioral baselines. Finally, it closes the loop by enabling Intent-based Action Steering (IAS) to correct and guide agent behavior. We validate SYMBXRL across three diverse use cases, including Network slicing, Massive MIMO scheduling and Adaptive Bitrate streaming (ABR). We demonstrate that our OVE provides a filter for identifying low confidence trajectories suffering from knowledge gaps. Our root-cause analysis confirms these trajectories are dominated by suboptimal decisions patterns, and previously unseen transitions, and our IAS can rectify them and in ABR streaming reduce rebuffering time by over 30%. Further, reward maximizing IAS for Massive MIMO agent improves median cumulative reward by 12% over a pure DRL baseline.",
+      "authors": [
+        "Abhishek Duttagupta",
+        "MohammadErfan Jabbari",
+        "Claudio Fiandrino",
+        "Marco Fiore",
+        "Joerg Widmer"
+      ],
+      "categories": [
+        "cs.NI",
+        "cs.LG"
+      ],
+      "published": "2026-12-16T19:11:44Z",
+      "updated": "2026-12-16T19:11:44Z",
+      "pdf_url": "https://arxiv.org/pdf/2612.27424v1",
+      "abs_url": "https://arxiv.org/abs/2612.27424",
+      "topics": [
+        "rl"
+      ],
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.27424",
+      "summary_zh": ""
+    },
+    {
+      "id": "2612.27421",
+      "title": "Coordinate-Reshaped Triplane Video Representation for Dynamic Gaussian Splatting Compression",
+      "abstract": "Triplane-based representations enable efficient compression of dynamic 3D Gaussian Splatting (3DGS) by encoding Gaussian attributes as structured 2D feature videos. However, standard triplane projection under limited resolution fails to provide sufficient feature separability in dense regions while underutilizing sparse areas, leading to limited representation capacity. We propose a coordinate-reshaped triplane representation that adapts the projection of 3D anchor coordinates according to local scene complexity, enabling more efficient use of fixed-resolution triplanes. The coordinate mapping is parameterized using compact metadata stored in a lightweight lookup table (LUT), introducing minimal transmission overhead. To ensure temporal stability as the LUT is updated to reflect changes in local anchor density across refresh periods, we map triplane features to a common coordinate space and introduce an inter-consistency loss to maintain feature coherence within and across LUT updates. Experiments demonstrate that the proposed method delivers high-quality novel-view rendering while maintaining strong compression efficiency, achieving competitive performance against state-of-the-art methods.",
+      "authors": [
+        "Dae Yeol Lee",
+        "Birendra Kathariya",
+        "Tsung-Wei Huang",
+        "Guan-Ming Su",
+        "Peng Yin"
+      ],
+      "categories": [
+        "cs.CV"
+      ],
+      "published": "2026-12-16T19:10:57Z",
+      "updated": "2026-12-16T19:10:57Z",
+      "pdf_url": "https://arxiv.org/pdf/2612.27421v1",
+      "abs_url": "https://arxiv.org/abs/2612.27421",
+      "topics": [
+        "4d-gen"
+      ],
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.27421",
+      "summary_zh": ""
+    },
+    {
+      "id": "2612.27420",
+      "title": "VLM-Guided Cross-Encoders for Scalable Search Relevance",
+      "abstract": "High-quality search results are essential for fulfilling user intent. In Pinterest's search stack, semantic relevance scores are used during ranking and blending to maintain the overall quality of the search feed. This paper focuses on improving text-to-image relevance modeling to enhance search feed relevance. Prior production approaches use Large Language Models (LLMs) without visual grounding as relevance judges, then distill their predictions into lightweight bi-encoder student models to satisfy strict latency constraints. However, LLMs lack direct image understanding for text-to-image relevance scoring and fail to capture visual attributes that are essential for assessing query-Pin relevance. Bi-encoder models also have limited capacity to capture fine-grained interactions between queries and Pin content. To address these limitations, we propose a production-scale search relevance framework that fine-tunes a Vision-Language Model (VLM) as an offline multimodal judge and distills its graded predictions into a cross-encoder student that jointly encodes the query and Pin textual metadata with serving optimizations to meet production latency and scalability requirements. The proposed framework greatly improves relevance scoring quality, especially for complex multi-attribute queries. Extensive offline experiments and online A/B tests demonstrate major improvements in search feed relevance metrics. The framework has been successfully deployed on Pinterest search.",
+      "authors": [
+        "Austin Jenkins",
+        "Han Wang",
+        "Sheng-Min Shih",
+        "Mukuntha Narayanan Sundararaman",
+        "Bonnie Liu",
+        "Manas Pathak",
+        "Pak-Ming Cheung",
+        "Xi Chen",
+        "Roberto Konow"
+      ],
+      "categories": [
+        "cs.IR",
+        "cs.LG"
+      ],
+      "published": "2026-12-16T19:10:39Z",
+      "updated": "2026-12-16T19:10:39Z",
+      "pdf_url": "https://arxiv.org/pdf/2612.27420v1",
+      "abs_url": "https://arxiv.org/abs/2612.27420",
+      "topics": [
+        "other"
+      ],
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.27420",
+      "keyword_topics": [
+        "distillation"
+      ],
+      "summary_zh": ""
+    },
+    {
+      "id": "2612.27335",
+      "title": "Model Compression and Inference Acceleration for Large Language Models: A Survey",
+      "abstract": "As large language models (LLMs) scale, multimodal contexts and reasoning chains grow longer. Shared weights dominate static costs, while sequential decoding and growing key-value (KV) caches drive per-request costs. To lower these costs, model compression reduces weight storage or computation offline, while inference acceleration cuts computation and memory traffic at runtime. Most surveys treat the two paradigms separately. Even those covering both offer limited guidance on three questions. When should practitioners choose model compression or inference acceleration? How can they preserve key capabilities? How can they combine methods to improve end-to-end efficiency? To answer these questions, we survey both paradigms from a unified deployment perspective. First, we develop a request-level latency and memory framework linking serving systems to nine method families: quantization, pruning, distillation, low-rank decomposition, efficient architectures, prompt and visual-token compression, KV-cache optimization, speculative decoding, and adaptive computation. Drawing on text and multimodal benchmarks, we show how architecture, batch size, context length, and modality shift bottlenecks and affect end-to-end gains. Second, we explain why stable averages can mask sharp declines in multi-step reasoning, long-range recall, and visual perception. We review safeguards including sensitive-unit protection, nonuniform budget allocation at six levels, error repair, exact verification, and fine-grained testing. Third, we synthesize reported results and mechanism-based assessments in an interaction matrix showing when combinations may amplify speedups, restore accuracy, yield diminishing returns, compound errors, or cause system conflicts. Finally, we derive a four-step deployment workflow for five serving scenarios and outline four open research directions.",
+      "authors": [
+        "Weizhong Huang",
+        "Yuexiao Ma",
+        "Xiawu Zheng",
+        "Liujuan Cao",
+        "Rongrong Ji"
+      ],
+      "categories": [
+        "cs.LG",
+        "stat.ML"
+      ],
+      "published": "2026-12-16T18:58:22Z",
+      "updated": "2026-12-16T18:58:22Z",
+      "pdf_url": "https://arxiv.org/pdf/2612.27335v1",
+      "abs_url": "https://arxiv.org/abs/2612.27335",
+      "topics": [
+        "distillation"
+      ],
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.27335",
+      "summary_zh": ""
+    },
     {
       "id": "2612.27215",
       "title": "Causal Parallel Decoding Distillation for Few-Step Autoregressive Video Generation",
@@ -58,8 +321,58 @@
         "video-gen"
       ],
       "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.27215",
-      "summary_zh": "自回归视频扩散模型在长序列生成中常面临视觉漂移和误差累积的问题。为此，该研究提出了 Causal Parallel Decoding Distillation（Causal PDD）单阶段蒸馏框架，通过结合因果教师的块级轨迹匹配和双向教师的窗口级分布匹配，在保证生成质量的同时维持了样本多样性。针对长序列中的注意力计算开销，引入了可学习的 KV 压缩与选择模块，有效压缩早期帧并检索关键历史信息。在文本生成视频、相机控制图像生成视频及深度条件视频生成任务中，该方法实现了最先进的实时性能与长时序一致性。",
-      "impact_score": null
+      "summary_zh": "自回归视频扩散模型在长序列生成中常面临视觉漂移和误差累积的问题。为此，该研究提出了 Causal Parallel Decoding Distillation（Causal PDD）单阶段蒸馏框架，通过结合因果教师的块级轨迹匹配和双向教师的窗口级分布匹配，在保证生成质量的同时维持了样本多样性。针对长序列中的注意力计算开销，引入了可学习的 KV 压缩与选择模块，有效压缩早期帧并检索关键历史信息。在文本生成视频、相机控制图像生成视频及深度条件视频生成任务中，该方法实现了最先进的实时性能与长时序一致性。"
+    },
+    {
+      "id": "2612.27334",
+      "title": "ToyBlocks: A Simulation Framework for Scalable, Controlled Experiments in Robot Manipulation",
+      "abstract": "Evidence on how well robot foundation models generalize, or why they fail, is often inconclusive. Real-world evaluations rarely vary camera viewpoints, object layouts, or task structure independently, and the training data of most large robot models is not available for auditing. Simulation benchmarks are reproducible, but they rarely provide large-scale training data or control over how that data is generated. This paper presents ToyBlocks, a simulation framework for contact-rich and non-prehensile manipulation of semantically annotated blocks, in which one symbolic task specification drives data generation, policy training, and evaluation. ToyBlocks generates verified long-horizon demonstrations without teleoperation by sequencing motion-planned and reinforcement-learned skills with a task and skill planner across hundreds of parallel environments, trains hierarchical and end-to-end policies on the resulting data, and evaluates them with predicate-based measures of success and partial progress. Because the same specification is available at evaluation time, ToyBlocks can withhold parts of the task space by construction and replace either level of a hierarchical policy with an oracle. We use ToyBlocks for five studies. They show that fine-tuned vision-language-action models generalize poorly to withheld workspace regions and stack heights, and that simple changes to the training data recover much of the lost success; that the failures of a hierarchical VLA can be attributed to its planner or to its controller; that a frontier model acting through ToyBlocks skills plans reliably but makes perceptual errors; that video world models predict block interactions better than latent ones; and that policies trained only on ToyBlocks data transfer to a physical robot zero-shot. We release all code, data, models, and training recipes.",
+      "authors": [
+        "Naman Shah",
+        "Yejin Kim",
+        "Rohun Tripathi",
+        "Sumeet Batra",
+        "Xinyu Zhang",
+        "Tobias Jülg",
+        "Jason Lee",
+        "Jordi Salvador",
+        "Stone Tao",
+        "Yichen Wei",
+        "Alvaro Herrasti",
+        "Harikrishnan Seetharaman",
+        "Rose Hendrix",
+        "Benned Hedegaard",
+        "Dongwon Son",
+        "Wilbert Pumacay",
+        "Yiqing Xu",
+        "Winson Han",
+        "Haibo Zhao",
+        "Eli VanderBilt",
+        "Arth Shukla",
+        "Cornelius Braun",
+        "Yi Ru Wang",
+        "Ge Yan",
+        "Jesse Zhang",
+        "Max Argus",
+        "Florian Shkurti",
+        "Dieter Fox"
+      ],
+      "categories": [
+        "cs.RO",
+        "cs.AI"
+      ],
+      "published": "2026-12-16T18:49:20Z",
+      "updated": "2026-12-16T18:49:20Z",
+      "pdf_url": "https://arxiv.org/pdf/2612.27334v1",
+      "abs_url": "https://arxiv.org/abs/2612.27334",
+      "topics": [
+        "other"
+      ],
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.27334",
+      "keyword_topics": [
+        "world-model"
+      ],
+      "summary_zh": ""
     },
     {
       "id": "2612.27153",
@@ -102,15 +415,17 @@
         "cs.AI"
       ],
       "published": "2026-12-16T18:20:35Z",
-      "updated": "2026-12-16T18:20:35Z",
-      "pdf_url": "https://arxiv.org/pdf/2612.27115v1",
+      "updated": "2026-12-17T07:37:51Z",
+      "pdf_url": "https://arxiv.org/pdf/2612.27115v2",
       "abs_url": "https://arxiv.org/abs/2612.27115",
       "topics": [
-        "rl"
+        "other"
       ],
       "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.27115",
-      "summary_zh": "现有视觉推理模型通常局限于自主生成图像的视觉想象或调用外部程序的视觉工具使用单一路径，无法在所有任务上达到最优且缺乏纠错机制。为此，该研究提出了ThinkMorph-MiHa模型，首次在同一问题上联合训练直接回答、文本推理、视觉想象与视觉工具使用多种路径。通过引入路径切换机制使不同视觉路线相互增强，并在失败时动态切换，显著提升了模型的泛化能力与纠错能力。在监督微调和仅基于最终答案奖励的强化学习下，该模型在多个视觉推理基准测试中取得了已发布模型的最高平均准确率。",
-      "impact_score": null
+      "keyword_topics": [
+        "rl"
+      ],
+      "summary_zh": "现有视觉推理模型通常局限于自主生成图像的视觉想象或调用外部程序的视觉工具使用单一路径，无法在所有任务上达到最优且缺乏纠错机制。为此，该研究提出了ThinkMorph-MiHa模型，首次在同一问题上联合训练直接回答、文本推理、视觉想象与视觉工具使用多种路径。通过引入路径切换机制使不同视觉路线相互增强，并在失败时动态切换，显著提升了模型的泛化能力与纠错能力。在监督微调和仅基于最终答案奖励的强化学习下，该模型在多个视觉推理基准测试中取得了已发布模型的最高平均准确率。"
     },
     {
       "id": "2612.27098",
@@ -185,8 +500,7 @@
         "rl"
       ],
       "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.27068",
-      "summary_zh": "传统监督微调无法模拟多轮咨询中干预对后续访谈的影响，为此该研究提出了Lyncia-o1中文心理咨询模型，结合监督微调与交互式强化学习来提升咨询能力。通过构建状态动态演化的模拟客户与咨询师智能体进行多轮对话合成，并采用渐进式强化学习课程优化奖励机制与客户难度。在Omni-PsyBench和PsychEval基准测试中，该模型表现优异，文本与语音轨道的综合评分均达到领先水平，有效验证了交互式强化学习在心理咨询任务中的有效性。",
-      "impact_score": null
+      "summary_zh": "传统监督微调无法模拟多轮咨询中干预对后续访谈的影响，为此该研究提出了Lyncia-o1中文心理咨询模型，结合监督微调与交互式强化学习来提升咨询能力。通过构建状态动态演化的模拟客户与咨询师智能体进行多轮对话合成，并采用渐进式强化学习课程优化奖励机制与客户难度。在Omni-PsyBench和PsychEval基准测试中，该模型表现优异，文本与语音轨道的综合评分均达到领先水平，有效验证了交互式强化学习在心理咨询任务中的有效性。"
     },
     {
       "id": "2612.27067",
@@ -215,11 +529,13 @@
       "pdf_url": "https://arxiv.org/pdf/2612.27067v1",
       "abs_url": "https://arxiv.org/abs/2612.27067",
       "topics": [
-        "rl"
+        "other"
       ],
       "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.27067",
-      "summary_zh": "MolmoWeb2 是一系列完全开源的视觉网页智能体，旨在解决现有开源网页智能体训练细节缺失及性能不足的问题。该研究通过系统性探索训练数据、指令设计、监督微调与强化学习等全流程，发现基于真实网站的异步强化学习能够带来显著性能提升。其中，27B 模型在 Online-Mind2Web 和 Odysseys 基准测试中表现优异，而 2B 模型则支持消费级硬件运行。此外，强化学习有效解决了模型的重复循环问题，并促使智能体展现出错误回溯和更深层的推理能力。",
-      "impact_score": null
+      "keyword_topics": [
+        "rl"
+      ],
+      "summary_zh": "MolmoWeb2 是一系列完全开源的视觉网页智能体，旨在解决现有开源网页智能体训练细节缺失及性能不足的问题。该研究通过系统性探索训练数据、指令设计、监督微调与强化学习等全流程，发现基于真实网站的异步强化学习能够带来显著性能提升。其中，27B 模型在 Online-Mind2Web 和 Odysseys 基准测试中表现优异，而 2B 模型则支持消费级硬件运行。此外，强化学习有效解决了模型的重复循环问题，并促使智能体展现出错误回溯和更深层的推理能力。"
     },
     {
       "id": "2612.27022",
@@ -245,8 +561,7 @@
         "world-model"
       ],
       "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.27022",
-      "summary_zh": "为了解决RGB视频中3D手部运动重建在遮挡和深度模糊时的估计偏差问题，该研究提出了HandLoop框架，将视觉引入手部轨迹世界模型的循环中。核心方法是开发一个Trajectory World Model（TWM），用于捕捉手部运动的运动学结构与时间演化，并结合轨迹反馈模块，使模型状态恢复与图像查询相互迭代修正。这种帧内及帧间的循环机制，能够生成既符合手部动力学规律又忠于图像观测的运动轨迹。在三个主流数据集上的实验表明，该方法在第一人称和第三人称视角下均取得了最先进的性能。",
-      "impact_score": null
+      "summary_zh": "为了解决RGB视频中3D手部运动重建在遮挡和深度模糊时的估计偏差问题，该研究提出了HandLoop框架，将视觉引入手部轨迹世界模型的循环中。核心方法是开发一个Trajectory World Model（TWM），用于捕捉手部运动的运动学结构与时间演化，并结合轨迹反馈模块，使模型状态恢复与图像查询相互迭代修正。这种帧内及帧间的循环机制，能够生成既符合手部动力学规律又忠于图像观测的运动轨迹。在三个主流数据集上的实验表明，该方法在第一人称和第三人称视角下均取得了最先进的性能。"
     },
     {
       "id": "2612.26994",
@@ -267,16 +582,15 @@
         "cs.LG"
       ],
       "published": "2026-12-16T17:18:49Z",
-      "updated": "2026-12-16T17:18:49Z",
-      "pdf_url": "https://arxiv.org/pdf/2612.26994v1",
+      "updated": "2026-12-17T14:16:12Z",
+      "pdf_url": "https://arxiv.org/pdf/2612.26994v2",
       "abs_url": "https://arxiv.org/abs/2612.26994",
       "topics": [
         "rl",
         "distillation"
       ],
       "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.26994",
-      "summary_zh": "扩散模型强化学习在视觉生成领域展现出强大潜力，但面临训练低效、超参数敏感以及极易不稳定等扩展难题。该研究通过连续时空下的策略优化统一视角，剖析了反向过程、正向过程以及混合强化学习三大主流范式的底层机制与设计权衡。在此基础上，研究提出了 Flow-GRPO-Fast 和 DiffusionART-Flash，通过大幅减少训练时间步在保证生成质量的同时显著提升了效率。最终，相关成果总结出了一套包含 MiniMax-H3 训练方案在内的大规模后训练实用指南，为扩散强化学习的规范化设计与扩展奠定了基础。",
-      "impact_score": null
+      "summary_zh": "扩散模型强化学习在视觉生成领域展现出强大潜力，但面临训练低效、超参数敏感以及极易不稳定等扩展难题。该研究通过连续时空下的策略优化统一视角，剖析了反向过程、正向过程以及混合强化学习三大主流范式的底层机制与设计权衡。在此基础上，研究提出了 Flow-GRPO-Fast 和 DiffusionART-Flash，通过大幅减少训练时间步在保证生成质量的同时显著提升了效率。最终，相关成果总结出了一套包含 MiniMax-H3 训练方案在内的大规模后训练实用指南，为扩散强化学习的规范化设计与扩展奠定了基础。"
     },
     {
       "id": "2612.26985",
@@ -326,8 +640,7 @@
         "video-gen"
       ],
       "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.26978",
-      "summary_zh": "文本转视频模型在处理包含多个并发动作的提示词时，经常会出现动作遗漏或分配错误的现象。该现象源于文本编码器对不同时间动作的混合与剥离导致主体动作丢失，以及同时发生的动作在主体上争夺注意力。为此，本研究提出了一种无需训练的方法 CoRAct，通过将每个主体的文本标记旋转指向其当前动作，并更新潜在变量以确保所有并发动作都得到充分关注。同时，研究引入了用于评估动作主体和持续时间的 CoRActBench 基准测试。实验表明，该方法在多个主流骨干网络上有效减少了动作遗漏，并在多数设置下提升了事件的时序准确性。",
-      "impact_score": null
+      "summary_zh": "文本转视频模型在处理包含多个并发动作的提示词时，经常会出现动作遗漏或分配错误的现象。该现象源于文本编码器对不同时间动作的混合与剥离导致主体动作丢失，以及同时发生的动作在主体上争夺注意力。为此，本研究提出了一种无需训练的方法 CoRAct，通过将每个主体的文本标记旋转指向其当前动作，并更新潜在变量以确保所有并发动作都得到充分关注。同时，研究引入了用于评估动作主体和持续时间的 CoRActBench 基准测试。实验表明，该方法在多个主流骨干网络上有效减少了动作遗漏，并在多数设置下提升了事件的时序准确性。"
     },
     {
       "id": "2612.26977",
@@ -380,13 +693,12 @@
         "world-model"
       ],
       "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.26960",
-      "summary_zh": "该研究对生成式人工智能特别是大语言模型展开了系统的哲学分析，综合考察了模型构建方法、任务行为表现及内部因果机制等多维证据。通过引入深度学习与 Transformer 架构的技术基础，研究区分了死记硬背与不同程度的泛化能力，并指出了纯行为评估的局限性。结合机理性可解释性与哲学分析方法，该工作深入探讨了模型在意义指称、世界模型与基础、推理、主体性以及意识等核心议题上的本质 implications。",
-      "impact_score": null
+      "summary_zh": "该研究对生成式人工智能特别是大语言模型展开了系统的哲学分析，综合考察了模型构建方法、任务行为表现及内部因果机制等多维证据。通过引入深度学习与 Transformer 架构的技术基础，研究区分了死记硬背与不同程度的泛化能力，并指出了纯行为评估的局限性。结合机理性可解释性与哲学分析方法，该工作深入探讨了模型在意义指称、世界模型与基础、推理、主体性以及意识等核心议题上的本质 implications。"
     },
     {
       "id": "2612.26939",
       "title": "EtherWM: Large Video Models for Minute-Long Robot World Modeling",
-      "abstract": "Adapting large video models to robot world modeling requires action following and interaction consistency to persist over minutes. We present EtherWM, which adapts 33B MiniMax-H3 through explicit transition prediction and learned flow correction. A lightweight Motion Tower forecasts latent state changes from visual history and execution trajectories. Transition disagreement with H3's clean-video estimate yields an analytic denoising correction with learned strength. Corrected flow matching jointly trains the Motion Tower, correction gate, and H3 adapters while keeping the backbone frozen. Shared short-term references, a long-term archive, and generated-prefix training sustain this process across autoregressive chunks. On 200 held-out DROID and AgiBot episodes covering 110 seconds, EtherWM reaches 20.2 dB PSNR in the final 90-110-second window versus 17.6 for MiniWorld. Across 8,654 episodes, Trajectory Accuracy is 61.02 under cross-episode transfer versus 63.51 under matched pairing. EtherWM leads on five of seven WorldArena metrics and achieves a single-view score of 81.79 on WorldOracle-Core (AgiBot G2), the highest reported among 18 entries. Real-robot candidate-trajectory reranking with the same $π_{0.5}$ policy improves success over MiniWorld by 25 percentage points on both cloth placement and tabletop cleanup.",
+      "abstract": "Adapting large video models to robot world modeling requires action following and interaction consistency to persist over minutes. We present EtherWM, which adapts 33B MiniMax-H3 through explicit transition prediction and learned flow correction. A lightweight Motion Tower forecasts latent state changes from visual history and execution trajectories. Transition disagreement with H3's clean-video estimate yields an analytic denoising correction with learned strength. Corrected flow matching jointly trains the Motion Tower, correction gate, and H3 adapters while keeping the backbone frozen. Shared short-term references, a long-term archive, and generated-prefix training sustain this process across autoregressive chunks. On 200 held-out DROID and AgiBot episodes covering 110 seconds, EtherWM reaches 20.2 dB PSNR in the final 90-110-second window versus 17.6 for MiniWorld. Across 8,654 episodes, Trajectory Accuracy is 61.02 under cross-episode transfer versus 63.51 under matched pairing. On AgiBot G2, EtherWM achieves state-of-the-art single-view scores on both WorldOracle-Core (81.79) and WorldOracle-Long (74.40). It also leads on five of seven WorldArena metrics. Real-robot candidate-trajectory reranking with the same $π_{0.5}$ policy improves success over MiniWorld by 25 percentage points on both cloth placement and tabletop cleanup.",
       "authors": [
         "Shiqin Nie",
         "Junyu Wu",
@@ -414,8 +726,8 @@
         "cs.AI"
       ],
       "published": "2026-12-16T16:49:08Z",
-      "updated": "2026-12-16T16:49:08Z",
-      "pdf_url": "https://arxiv.org/pdf/2612.26939v1",
+      "updated": "2026-12-17T08:33:31Z",
+      "pdf_url": "https://arxiv.org/pdf/2612.26939v2",
       "abs_url": "https://arxiv.org/abs/2612.26939",
       "topics": [
         "world-model",
@@ -423,8 +735,7 @@
         "video-gen"
       ],
       "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.26939",
-      "summary_zh": "大规模视频模型在机器人世界建模中面临长达数分钟的动作跟随与交互一致性难题。为此，该研究提出了EtherWM，通过显式状态转移预测和学习型流校正技术，对33B的MiniMax-H3模型进行高效适配。轻量级Motion Tower负责预测潜在状态变化，并结合解析去噪校正与冻结骨干网络的联合训练，有效维持了长达数分钟的自回归生成稳定性。在DROID与AgiBot数据集及真实机器人任务的评估中，该模型在PSNR、Trajectory Accuracy以及WorldArena等多个核心指标上均显著优于现有方法，成功将cloth placement和tabletop cleanup等任务的成功率提升了25个百分点。",
-      "impact_score": null
+      "summary_zh": "大规模视频模型在机器人世界建模中面临长达数分钟的动作跟随与交互一致性难题。为此，该研究提出了EtherWM，通过显式状态转移预测和学习型流校正技术，对33B的MiniMax-H3模型进行高效适配。轻量级Motion Tower负责预测潜在状态变化，并结合解析去噪校正与冻结骨干网络的联合训练，有效维持了长达数分钟的自回归生成稳定性。在DROID与AgiBot数据集及真实机器人任务的评估中，该模型在PSNR、Trajectory Accuracy以及WorldArena等多个核心指标上均显著优于现有方法，成功将cloth placement和tabletop cleanup等任务的成功率提升了25个百分点。"
     },
     {
       "id": "2612.26930",
@@ -452,8 +763,7 @@
         "video-gen"
       ],
       "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.26930",
-      "summary_zh": "视频生成模型在强化学习后训练中通常只使用单一的片段级奖励，缺乏对时间和空间错误位置的精确指导。该研究提出了 DenseReward 框架，通过对齐短窗口视频比较来训练密集奖励模型，能够对时空窗口和空间裁剪区域进行评分。研究进一步设计了适配 DPO、DiffusionNFT 和 reward-weighted DMD 的时空信用分配方法，涵盖离线偏好优化、在线强化学习和奖励引导蒸馏等多个阶段。在 Cosmos 3 Nano 模型上的实验表明，时空信用分配显著优于传统的片段级监督，在 VBench T2V 和 GPT-6 Astra 评估中均取得了更高的总体质量分数。",
-      "impact_score": null
+      "summary_zh": "视频生成模型在强化学习后训练中通常只使用单一的片段级奖励，缺乏对时间和空间错误位置的精确指导。该研究提出了 DenseReward 框架，通过对齐短窗口视频比较来训练密集奖励模型，能够对时空窗口和空间裁剪区域进行评分。研究进一步设计了适配 DPO、DiffusionNFT 和 reward-weighted DMD 的时空信用分配方法，涵盖离线偏好优化、在线强化学习和奖励引导蒸馏等多个阶段。在 Cosmos 3 Nano 模型上的实验表明，时空信用分配显著优于传统的片段级监督，在 VBench T2V 和 GPT-6 Astra 评估中均取得了更高的总体质量分数。"
     },
     {
       "id": "2612.26895",
@@ -475,11 +785,13 @@
       "pdf_url": "https://arxiv.org/pdf/2612.26895v1",
       "abs_url": "https://arxiv.org/abs/2612.26895",
       "topics": [
-        "rl"
+        "other"
       ],
       "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.26895",
-      "summary_zh": "自由飞行需要飞机在密集动态的空中交通中保持安全间距，为此该研究开发了一个端到端的受约束多智能体强化学习（MARL）框架，用于实现三维分散式自主飞行。该方法将间隔保证建模为带有软约束的约束马尔可夫决策过程（CMDP），采用PPO-Lagrangian算法进行策略训练，并通过交叉注意力网络在连续动作空间中生成航向、速度和高度建议。为了促进泛化，训练场景在交通模式、初始条件和冲突几何形状上进行了随机化。实验结果表明，在各种测试环境中，学习到的策略实现了高飞行完成率和较低的冲突率，且在评估集上的冲突率和失速间隔率优于几何方法MVP，但MVP在失速事件中能保持更好的间隔深度，这表明MARL能够学习到有效的自由飞行行为，但在安全关键部署前仍需提高间隔鲁棒性。",
-      "impact_score": null
+      "keyword_topics": [
+        "rl"
+      ],
+      "summary_zh": "自由飞行需要飞机在密集动态的空中交通中保持安全间距，为此该研究开发了一个端到端的受约束多智能体强化学习（MARL）框架，用于实现三维分散式自主飞行。该方法将间隔保证建模为带有软约束的约束马尔可夫决策过程（CMDP），采用PPO-Lagrangian算法进行策略训练，并通过交叉注意力网络在连续动作空间中生成航向、速度和高度建议。为了促进泛化，训练场景在交通模式、初始条件和冲突几何形状上进行了随机化。实验结果表明，在各种测试环境中，学习到的策略实现了高飞行完成率和较低的冲突率，且在评估集上的冲突率和失速间隔率优于几何方法MVP，但MVP在失速事件中能保持更好的间隔深度，这表明MARL能够学习到有效的自由飞行行为，但在安全关键部署前仍需提高间隔鲁棒性。"
     },
     {
       "id": "2612.26893",
@@ -505,8 +817,7 @@
         "video-gen"
       ],
       "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.26893",
-      "summary_zh": "文本到动作生成方法通常在3D动作空间中进行优化，缺乏与渲染后视觉感知质量的直接对齐。该研究提出了一种渲染域的强化学习后训练框架，通过将生成的动作渲染为视频，并利用具有丰富视觉先验的视频模型来提供全面的感知空间奖励。该奖励机制综合了物理合理性、时间连贯性、视觉真实感和文图一致性，从而有效精炼生成策略。实验表明，该方法能够显著提升多种现有模型的动作生成质量，更好地契合人类对真实样本的感知判断。",
-      "impact_score": null
+      "summary_zh": "文本到动作生成方法通常在3D动作空间中进行优化，缺乏与渲染后视觉感知质量的直接对齐。该研究提出了一种渲染域的强化学习后训练框架，通过将生成的动作渲染为视频，并利用具有丰富视觉先验的视频模型来提供全面的感知空间奖励。该奖励机制综合了物理合理性、时间连贯性、视觉真实感和文图一致性，从而有效精炼生成策略。实验表明，该方法能够显著提升多种现有模型的动作生成质量，更好地契合人类对真实样本的感知判断。"
     },
     {
       "id": "2612.26885",
@@ -529,8 +840,7 @@
         "rl"
       ],
       "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.26885",
-      "summary_zh": "语言模型在满足稀疏约束的同时保持原始分布时，传统分布策略梯度（DPG）因极少采样到合规样本而面临训练信号缺失和更新停滞的问题。为此，该研究提出了一种基于分位数的课程学习策略，通过构建一系列连接基础模型与最终目标的中间渐进目标，引导DPG逐步逼近真实分布。具体包含逐步收紧分数的阈值法和基于分数矩的指数倾斜法两种自适应变体。实验表明，在基础满足率低至 $10^{-6}$ 的词汇和个性化约束任务中，这两种方法有效避免了朴素DPG的崩溃与种子方差问题，且比提示词方法更接近目标分布。",
-      "impact_score": null
+      "summary_zh": "语言模型在满足稀疏约束的同时保持原始分布时，传统分布策略梯度（DPG）因极少采样到合规样本而面临训练信号缺失和更新停滞的问题。为此，该研究提出了一种基于分位数的课程学习策略，通过构建一系列连接基础模型与最终目标的中间渐进目标，引导DPG逐步逼近真实分布。具体包含逐步收紧分数的阈值法和基于分数矩的指数倾斜法两种自适应变体。实验表明，在基础满足率低至 $10^{-6}$ 的词汇和个性化约束任务中，这两种方法有效避免了朴素DPG的崩溃与种子方差问题，且比提示词方法更接近目标分布。"
     },
     {
       "id": "2612.26883",
@@ -555,8 +865,30 @@
         "video-gen"
       ],
       "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.26883",
-      "summary_zh": "严重的人脸退化会显著降低自动人脸验证系统的可靠性。该研究系统对比了盲人脸恢复（如GFPGAN、CodeFormer）与图像转视频生成（如Wan 2.1、Wan 2.2）两种推理范式在人脸验证任务中的表现。实验基于Labeled Faces in the Wild数据集，在多种退化类型、严重程度和姿态协议下评估了ArcFace和FaceNet512的嵌入性能。结果表明，图像转视频生成并未展现出普遍优势：盲人脸恢复在严重低光环境下表现更佳，而视频生成仅在轻微高斯模糊下略占优势。整体而言，轻度退化时处理后的效果反而可能下降，且所有流水线的Rank-1识别率均出现崩塌。这表明视频生成的表观优势很大程度上源于评估设计，且验证兼容性不等同于真正的身份恢复。",
-      "impact_score": null
+      "summary_zh": "严重的人脸退化会显著降低自动人脸验证系统的可靠性。该研究系统对比了盲人脸恢复（如GFPGAN、CodeFormer）与图像转视频生成（如Wan 2.1、Wan 2.2）两种推理范式在人脸验证任务中的表现。实验基于Labeled Faces in the Wild数据集，在多种退化类型、严重程度和姿态协议下评估了ArcFace和FaceNet512的嵌入性能。结果表明，图像转视频生成并未展现出普遍优势：盲人脸恢复在严重低光环境下表现更佳，而视频生成仅在轻微高斯模糊下略占优势。整体而言，轻度退化时处理后的效果反而可能下降，且所有流水线的Rank-1识别率均出现崩塌。这表明视频生成的表观优势很大程度上源于评估设计，且验证兼容性不等同于真正的身份恢复。"
+    },
+    {
+      "id": "2612.27313",
+      "title": "Miro: Predicted Covariates as an Internal Reference for Forecast Revision in Time Series World Models",
+      "abstract": "Forecasting electricity prices or solar power often relies on external forecasts of future demand or weather, yet existing models treat incoming covariates as static inputs, bypassing internal covariate rollout or discarding it once an external forecast arrives. Even an accurate external forecast, however, carries opposite innovations depending on the model's prior expectation. We introduce Miro, a time series world model that brings horizon-wide state updating to future covariate space: it jointly predicts a coupled prior over future targets and covariates, updates predicted covariates via a Kalman-inspired gain, and revises targets from both updated covariates and their shift. Keeping both preserves the prior expectation even under full trust, while separating local covariate updates from a multi-step target gate lets nearby forecasts inform missing steps. Under a shared frozen prior, reading predicted covariates lowers five-task MSE from 0.271 to 0.255 with external forecasts (no average gain when zeroed); across 12 benchmarks, Miro improves clean accuracy over WorldTS and cuts strong-noise error by 19.8% over noise-trained WorldTS.",
+      "authors": [
+        "Yangyou Liu",
+        "Yutong Xia",
+        "Yuankai Wu"
+      ],
+      "categories": [
+        "cs.LG",
+        "cs.AI"
+      ],
+      "published": "2026-12-16T15:50:37Z",
+      "updated": "2026-12-16T15:50:37Z",
+      "pdf_url": "https://arxiv.org/pdf/2612.27313v1",
+      "abs_url": "https://arxiv.org/abs/2612.27313",
+      "topics": [
+        "world-model"
+      ],
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.27313",
+      "summary_zh": ""
     },
     {
       "id": "2612.26808",
@@ -588,8 +920,7 @@
         "world-model"
       ],
       "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.26808",
-      "summary_zh": "医疗领域缺乏试错空间，亟需能够模拟患者护理和治疗后果的AI系统。该研究基于医学长期的模拟实践与知识结构，提出了医疗世界模型的架构与发展路线图。该模型包含交互、结构和动态三个分层，分别对应临床诊疗、解剖学以及生理与疾病演变，最终目标是为每个人构建可预测长期治疗效果的数字孪生。这一系统不仅能预判治疗方案，还可作为虚拟群体或医院资源模拟器，全面服务于药物研发、临床培训、AI智能体测试以及医疗护理的组织优化。",
-      "impact_score": null
+      "summary_zh": "医疗领域缺乏试错空间，亟需能够模拟患者护理和治疗后果的AI系统。该研究基于医学长期的模拟实践与知识结构，提出了医疗世界模型的架构与发展路线图。该模型包含交互、结构和动态三个分层，分别对应临床诊疗、解剖学以及生理与疾病演变，最终目标是为每个人构建可预测长期治疗效果的数字孪生。这一系统不仅能预判治疗方案，还可作为虚拟群体或医院资源模拟器，全面服务于药物研发、临床培训、AI智能体测试以及医疗护理的组织优化。"
     },
     {
       "id": "2612.26788",
@@ -639,11 +970,13 @@
       "pdf_url": "https://arxiv.org/pdf/2612.26774v1",
       "abs_url": "https://arxiv.org/abs/2612.26774",
       "topics": [
-        "distillation"
+        "other"
       ],
       "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.26774",
-      "summary_zh": "当前在线诈骗日益猖獗，但自动化检测系统与人类干预通常各自独立开发，难以同时满足跨领域检测与用户防范需求。为此，该研究提出了 SCAMBRIDGE 框架，核心思路是利用心理学技术（如紧迫感和权威性）在不同诈骗中反复出现的特性，将诈骗消息统一表示为心理学技术及其证据跨度和预期效果。这种结构化推理轨迹不仅使小型语言模型在分布外检测的 F1 分数比常规微调提升了 19.9 个百分点，还能为用户提供有效解释，显著提升人类的自主识别准确率。相较于传统的大语言模型，该系统体积缩小 120 倍且速度快 26 倍，能够直接在智能手机上本地运行，实现了机器检测与人类防范的有机统一。",
-      "impact_score": null
+      "keyword_topics": [
+        "distillation"
+      ],
+      "summary_zh": "当前在线诈骗日益猖獗，但自动化检测系统与人类干预通常各自独立开发，难以同时满足跨领域检测与用户防范需求。为此，该研究提出了 SCAMBRIDGE 框架，核心思路是利用心理学技术（如紧迫感和权威性）在不同诈骗中反复出现的特性，将诈骗消息统一表示为心理学技术及其证据跨度和预期效果。这种结构化推理轨迹不仅使小型语言模型在分布外检测的 F1 分数比常规微调提升了 19.9 个百分点，还能为用户提供有效解释，显著提升人类的自主识别准确率。相较于传统的大语言模型，该系统体积缩小 120 倍且速度快 26 倍，能够直接在智能手机上本地运行，实现了机器检测与人类防范的有机统一。"
     },
     {
       "id": "2612.26759",
@@ -667,8 +1000,7 @@
         "rl"
       ],
       "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.26759",
-      "summary_zh": "事件相机能够以高时间分辨率捕获视觉动态，但对其进行推理需要模型利用事件证据并实现自我纠错。该研究提出了 EventReasoner，通过构建包含 24,000 个多维度推理问题的 EventReasoner-24K 数据集，有效排除了仅凭文本即可回答的问题。在此基础上，采用基于可验证奖励的群相对策略优化算法，对模型生成的答案正确性进行强化学习。在验证集上的实验表明，该方法将模型的准确率从监督微调后的 19.10% 大幅提升至 32.00%。",
-      "impact_score": null
+      "summary_zh": "事件相机能够以高时间分辨率捕获视觉动态，但对其进行推理需要模型利用事件证据并实现自我纠错。该研究提出了 EventReasoner，通过构建包含 24,000 个多维度推理问题的 EventReasoner-24K 数据集，有效排除了仅凭文本即可回答的问题。在此基础上，采用基于可验证奖励的群相对策略优化算法，对模型生成的答案正确性进行强化学习。在验证集上的实验表明，该方法将模型的准确率从监督微调后的 19.10% 大幅提升至 32.00%。"
     },
     {
       "id": "2612.26724",
@@ -692,11 +1024,13 @@
       "pdf_url": "https://arxiv.org/pdf/2612.26724v1",
       "abs_url": "https://arxiv.org/abs/2612.26724",
       "topics": [
-        "distillation"
+        "other"
       ],
       "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.26724",
-      "summary_zh": "针对癌症生存预测中基因测序数据获取成本高、临床难以普及的问题，该研究提出了一种分层跨模态蒸馏（HCD）框架，利用成对的病理-基因组数据在训练时将多模态预后知识迁移到仅需病理切片的学生模型中。方法通过全局切片预后蒸馏对齐整体预后线索，并利用掩码切片表示蒸馏捕捉细粒度的形态与分子交互，在推理时无需任何基因数据。在五个TCGA数据集上的实验表明，该方法的平均一致性指数（C-index）达到0.6781，显著优于现有的单模态基线模型，并能实现更清晰的患者风险分层与更精准的病理特征关注。",
-      "impact_score": null
+      "keyword_topics": [
+        "distillation"
+      ],
+      "summary_zh": "针对癌症生存预测中基因测序数据获取成本高、临床难以普及的问题，该研究提出了一种分层跨模态蒸馏（HCD）框架，利用成对的病理-基因组数据在训练时将多模态预后知识迁移到仅需病理切片的学生模型中。方法通过全局切片预后蒸馏对齐整体预后线索，并利用掩码切片表示蒸馏捕捉细粒度的形态与分子交互，在推理时无需任何基因数据。在五个TCGA数据集上的实验表明，该方法的平均一致性指数（C-index）达到0.6781，显著优于现有的单模态基线模型，并能实现更清晰的患者风险分层与更精准的病理特征关注。"
     },
     {
       "id": "2612.26709",
@@ -726,8 +1060,7 @@
         "video-gen"
       ],
       "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.26709",
-      "summary_zh": "代码驱动的世界模型在生成真实观测时面临代码与视频扩散模型协同进化的难题。为此，该研究提出了AuraWorld智能体框架，通过让智能体自主审查和修复代理视频对，迭代训练轻量级世界特定适配器，从而优化专用渲染器。该方法以单张参考图为起点，使智能体能够构建可执行世界并逐步提升渲染真实感。大量实验表明，该框架在控制保真度、世界一致性和整体质量上均显著优于现有模型。",
-      "impact_score": null
+      "summary_zh": "代码驱动的世界模型在生成真实观测时面临代码与视频扩散模型协同进化的难题。为此，该研究提出了AuraWorld智能体框架，通过让智能体自主审查和修复代理视频对，迭代训练轻量级世界特定适配器，从而优化专用渲染器。该方法以单张参考图为起点，使智能体能够构建可执行世界并逐步提升渲染真实感。大量实验表明，该框架在控制保真度、世界一致性和整体质量上均显著优于现有模型。"
     },
     {
       "id": "2612.26681",
@@ -750,8 +1083,7 @@
         "world-model"
       ],
       "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.26681",
-      "summary_zh": "多模态时序预测通常将文本上下文作为输入特征，但在描述干预事件时，文本应当像基于模型控制中的动作一样作用于潜在世界模型。该研究构建了一个两阶段的JEPA世界模型，其预测器在因果时间线上接收带有显式起始时间戳的文本事件，仅从事件发生起影响后续预测。在SynthCW和RealCW基准上的实验表明，这种制动接口的优势随组合干预数量$K$的增加而显著增长，克服了传统忽视起效时间的融合方法随$K$线性增长的误差。该方法在扩展模型容量时仍能保持性能增益，并支持目标条件下的离散调度干预选择与能源需求响应排序。",
-      "impact_score": null
+      "summary_zh": "多模态时序预测通常将文本上下文作为输入特征，但在描述干预事件时，文本应当像基于模型控制中的动作一样作用于潜在世界模型。该研究构建了一个两阶段的JEPA世界模型，其预测器在因果时间线上接收带有显式起始时间戳的文本事件，仅从事件发生起影响后续预测。在SynthCW和RealCW基准上的实验表明，这种制动接口的优势随组合干预数量$K$的增加而显著增长，克服了传统忽视起效时间的融合方法随$K$线性增长的误差。该方法在扩展模型容量时仍能保持性能增益，并支持目标条件下的离散调度干预选择与能源需求响应排序。"
     },
     {
       "id": "2612.26675",
@@ -779,8 +1111,7 @@
         "rl"
       ],
       "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.26675",
-      "summary_zh": "视觉语言动作模型的后训练常面临稀疏奖励拖慢收敛或纯蒸馏限制上限的问题。为此，该研究提出了强化在线蒸馏方法（ReOPD），通过动态调整教师引导与环境反馈的优先级，并结合一致性信用分配机制，使学生策略在实现快速初始学习的同时能够持续探索并超越教师。该方法支持离散与连续动作生成，并延伸出结合人类修正轨迹的HIL-ReOPD以适应真实世界机器人学习。在LIBERO和RoboTwin 2.0基准及真实机器人实验中，1B大小的学生策略不仅收敛迅速且超越了4B教师模型，同时获得了显着的推理加速。",
-      "impact_score": null
+      "summary_zh": "视觉语言动作模型的后训练常面临稀疏奖励拖慢收敛或纯蒸馏限制上限的问题。为此，该研究提出了强化在线蒸馏方法（ReOPD），通过动态调整教师引导与环境反馈的优先级，并结合一致性信用分配机制，使学生策略在实现快速初始学习的同时能够持续探索并超越教师。该方法支持离散与连续动作生成，并延伸出结合人类修正轨迹的HIL-ReOPD以适应真实世界机器人学习。在LIBERO和RoboTwin 2.0基准及真实机器人实验中，1B大小的学生策略不仅收敛迅速且超越了4B教师模型，同时获得了显着的推理加速。"
     },
     {
       "id": "2612.26631",
@@ -805,8 +1136,7 @@
         "rl"
       ],
       "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.26631",
-      "summary_zh": "全景图像生成面临着左右边界周期性、纬度尺度失真及多视角一致性等挑战。该研究提出了 Panova 1.0 全景图像生成基础模型，配套开发了可扩展的数据筛选流程、ERP 感知后训练及多维评估框架。基于 FLUX.2-klein-base-9B 架构，创新性地结合了圆周位置与隐空间编码解码、投影感知流匹配、球体感知 Detail LoRA 以及步骤与区域感知的策略蒸馏（SR-OPD），在保持球形一致性的同时迁移了丰富的视觉细节。在 Panobench 基准测试中，该模型在文本对齐、指令遵循、视觉质量和美学表现等方面均领先于同类全景生成器，并支持快速采样、图像修复与超分辨率增强。",
-      "impact_score": null
+      "summary_zh": "全景图像生成面临着左右边界周期性、纬度尺度失真及多视角一致性等挑战。该研究提出了 Panova 1.0 全景图像生成基础模型，配套开发了可扩展的数据筛选流程、ERP 感知后训练及多维评估框架。基于 FLUX.2-klein-base-9B 架构，创新性地结合了圆周位置与隐空间编码解码、投影感知流匹配、球体感知 Detail LoRA 以及步骤与区域感知的策略蒸馏（SR-OPD），在保持球形一致性的同时迁移了丰富的视觉细节。在 Panobench 基准测试中，该模型在文本对齐、指令遵循、视觉质量和美学表现等方面均领先于同类全景生成器，并支持快速采样、图像修复与超分辨率增强。"
     },
     {
       "id": "2612.26617",
@@ -828,11 +1158,13 @@
       "pdf_url": "https://arxiv.org/pdf/2612.26617v1",
       "abs_url": "https://arxiv.org/abs/2612.26617",
       "topics": [
-        "world-model"
+        "other"
       ],
       "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.26617",
-      "summary_zh": "现有建筑的结构数字资产构建长期依赖人工，因为图纸信息密集且跨视图关系复杂，传统方法难以兼顾高分辨率细节与全局上下文。BlueprintAgent v2 创新性地结合了工具增强的局部读取与异构图纸解释，能够从技术图纸中自动化构建包含显式拓扑和物理属性的项目级三维资产。该方法将资产规范编译为关系需求，通过稳定标识指导选择性检查并触发受影响关系的重新验证，实现了从图纸感知到可验证资产闭环。在 50 个土木工程项目上的测试表明，其项目级关系 F1 分数达到 0.926，较前代版本提升 0.165，且生成的数字资产可确定性编译为 OpenSees 模型。",
-      "impact_score": null
+      "keyword_topics": [
+        "world-model"
+      ],
+      "summary_zh": "现有建筑的结构数字资产构建长期依赖人工，因为图纸信息密集且跨视图关系复杂，传统方法难以兼顾高分辨率细节与全局上下文。BlueprintAgent v2 创新性地结合了工具增强的局部读取与异构图纸解释，能够从技术图纸中自动化构建包含显式拓扑和物理属性的项目级三维资产。该方法将资产规范编译为关系需求，通过稳定标识指导选择性检查并触发受影响关系的重新验证，实现了从图纸感知到可验证资产闭环。在 50 个土木工程项目上的测试表明，其项目级关系 F1 分数达到 0.926，较前代版本提升 0.165，且生成的数字资产可确定性编译为 OpenSees 模型。"
     },
     {
       "id": "2612.26601",
@@ -856,8 +1188,7 @@
         "rl"
       ],
       "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.26601",
-      "summary_zh": "该研究提出了隐式神经分词器（INT），这是一种作为子词分词器神经替代方案的可训练组件，能够直接无缝替换现有大语言模型的固定分词器。通过结合语言建模损失与强化学习进行端到端训练，INT有效克服了传统固定分词在特定领域的局限性。实验表明，这种方法在字符理解、长文本处理、数学推理和代码生成任务上均取得了显著性能提升。同时，该技术在保持传统大模型架构同质性与推理效率优势的基础上，实现了从字节到字节的端到端神经化训练。",
-      "impact_score": null
+      "summary_zh": "该研究提出了隐式神经分词器（INT），这是一种作为子词分词器神经替代方案的可训练组件，能够直接无缝替换现有大语言模型的固定分词器。通过结合语言建模损失与强化学习进行端到端训练，INT有效克服了传统固定分词在特定领域的局限性。实验表明，这种方法在字符理解、长文本处理、数学推理和代码生成任务上均取得了显著性能提升。同时，该技术在保持传统大模型架构同质性与推理效率优势的基础上，实现了从字节到字节的端到端神经化训练。"
     },
     {
       "id": "2612.26577",
@@ -880,8 +1211,32 @@
         "rl"
       ],
       "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.26577",
-      "summary_zh": "该研究填补了谱分布强化学习（Spectral Distributional RL）在统计理论分析方面的空白。通过利用特征函数表征回报分布并简化贝尔曼方程，文中建立了加权距离下贝尔曼算子的收缩性质，并分析了有限混合参考分布的近似精度。针对离线估计，论文推导了考虑分布近似、马尔可夫决策过程估计和有限频率截断误差的有限样本界；对于在线估计，证明了谱时序差分学习在独立及轨迹采样下的随机误差收敛速率为 $O(T^{-1/2})$。数值实验验证了理论发现，并展示了在谱域学习回报分布的优势。",
-      "impact_score": null
+      "summary_zh": "该研究填补了谱分布强化学习（Spectral Distributional RL）在统计理论分析方面的空白。通过利用特征函数表征回报分布并简化贝尔曼方程，文中建立了加权距离下贝尔曼算子的收缩性质，并分析了有限混合参考分布的近似精度。针对离线估计，论文推导了考虑分布近似、马尔可夫决策过程估计和有限频率截断误差的有限样本界；对于在线估计，证明了谱时序差分学习在独立及轨迹采样下的随机误差收敛速率为 $O(T^{-1/2})$。数值实验验证了理论发现，并展示了在谱域学习回报分布的优势。"
+    },
+    {
+      "id": "2612.27282",
+      "title": "Reliable Activation Steering under Sampling",
+      "abstract": "Activation steering offers a lightweight way to control the behavior of a language model without modifying its weights. Despite the probabilistic nature of language models, prior work typically derives steering interventions from static data and evaluates them on a single response per prompt. Such evaluations can conceal tail risks, as even rare failures can affect many users at deployment scale. In this work, we evaluate six steering methods and find that they are unreliable under repeated sampling, and that increasing steering strength degrades free-form answer quality without eliminating these failures. To address this, we use reinforcement learning on sampled responses to jointly optimize a steering direction and a small MLP that adjusts steering strength at each token, while preserving model behavior on benign inputs. Compared with the most reliable prior methods, our method increases the probability that eight independently sampled responses to the same prompt all succeed from 30.1% to 85.6% for refusal removal and from 64.8% to 81.0% for honesty on MASK. Our findings highlight the importance of evaluating steering under repeated sampling to uncover tail risks and learning interventions from the distributions of responses they induce to improve reliability.",
+      "authors": [
+        "Kristiyan Sakalyan",
+        "Niklas Herbster",
+        "Tommaso Tosato",
+        "Gauthier Gidel",
+        "Leo Schwinn"
+      ],
+      "categories": [
+        "cs.AI",
+        "cs.LG"
+      ],
+      "published": "2026-12-16T13:35:14Z",
+      "updated": "2026-12-16T13:35:14Z",
+      "pdf_url": "https://arxiv.org/pdf/2612.27282v1",
+      "abs_url": "https://arxiv.org/abs/2612.27282",
+      "topics": [
+        "rl"
+      ],
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.27282",
+      "summary_zh": ""
     },
     {
       "id": "2612.26568",
@@ -905,8 +1260,54 @@
         "video-gen"
       ],
       "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.26568",
-      "summary_zh": "针对视频扩散模型中精确相机轨迹控制的难题，该研究提出了一种名为InHeRE（In-Head Ray Encoding）的内存射线编码方法。该方法直接利用预训练模型中已经具备的跨帧对应关系注意力头，为其赋予基于每Token射线相机的额外Value通道，从而在不改变注意力对数概率和模型初始状态的前提下实现相对相机变换。实验表明，InHeRE在文本转视频、图像转视频及多图转视频等多种任务中，不仅能更精准地遵循预期的相机轨迹，还能实现更快地微调适应，且完全不损害生成视频的质量。",
-      "impact_score": null
+      "summary_zh": "针对视频扩散模型中精确相机轨迹控制的难题，该研究提出了一种名为InHeRE（In-Head Ray Encoding）的内存射线编码方法。该方法直接利用预训练模型中已经具备的跨帧对应关系注意力头，为其赋予基于每Token射线相机的额外Value通道，从而在不改变注意力对数概率和模型初始状态的前提下实现相对相机变换。实验表明，InHeRE在文本转视频、图像转视频及多图转视频等多种任务中，不仅能更精准地遵循预期的相机轨迹，还能实现更快地微调适应，且完全不损害生成视频的质量。"
+    },
+    {
+      "id": "2612.27264",
+      "title": "MoWorld-1.5: A Reconstruction-Native World Model for Navigable 3D Worlds",
+      "abstract": "Building interactive and simulation-ready 3D worlds from limited observations is a central goal of world models. Prevailing video generation-centered methods constrain spatial consistency, geometric fidelity, and inference costs. In this work, we introduce a reconstruction-native world model, MoWorld-1.5, which unifies generative observation expansion and explicit 3D reconstruction, producing a persistent, navigable, and renderable spatial representation rather than transient video frames. Specifically, MoWorld-1.5 is realized through a multi-stage pipeline. First, we perform World Prior Initialization with MoPano-360 to enhance panorama fidelity and object richness, laying the foundation for the initial structure of the 3D scene. Next, MoLM carries out World Interpretation, grounding the world in semantic understanding and reasoning, upon which MoNav plans exploratory World Navigation. Then, in World Generation, we upgrade the geometric memory mechanism of MoWorld to explicitly enforce cross-view spatial consistency, expanding into unobserved regions. Finally, MoSpace performs World Reconstruction, lifting world observations into a 3D Gaussian Splatting representation with outlier correction, supporting real-time rendering. Extensive experiments across benchmarks show that MoWorld-1.5 delivers strong performance while achieving lower deployment costs than both open-source and commercial methods.",
+      "authors": [
+        "Qi Zhu",
+        "Deyi Ji",
+        "Hanjie Xu",
+        "Jun Liao",
+        "Lingyu Lu",
+        "Haowei Wang",
+        "Siqi Li",
+        "Pei Liu",
+        "Kaiwen Zheng",
+        "Shuo Wang",
+        "Chengji Qiu",
+        "Shanwen Tan",
+        "Qiqi Wang",
+        "Yuxiang Xu",
+        "Xin Zhang",
+        "Zihao Xie",
+        "Jiale Yang",
+        "Yixiang Zhou",
+        "Dayi Zhu",
+        "Yifan Ye",
+        "Cheng Chen",
+        "Jiayi Ji",
+        "Shaofeng Zhang",
+        "Zhihang Zhong",
+        "Xue Yang",
+        "Yan Wang",
+        "Tianrun Chen"
+      ],
+      "categories": [
+        "cs.CV"
+      ],
+      "published": "2026-12-16T13:21:10Z",
+      "updated": "2026-12-16T13:21:10Z",
+      "pdf_url": "https://arxiv.org/pdf/2612.27264v1",
+      "abs_url": "https://arxiv.org/abs/2612.27264",
+      "topics": [
+        "world-model",
+        "video-gen"
+      ],
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.27264",
+      "summary_zh": ""
     },
     {
       "id": "2612.26519",
@@ -931,8 +1332,7 @@
         "rl"
       ],
       "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.26519",
-      "summary_zh": "针对航班时间不确定性下的机场地面服务车辆实时调度难题，该研究开发了一种结合图神经网络与强化学习的锚定框架，利用冻结的多层感知器保留学到的航班选择概率，并通过二分图注意力网络对候选车辆进行排序。在近端策略优化过程中，该方法引入有界滚动视界混合整数优化提供分配指导，并采用基于场景的奖励函数来控制延误风险。上海浦东国际机场的仿真实验表明，该引导式锚定策略在保证完成所有服务的前提下，显著降低了车辆任务计数的变异系数，并将平均每日调度裕度分别比 GA-Improve 和 Neural-AGH 提升了 3.75% 和 9.05%。",
-      "impact_score": null
+      "summary_zh": "针对航班时间不确定性下的机场地面服务车辆实时调度难题，该研究开发了一种结合图神经网络与强化学习的锚定框架，利用冻结的多层感知器保留学到的航班选择概率，并通过二分图注意力网络对候选车辆进行排序。在近端策略优化过程中，该方法引入有界滚动视界混合整数优化提供分配指导，并采用基于场景的奖励函数来控制延误风险。上海浦东国际机场的仿真实验表明，该引导式锚定策略在保证完成所有服务的前提下，显著降低了车辆任务计数的变异系数，并将平均每日调度裕度分别比 GA-Improve 和 Neural-AGH 提升了 3.75% 和 9.05%。"
     },
     {
       "id": "2612.26518",
@@ -953,8 +1353,7 @@
         "distillation"
       ],
       "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.26518",
-      "summary_zh": "中文场景语义排版在保持汉字可读性的同时要求笔画描绘物体形态。该研究提出了GlyphTune向量优化框架，在共享的可编辑贝塞尔曲线上结合基于参考的几何正则化与基于扩散的语义指导。其中，结构保持形变正则化从点、骨架和区域三个层面规范控制点放置、笔画核心覆盖及区域前景占用，路径选择分数蒸馏利用角色-笔画关联进行条件掩码蒸馏以限制局部梯度。联合优化生成可编辑的SVG组件，实验表明其图文对齐得分最高，且OCR准确率较ScDiff提升了7.40个百分点。",
-      "impact_score": null
+      "summary_zh": "中文场景语义排版在保持汉字可读性的同时要求笔画描绘物体形态。该研究提出了GlyphTune向量优化框架，在共享的可编辑贝塞尔曲线上结合基于参考的几何正则化与基于扩散的语义指导。其中，结构保持形变正则化从点、骨架和区域三个层面规范控制点放置、笔画核心覆盖及区域前景占用，路径选择分数蒸馏利用角色-笔画关联进行条件掩码蒸馏以限制局部梯度。联合优化生成可编辑的SVG组件，实验表明其图文对齐得分最高，且OCR准确率较ScDiff提升了7.40个百分点。"
     },
     {
       "id": "2612.26501",
@@ -975,8 +1374,7 @@
         "rl"
       ],
       "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.26501",
-      "summary_zh": "Loop-PNN 针对基于物理的神经网络（PNN）提出了循环深度扩展架构，用预投影、循环 K 次的共享物理核心及后投影拓扑替代了传统独立堆叠层。其动力学由复值振荡器场上的统一状态方程驱动，包含相干核、Boltzmann 占有率、Lorentz 共振等八大物理算子，并通过将因果核融入 softmax logits 实现结构化因果性，同时采用 Kuramoto 序参量作为物理终止信号。在包含 42,676 首诗歌的中文古典诗歌基准测试中，该模型在无任何 Transformer 组件的情况下，以约 790 万参数达到了 1.5160 的 NLL。研究还通过严格的隔离协议纠正了以往数据集划分导致的记忆伪影，并报告了 SFT、格式蒸馏和 RL 尝试未超预训练的负面结果，证明了该物理循环架构在序列建模中的有效性。",
-      "impact_score": null
+      "summary_zh": "Loop-PNN 针对基于物理的神经网络（PNN）提出了循环深度扩展架构，用预投影、循环 K 次的共享物理核心及后投影拓扑替代了传统独立堆叠层。其动力学由复值振荡器场上的统一状态方程驱动，包含相干核、Boltzmann 占有率、Lorentz 共振等八大物理算子，并通过将因果核融入 softmax logits 实现结构化因果性，同时采用 Kuramoto 序参量作为物理终止信号。在包含 42,676 首诗歌的中文古典诗歌基准测试中，该模型在无任何 Transformer 组件的情况下，以约 790 万参数达到了 1.5160 的 NLL。研究还通过严格的隔离协议纠正了以往数据集划分导致的记忆伪影，并报告了 SFT、格式蒸馏和 RL 尝试未超预训练的负面结果，证明了该物理循环架构在序列建模中的有效性。"
     },
     {
       "id": "2612.26477",
@@ -999,8 +1397,7 @@
         "world-model"
       ],
       "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.26477",
-      "summary_zh": "传统以物体为中心的世界模型难以高效学习稀疏的物体交互。为此，该研究提出了 Inertial-JEPA（In-JEPA），一种基于惯性残差的高效物理感知联合嵌入预测架构。该方法受牛顿惯性定律启发，通过线性外推历史状态计算惯性残差，并利用注意力机制的残差混合器捕捉物体间交互，结合交互感知采样策略实现高效学习。在 CLEVRER、Push-T 和 MOVi-C 等基准测试中，该模型仅需极少量的训练样本就能达到甚至超越现有先进水平，显著降低了多步预测误差并提升了表征质量。",
-      "impact_score": null
+      "summary_zh": "传统以物体为中心的世界模型难以高效学习稀疏的物体交互。为此，该研究提出了 Inertial-JEPA（In-JEPA），一种基于惯性残差的高效物理感知联合嵌入预测架构。该方法受牛顿惯性定律启发，通过线性外推历史状态计算惯性残差，并利用注意力机制的残差混合器捕捉物体间交互，结合交互感知采样策略实现高效学习。在 CLEVRER、Push-T 和 MOVi-C 等基准测试中，该模型仅需极少量的训练样本就能达到甚至超越现有先进水平，显著降低了多步预测误差并提升了表征质量。"
     },
     {
       "id": "2612.26460",
@@ -1022,8 +1419,36 @@
         "rl"
       ],
       "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.26460",
-      "summary_zh": "针对传统生成模型处理不规则时间序列时对高昂序列架构和规则网格的依赖，该研究提出了勒让德流匹配（LFM）方法，通过截断勒让德展开的系数空间来建模时间序列窗口分布。该方法利用固定的最小二乘映射替代自编码器，仅需训练一个小型多层感知机速度场，并借助连续时间基底自然处理部分观测数据。实验表明，LFM在标准预测基准上展现出极具竞争力的概率准确度，在应对高达30%至50%的缺失上下文时表现尤为突出，显著超越了最强基线模型。",
-      "impact_score": null
+      "summary_zh": "针对传统生成模型处理不规则时间序列时对高昂序列架构和规则网格的依赖，该研究提出了勒让德流匹配（LFM）方法，通过截断勒让德展开的系数空间来建模时间序列窗口分布。该方法利用固定的最小二乘映射替代自编码器，仅需训练一个小型多层感知机速度场，并借助连续时间基底自然处理部分观测数据。实验表明，LFM在标准预测基准上展现出极具竞争力的概率准确度，在应对高达30%至50%的缺失上下文时表现尤为突出，显著超越了最强基线模型。"
+    },
+    {
+      "id": "2612.26436",
+      "title": "FieldForge: A Pretraining and Post-Training Framework for Flow-Based Crystal Generation",
+      "abstract": "Generating thermodynamically competitive crystals while retaining novelty remains a central challenge in materials discovery. To address this challenge, we present FieldForge, a flow-based training framework that unifies pretraining (PT), supervised fine-tuning (SFT), and reinforcement learning (RL) within a single crystal generator. Pretraining combines a Transformer supporting variable atom counts with flow matching, while respecting crystal geometry throughout the generative process. SFT then adapts the pretrained generative distribution through controlled data selection, preparing the generator for RL without introducing additional training structures. RL uses a GRPO-inspired critic-free policy update to refine the same velocity field using stability, novelty, and diversity rewards, with stability estimates provided by an interatomic potential. On the MP-20 track of LeMat-GenBench, the pretrained FieldForge model achieves state-of-the-art stable-unique-novel (SUN) and metastable-unique-novel (MSUN) rates, combining thermodynamic quality with uniqueness and novelty. SFT followed by RL further improves generation performance on both MP-20 and Alex-MP-20, demonstrating the effectiveness of the complete training framework. Generated crystals match 55 ICSD-linked Materials Project entries absent from MP-20. Property calculations identify three candidates with promising mechanical, dielectric, or electronic transport properties.",
+      "authors": [
+        "Jiahao Pi",
+        "Yijun Li",
+        "Shiqian Tan",
+        "Caiyuan Ye",
+        "Canhui Li",
+        "Hanyu Gao",
+        "Quansheng Wu",
+        "Chenlin Chai"
+      ],
+      "categories": [
+        "cond-mat.mtrl-sci",
+        "cs.AI",
+        "cs.LG"
+      ],
+      "published": "2026-12-16T12:00:58Z",
+      "updated": "2026-12-16T12:00:58Z",
+      "pdf_url": "https://arxiv.org/pdf/2612.26436v1",
+      "abs_url": "https://arxiv.org/abs/2612.26436",
+      "topics": [
+        "rl"
+      ],
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.26436",
+      "summary_zh": ""
     },
     {
       "id": "2612.26425",
@@ -1050,8 +1475,7 @@
         "world-model"
       ],
       "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.26425",
-      "summary_zh": "动作条件世界模型常被用于无真实交互的机器人策略评估，但高聚合相关性并不意味着个体判决的一致性。该研究提出了TwinTrial双向评测协议与Ego-100k世界模型，系统剖析了预训练、 rollout长度等因素对评估可靠性的影响。结果表明，世界模型虽能准确对策略排序，但在单次轨迹上的判决错误率高达40%以上，且普遍将真实成功渲染为干净的失败。人类视频预训练和更长的后训练能有效减少此类假阴性错误，但现有的单次运行信任信号仍需通过真实结果进行严格验证。",
-      "impact_score": null
+      "summary_zh": "动作条件世界模型常被用于无真实交互的机器人策略评估，但高聚合相关性并不意味着个体判决的一致性。该研究提出了TwinTrial双向评测协议与Ego-100k世界模型，系统剖析了预训练、 rollout长度等因素对评估可靠性的影响。结果表明，世界模型虽能准确对策略排序，但在单次轨迹上的判决错误率高达40%以上，且普遍将真实成功渲染为干净的失败。人类视频预训练和更长的后训练能有效减少此类假阴性错误，但现有的单次运行信任信号仍需通过真实结果进行严格验证。"
     },
     {
       "id": "2612.26389",
@@ -1080,8 +1504,7 @@
         "rl"
       ],
       "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.26389",
-      "summary_zh": "从网格模型重建高精度且拓扑一致的边界表示（B-rep）是计算机辅助设计逆向工程的关键挑战，现有方法由于缺乏全局反馈而容易导致早期分割误差不断累积。为此，BrepRevise提出了一种基于智能体的网格到B-rep重建框架，能够直接在原生网格上精炼曲面实例分配。该方法创新性地整合了几何信息与多视角视觉观察，通过多模态智能体自主生成提示并发起分割工具的迭代优化。同时，引入3D执行反馈机制来评估局部优化的全局影响，指导智能体的分区更新与终止决策，并通过监督微调和群组相对策略优化（GRPO）策略提升智能体的提示生成能力。大量实验表明，该方法在曲面实例分割准确率和B-rep重建质量上均显著优于现有最先进的方法。",
-      "impact_score": null
+      "summary_zh": "从网格模型重建高精度且拓扑一致的边界表示（B-rep）是计算机辅助设计逆向工程的关键挑战，现有方法由于缺乏全局反馈而容易导致早期分割误差不断累积。为此，BrepRevise提出了一种基于智能体的网格到B-rep重建框架，能够直接在原生网格上精炼曲面实例分配。该方法创新性地整合了几何信息与多视角视觉观察，通过多模态智能体自主生成提示并发起分割工具的迭代优化。同时，引入3D执行反馈机制来评估局部优化的全局影响，指导智能体的分区更新与终止决策，并通过监督微调和群组相对策略优化（GRPO）策略提升智能体的提示生成能力。大量实验表明，该方法在曲面实例分割准确率和B-rep重建质量上均显著优于现有最先进的方法。"
     },
     {
       "id": "2612.26329",
@@ -1111,8 +1534,7 @@
         "rl"
       ],
       "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.26329",
-      "summary_zh": "现有基于强化学习训练编码智能体的方法在全失败或稀疏成功的数据组中面临奖励对比缺失和正样本匮乏的难题。本研究提出了状态引导的轨迹干预与修复方法（STIR），利用结构化执行证据支持教师诊断、沙盒重入验证及学生自主纠错，其文本接口能够兼容黑盒与白盒教师模型。针对不同场景衍生的稀疏变体和共享提示变体有效保留了纠错动作的上下文信息。在 Qwen3-14B 模型上的实验表明，STIR 在 SWE-bench Verified 基准测试中取得了 20.4% 的准确率，超越了基础模型和传统强化学习方法，并显著提升了训练效率。",
-      "impact_score": null
+      "summary_zh": "现有基于强化学习训练编码智能体的方法在全失败或稀疏成功的数据组中面临奖励对比缺失和正样本匮乏的难题。本研究提出了状态引导的轨迹干预与修复方法（STIR），利用结构化执行证据支持教师诊断、沙盒重入验证及学生自主纠错，其文本接口能够兼容黑盒与白盒教师模型。针对不同场景衍生的稀疏变体和共享提示变体有效保留了纠错动作的上下文信息。在 Qwen3-14B 模型上的实验表明，STIR 在 SWE-bench Verified 基准测试中取得了 20.4% 的准确率，超越了基础模型和传统强化学习方法，并显著提升了训练效率。"
     },
     {
       "id": "2612.26283",
@@ -1137,8 +1559,7 @@
         "rl"
       ],
       "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.26283",
-      "summary_zh": "智能体AI系统的安全评估依赖于在面对特定对抗攻击时的实证测试，但由于系统包含模型、护栏和外部工具且不可微分，传统的基于梯度的对抗优化面临巨大挑战。该研究提出将对抗性评估建模为强化学习中的序列决策问题，在无需目标系统梯度的情况下，仅通过可观测的系统级结果即可优化攻击者策略。理论分析表明，该方法即使在仅有二元攻击成功反馈的情况下也能实现有效的对抗性提示词生成。这一机制为智能体AI系统的实证安全评估和迭代对抗防御提供了统一的方法论基础。",
-      "impact_score": null
+      "summary_zh": "智能体AI系统的安全评估依赖于在面对特定对抗攻击时的实证测试，但由于系统包含模型、护栏和外部工具且不可微分，传统的基于梯度的对抗优化面临巨大挑战。该研究提出将对抗性评估建模为强化学习中的序列决策问题，在无需目标系统梯度的情况下，仅通过可观测的系统级结果即可优化攻击者策略。理论分析表明，该方法即使在仅有二元攻击成功反馈的情况下也能实现有效的对抗性提示词生成。这一机制为智能体AI系统的实证安全评估和迭代对抗防御提供了统一的方法论基础。"
     },
     {
       "id": "2612.26255",
@@ -1170,8 +1591,7 @@
         "rl"
       ],
       "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.26255",
-      "summary_zh": "现有智能体系统依赖大语言模型生成思考链进行决策，但顺序生成Token的高延迟限制了其在快速响应任务中的应用。为此，该研究提出了JevAgent，首次将Jev决策模型引入交互式环境中，通过单次前向传播模拟系统1的快速决策。该方法通过替换预训练视觉语言模型的词表预测头、微调视觉语言理解能力、模仿专家轨迹单步决策，并结合任务级奖励的强化学习与重要性采样来优化长程序列动作选择。大量实验表明，JevAgent在BALROG的六个游戏中有四个排名第一，并在AndroidControl和AndroidWorld中超越了主流移动端GUI智能体。",
-      "impact_score": null
+      "summary_zh": "现有智能体系统依赖大语言模型生成思考链进行决策，但顺序生成Token的高延迟限制了其在快速响应任务中的应用。为此，该研究提出了JevAgent，首次将Jev决策模型引入交互式环境中，通过单次前向传播模拟系统1的快速决策。该方法通过替换预训练视觉语言模型的词表预测头、微调视觉语言理解能力、模仿专家轨迹单步决策，并结合任务级奖励的强化学习与重要性采样来优化长程序列动作选择。大量实验表明，JevAgent在BALROG的六个游戏中有四个排名第一，并在AndroidControl和AndroidWorld中超越了主流移动端GUI智能体。"
     },
     {
       "id": "2612.26213",
@@ -1194,8 +1614,7 @@
         "world-model"
       ],
       "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.26213",
-      "summary_zh": "为解决云基础设施运维过度依赖事后反应、难以应对高速AI代理带来的系统故障和安全隐患这一挑战，该研究引入了数字世界模型（DWMs），将云系统的负载、API调用及遥测数据建模为动态系统。论文提出了两个核心模型：用于预测未来事件以维持系统健康的潜在预测模型cloud-1，以及用于生成真实云场景作为模拟器的扩散模型cloud-g。在真实基础设施的工作负载评估中，参数量仅为1.3M和8.0M的DWMs在未见过的环境中表现优异，性能超越了包含多达25亿参数的时序基础模型在内的29种预测模型。",
-      "impact_score": null
+      "summary_zh": "为解决云基础设施运维过度依赖事后反应、难以应对高速AI代理带来的系统故障和安全隐患这一挑战，该研究引入了数字世界模型（DWMs），将云系统的负载、API调用及遥测数据建模为动态系统。论文提出了两个核心模型：用于预测未来事件以维持系统健康的潜在预测模型cloud-1，以及用于生成真实云场景作为模拟器的扩散模型cloud-g。在真实基础设施的工作负载评估中，参数量仅为1.3M和8.0M的DWMs在未见过的环境中表现优异，性能超越了包含多达25亿参数的时序基础模型在内的29种预测模型。"
     },
     {
       "id": "2612.26162",
@@ -1224,8 +1643,7 @@
         "distillation"
       ],
       "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.26162",
-      "summary_zh": "针对长程生成任务中树基投机解码面临的草稿校准不足和验证延迟瓶颈，该研究提出了Ocyroe框架。在训练阶段，该方法通过蒸馏完整轨迹的软目标分布来监督候选标记选择与路径条件分支评分，从而保持长文本生成下的草稿概率校准。在验证阶段，该框架将树注意力分解为前缀和后缀两个部分并结合log-sum-exp合并，将掩码范围严格限制在紧凑的草稿树内。在Qwen模型系列的多项推理、编码与智能体基准测试中，该方法实现了高达4.19倍的无损加速，并在长文本和并发服务场景下展现出显著优势。",
-      "impact_score": null
+      "summary_zh": "针对长程生成任务中树基投机解码面临的草稿校准不足和验证延迟瓶颈，该研究提出了Ocyroe框架。在训练阶段，该方法通过蒸馏完整轨迹的软目标分布来监督候选标记选择与路径条件分支评分，从而保持长文本生成下的草稿概率校准。在验证阶段，该框架将树注意力分解为前缀和后缀两个部分并结合log-sum-exp合并，将掩码范围严格限制在紧凑的草稿树内。在Qwen模型系列的多项推理、编码与智能体基准测试中，该方法实现了高达4.19倍的无损加速，并在长文本和并发服务场景下展现出显著优势。"
     },
     {
       "id": "2612.26113",
@@ -1249,8 +1667,7 @@
         "rl"
       ],
       "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.26113",
-      "summary_zh": "离线基于偏好的强化学习中，偏好数据的静态采集与策略演化需求脱节，严重制约了最终的策略性能。为此，该研究提出了一种训练感知的闭环主动偏好查询方法（APQ），将偏好查询与策略优化有机结合。APQ将查询预算分轮进行，通过联合考量偏好覆盖度和行为支持度失配两个指标，动态选择最具信息量的偏好比较。在D4RL和Meta-World基准上的实验表明，APQ显著提升了查询效率和下游策略性能。",
-      "impact_score": null
+      "summary_zh": "离线基于偏好的强化学习中，偏好数据的静态采集与策略演化需求脱节，严重制约了最终的策略性能。为此，该研究提出了一种训练感知的闭环主动偏好查询方法（APQ），将偏好查询与策略优化有机结合。APQ将查询预算分轮进行，通过联合考量偏好覆盖度和行为支持度失配两个指标，动态选择最具信息量的偏好比较。在D4RL和Meta-World基准上的实验表明，APQ显著提升了查询效率和下游策略性能。"
     },
     {
       "id": "2612.26098",
@@ -1276,8 +1693,7 @@
         "rl"
       ],
       "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.26098",
-      "summary_zh": "数学推理模型在面对同题错误草稿时性能会显著下降，表明其难以正确处理历史错误信息带来的干扰。为此，该研究提出了 Markov-Consistent Policy Optimization（MPO）方法，通过对成功后续步骤进行重放，训练模型在移除错误草稿的情况下使其预测保持一致。实验结果表明，在相同的生成预算下，MPO 有效缩小了错误草稿带来的性能差距，显著提升了模型在面对历史错误时的数学推理准确率。",
-      "impact_score": null
+      "summary_zh": "数学推理模型在面对同题错误草稿时性能会显著下降，表明其难以正确处理历史错误信息带来的干扰。为此，该研究提出了 Markov-Consistent Policy Optimization（MPO）方法，通过对成功后续步骤进行重放，训练模型在移除错误草稿的情况下使其预测保持一致。实验结果表明，在相同的生成预算下，MPO 有效缩小了错误草稿带来的性能差距，显著提升了模型在面对历史错误时的数学推理准确率。"
     },
     {
       "id": "2612.26093",
@@ -1303,8 +1719,7 @@
         "distillation"
       ],
       "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.26093",
-      "summary_zh": "针对户外稀疏且部分视觉覆盖的 LiDAR 点云配准难题，该研究提出了 PROMOTER 跨模态先验引导的无监督教师-学生训练框架。通过轻量级的自适应先验集成器和感知几何标注器，该方法有效提取并融合了视觉基础模型的几何先验以生成高质量伪标签，同时借助可配准性锚定训练增强了学生模型在噪声监督下的鲁棒性。在 KITTI 和 nuScenes 数据集上的实验表明，该方法实现了最先进的配准性能，并在推理时无需额外参数。",
-      "impact_score": null
+      "summary_zh": "针对户外稀疏且部分视觉覆盖的 LiDAR 点云配准难题，该研究提出了 PROMOTER 跨模态先验引导的无监督教师-学生训练框架。通过轻量级的自适应先验集成器和感知几何标注器，该方法有效提取并融合了视觉基础模型的几何先验以生成高质量伪标签，同时借助可配准性锚定训练增强了学生模型在噪声监督下的鲁棒性。在 KITTI 和 nuScenes 数据集上的实验表明，该方法实现了最先进的配准性能，并在推理时无需额外参数。"
     },
     {
       "id": "2612.26075",
@@ -1327,8 +1742,7 @@
         "distillation"
       ],
       "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.26075",
-      "summary_zh": "针对流式视频理解中历史记忆与实时感知存在冲突的难题，该研究揭示了紧凑的视频片段字幕能够提取过去事件的语义，而原始的近期帧则能保留细粒度视觉线索。基于这一互补性，论文提出了StreamDuo框架，构建了基于历史语义的教师模型和基于近期帧的实时教师模型，并通过证据路由将两者的专业指导蒸馏到一个统一的学生模型中。在OVO-Bench和StreamingBench上的实验表明，该方法显著优于现有的最新基线模型、流式记忆模型以及在线视频智能体。",
-      "impact_score": null
+      "summary_zh": "针对流式视频理解中历史记忆与实时感知存在冲突的难题，该研究揭示了紧凑的视频片段字幕能够提取过去事件的语义，而原始的近期帧则能保留细粒度视觉线索。基于这一互补性，论文提出了StreamDuo框架，构建了基于历史语义的教师模型和基于近期帧的实时教师模型，并通过证据路由将两者的专业指导蒸馏到一个统一的学生模型中。在OVO-Bench和StreamingBench上的实验表明，该方法显著优于现有的最新基线模型、流式记忆模型以及在线视频智能体。"
     },
     {
       "id": "2612.26047",
@@ -1359,8 +1773,7 @@
         "video-gen"
       ],
       "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.26047",
-      "summary_zh": "当前基于扩散模型的视频编辑方法往往难以让修改后的内容符合物理规律。为此，该研究提出了 Chain-of-World (CoW) 智能体框架，通过模拟世界随用户输入发生物理变化的“思维链”来指导视频编辑。系统构建了包含 6.2K 个样本的 CoW-Data 数据集，并训练 Reasoner 模型预测物理变化过程，配合 Editor 模型渲染出符合物理规律的编辑视频，同时引入包含 140 个真实视频的新基准 CoW-Bench 用于评估。实验结果表明，完整系统在 CoW-Bench 上的编辑成功率达到 77.1%，显著优于现有开源视频编辑模型。",
-      "impact_score": null
+      "summary_zh": "当前基于扩散模型的视频编辑方法往往难以让修改后的内容符合物理规律。为此，该研究提出了 Chain-of-World (CoW) 智能体框架，通过模拟世界随用户输入发生物理变化的“思维链”来指导视频编辑。系统构建了包含 6.2K 个样本的 CoW-Data 数据集，并训练 Reasoner 模型预测物理变化过程，配合 Editor 模型渲染出符合物理规律的编辑视频，同时引入包含 140 个真实视频的新基准 CoW-Bench 用于评估。实验结果表明，完整系统在 CoW-Bench 上的编辑成功率达到 77.1%，显著优于现有开源视频编辑模型。"
     },
     {
       "id": "2612.26034",
@@ -1387,8 +1800,7 @@
         "distillation"
       ],
       "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.26034",
-      "summary_zh": "针对大语言模型推理中投机解码（Speculative Decoding）因树验证不匹配而浪费已评分候选分支的问题，该研究提出了一种无需训练的解码方法ReTree。该方法通过复用目标评分的分支、利用请求局部路径先验指导候选分配，并在同等树预算下继续沿恢复的分支进行解码。实验表明，在Qwen3模型上的七个任务中，ReTree在温度为0时的解码加速比和平均接受长度均显著优于DDTree和DominoTree，同时保持了与基线相近的贪婪准确率。",
-      "impact_score": null
+      "summary_zh": "针对大语言模型推理中投机解码（Speculative Decoding）因树验证不匹配而浪费已评分候选分支的问题，该研究提出了一种无需训练的解码方法ReTree。该方法通过复用目标评分的分支、利用请求局部路径先验指导候选分配，并在同等树预算下继续沿恢复的分支进行解码。实验表明，在Qwen3模型上的七个任务中，ReTree在温度为0时的解码加速比和平均接受长度均显著优于DDTree和DominoTree，同时保持了与基线相近的贪婪准确率。"
     },
     {
       "id": "2612.25992",
@@ -1413,8 +1825,7 @@
         "rl"
       ],
       "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.25992",
-      "summary_zh": "生成式模仿策略在实际应用中常因数据偏差、训练随机种子、采样噪声和执行回滚而导致性能损失。该研究将这些性能损失细分为四个具体来源，并提出名为 FourSight 的方法，通过在策略自身状态上进行优势加权的最大似然估计来综合修复这些问题。FourSight 将四个来源建模为候选生成器，结合蒙特卡洛优势估计与留一法校准来优化计算预算分配。在 RoboMimic、ManiSkill3 和 LIBERO-90 等多个基准测试中，该方法显著提升了各类任务的成功率，在保持单次推理的高效性的同时超越了现有最优基线。",
-      "impact_score": null
+      "summary_zh": "生成式模仿策略在实际应用中常因数据偏差、训练随机种子、采样噪声和执行回滚而导致性能损失。该研究将这些性能损失细分为四个具体来源，并提出名为 FourSight 的方法，通过在策略自身状态上进行优势加权的最大似然估计来综合修复这些问题。FourSight 将四个来源建模为候选生成器，结合蒙特卡洛优势估计与留一法校准来优化计算预算分配。在 RoboMimic、ManiSkill3 和 LIBERO-90 等多个基准测试中，该方法显著提升了各类任务的成功率，在保持单次推理的高效性的同时超越了现有最优基线。"
     },
     {
       "id": "2612.25962",
@@ -1437,8 +1848,7 @@
         "distillation"
       ],
       "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.25962",
-      "summary_zh": "针对大型模型在无标签持续任务流中难以自我监督的问题，该研究提出了测试时在线策略自蒸馏方法 TOSS。该方法通过筛选高置信度的模型输出构建专家意见面板，并结合冻结的预训练基础模型与动态追踪的任务特定模型双教师架构，生成准确的监督信号。在九个数据集上的实验表明，TOSS 显著提升了多模态大模型的平均准确率，并在多个分布外数据集上取得了领先性能，有效实现了测试时的持续自我优化。",
-      "impact_score": null
+      "summary_zh": "针对大型模型在无标签持续任务流中难以自我监督的问题，该研究提出了测试时在线策略自蒸馏方法 TOSS。该方法通过筛选高置信度的模型输出构建专家意见面板，并结合冻结的预训练基础模型与动态追踪的任务特定模型双教师架构，生成准确的监督信号。在九个数据集上的实验表明，TOSS 显著提升了多模态大模型的平均准确率，并在多个分布外数据集上取得了领先性能，有效实现了测试时的持续自我优化。"
     },
     {
       "id": "2612.25958",
@@ -1500,8 +1910,7 @@
         "video-gen"
       ],
       "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.25958",
-      "summary_zh": "PixVerse-Omni 旨在解决长视频生成中高分辨率与时空一致性难以兼顾的问题，提出了一种原生支持 2K 分辨率、长达 90 秒的全模态视频生成与编辑架构。该模型依托 OmniCore 计算引擎，采用 Flow-Adaptive Sparse Attention 和 Pix-MoE 技术处理百万级令牌的时空上下文，并通过双支路设计在高达 99% 的注意力稀疏度下兼顾局部细节与全局一致性。渐进式多模态训练与软硬件协同设计的推理栈显著提升了组合控制能力和感知保真度，使服务计算成本降低约 60%。该模型在多个主流评测基准中名列前茅，并在新提出的 V-Pitfalls 物理合理性与因果演进评估中夺得全维度第一。",
-      "impact_score": null
+      "summary_zh": "PixVerse-Omni 旨在解决长视频生成中高分辨率与时空一致性难以兼顾的问题，提出了一种原生支持 2K 分辨率、长达 90 秒的全模态视频生成与编辑架构。该模型依托 OmniCore 计算引擎，采用 Flow-Adaptive Sparse Attention 和 Pix-MoE 技术处理百万级令牌的时空上下文，并通过双支路设计在高达 99% 的注意力稀疏度下兼顾局部细节与全局一致性。渐进式多模态训练与软硬件协同设计的推理栈显著提升了组合控制能力和感知保真度，使服务计算成本降低约 60%。该模型在多个主流评测基准中名列前茅，并在新提出的 V-Pitfalls 物理合理性与因果演进评估中夺得全维度第一。"
     },
     {
       "id": "2612.25931",
@@ -1525,8 +1934,7 @@
         "world-model"
       ],
       "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.25931",
-      "summary_zh": "交互式世界模型在游戏和机器人等领域的应用日益广泛，但其服务性能常受限于按数据块生成视频导致的操作响应延迟。该研究在NVIDIA H100 GPU上对四种开源模型进行了系统评估，揭示了数据块大小对操作到画面的延迟与吞吐量的关键权衡机制。较小的数据块虽然能缩短等待边界和渲染时间从而降低延迟，但会因频繁的开销而降低吞吐量。实验表明，通过协同优化数据块大小与GPU资源配置，能够在满足延迟目标的同时显著减少所需GPU数量。",
-      "impact_score": null
+      "summary_zh": "交互式世界模型在游戏和机器人等领域的应用日益广泛，但其服务性能常受限于按数据块生成视频导致的操作响应延迟。该研究在NVIDIA H100 GPU上对四种开源模型进行了系统评估，揭示了数据块大小对操作到画面的延迟与吞吐量的关键权衡机制。较小的数据块虽然能缩短等待边界和渲染时间从而降低延迟，但会因频繁的开销而降低吞吐量。实验表明，通过协同优化数据块大小与GPU资源配置，能够在满足延迟目标的同时显著减少所需GPU数量。"
     },
     {
       "id": "2612.25919",
@@ -1551,8 +1959,7 @@
         "4d-gen"
       ],
       "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.25919",
-      "summary_zh": "扩散模型在生成过程中表现出的物种形成跃迁现象表明，模型会在狭窄的噪声窗口内确定语义类别。该研究通过成对的正向-反向噪声转换定义了一种数据类别的语义几何结构，揭示了相似类别在低噪声下交换而相异类别在高噪声下交换的规律。理论证明，这种几何结构与扩散动力学的时空 Fisher-Rao 度量密切相关，提供了一种计算去噪过程几何特性的有效方法。在 CIFAR-10 上的实验表明，该语义几何揭示了一种非超度量的稳定主导层次结构，且该结构在不同模型架构、噪声调度以及数据子集上均具有高度鲁棒性。",
-      "impact_score": null
+      "summary_zh": "扩散模型在生成过程中表现出的物种形成跃迁现象表明，模型会在狭窄的噪声窗口内确定语义类别。该研究通过成对的正向-反向噪声转换定义了一种数据类别的语义几何结构，揭示了相似类别在低噪声下交换而相异类别在高噪声下交换的规律。理论证明，这种几何结构与扩散动力学的时空 Fisher-Rao 度量密切相关，提供了一种计算去噪过程几何特性的有效方法。在 CIFAR-10 上的实验表明，该语义几何揭示了一种非超度量的稳定主导层次结构，且该结构在不同模型架构、噪声调度以及数据子集上均具有高度鲁棒性。"
     },
     {
       "id": "2612.25909",
@@ -1574,8 +1981,7 @@
         "distillation"
       ],
       "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.25909",
-      "summary_zh": "并行块投机解码虽然能通过单次前向传播预测整个Token块，但由于无法感知早期Token的选择，导致草稿Token间容易冲突并过早验证失败。现有串行修正方法在完整词表上投影成本过高，或在缩小候选集时会丢弃其余Token。为此，该研究提出了DSpruce框架，通过引入小型循环头并仅更新前$M$个候选Token的分数，同时预计算其余Token的最大值与归一化和，从而在保持全词表分布的同时实现了与词表大小无关的每步开销。在Qwen系列模型和多个主流benchmark上的实验表明，DSpruce的平均接受长度超过12个Token，并将自回归解码速度提升了高达11.4倍。",
-      "impact_score": null
+      "summary_zh": "并行块投机解码虽然能通过单次前向传播预测整个Token块，但由于无法感知早期Token的选择，导致草稿Token间容易冲突并过早验证失败。现有串行修正方法在完整词表上投影成本过高，或在缩小候选集时会丢弃其余Token。为此，该研究提出了DSpruce框架，通过引入小型循环头并仅更新前$M$个候选Token的分数，同时预计算其余Token的最大值与归一化和，从而在保持全词表分布的同时实现了与词表大小无关的每步开销。在Qwen系列模型和多个主流benchmark上的实验表明，DSpruce的平均接受长度超过12个Token，并将自回归解码速度提升了高达11.4倍。"
     },
     {
       "id": "2612.25882",
