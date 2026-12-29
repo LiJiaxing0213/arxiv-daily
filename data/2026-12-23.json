@@ -1,6 +1,6 @@
 {
   "date": "2026-12-23",
-  "generated_at": "2026-12-28T09:10:57.040524+00:00",
+  "generated_at": "2026-12-29T10:11:54.735050+00:00",
   "topics": {
     "world-model": {
       "name_zh": "世界模型",
@@ -28,6 +28,28 @@
     }
   },
   "papers": [
+    {
+      "id": "2612.43779",
+      "title": "TurboDecode: Ultra-Wide Speculative Decoding for Hybrid Recurrent Language Models",
+      "abstract": "Wide speculative verification (K >> 1) is straightforward on KV-cache Transformers, where rollback decrements a length pointer, but breaks on hybrid matrix-state decoders such as Gated DeltaNet (GDN), where naive state-history storage requires O(Kd^2) memory and exceeds single-GPU HBM above K=1,000. We establish a general rollback principle for rank-r affine matrix-state recurrences: caching the O(rd) post-projection update factors already computed during forward verification decouples every matrix entry on commit with zero cross-element reductions (CompactGDN, 5.75x faster commit than SGLang's ReplaySSM on GDN). For ultra-wide widths (K <= 1,664), TC-GDN pairs chunkwise Tensor-Core WY verification with chunk-end checkpoints, bounding commit replay to <= 63 steps and making K > 1,000 verification feasible on hybrid recurrent decoders for the first time; a secondary drafting study compares intra-step Q-FORK splicing against inter-step switching across drafter widths. On one NVIDIA B200 in high-reuse coding regimes (>= 40% output overlap), TurboDecode reaches 10,323 tok/s mean decode on 300-issue SWE-bench Lite (29.9x vs. K=1) on Qwen3.6-35B-A3B and 15,039 tok/s mean end-to-end throughput (48.8x) on Qwen4-35B-A3B, with unit-test parity verified on Qwen3.6 (n=122) and CanItEdit (n=105), 93.0% AST-identity on Qwen4 SWE-Lite, and exact non-greedy rejection sampling (12,808 tok/s E2E at T=0.6, 13,916 tok/s at T=0.8). Code, kernels, and evaluation harnesses are released alongside this report.",
+      "authors": [
+        "Jesse Clark",
+        "Li Wan",
+        "Wentao Lu"
+      ],
+      "categories": [
+        "cs.LG"
+      ],
+      "published": "2026-12-23T23:28:25Z",
+      "updated": "2026-12-23T23:28:25Z",
+      "pdf_url": "https://arxiv.org/pdf/2612.43779v1",
+      "abs_url": "https://arxiv.org/abs/2612.43779",
+      "topics": [
+        "distillation"
+      ],
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.43779",
+      "summary_zh": ""
+    },
     {
       "id": "2612.40075",
       "title": "QuickGameBench: Benchmarking AI Systems That See, Think, and Act in Realtime",
@@ -136,6 +158,27 @@
       "summary_zh": "大规模多领域数据集上的神经语言模型训练面临着领域鲁棒性、模型体量和评估速度难以兼顾的难题。该研究通过结合预训练领域专家模型的知识蒸馏与噪声对比估计损失，训练出兼具紧凑体量与强领域鲁棒性的单一学生模型，同时利用自归一化特性实现了快速评估。在AppTek大型英语多领域语音识别数据集上的实验表明，该学生模型在保持与教师模型相当的困惑度的同时，解码速度提升了30%，且词错误率比超百亿词训练的传统4-gram模型降低了8%以上。"
     },
     {
+      "id": "2612.43567",
+      "title": "Loop-Aware Compression for Looped Mixture-of-Experts: Pass-Stratified Expert Pruning and L2-Anchored Differentiable GGUF Block-Scale Distillation",
+      "abstract": "In a looped mixture-of-experts language model, one set of weights must serve several passes through the same layers. We study how this constraint affects expert pruning and low-bit quantization in Inkling-2-Mini, a 26.4-billion-parameter multimodal model. At the exit of its shared core, the first and third passes share nine of their 32 highest-ranked experts, compared with 29 at an interior layer. We evaluate two ways to reduce memory use. LA-REAP combines pass-specific rankings with a quota for visual inputs. At 64 of 128 experts per layer, the tuned model reduces mean forward KL divergence from 0.5793 to 0.5193 relative to pooled contribution mass on the validation set used for selection. The gain comes from six synthetic interface prompts. On WikiText-2, divergence increases slightly from 0.3918 to 0.3954. LA-Quant retains all experts, assigns precision using measured sensitivity, and distills quantization scales with a penalty for departing from their initial values. Its 7.74 GB checkpoint passes 140 of 164 HumanEval problems, compared with 146 for an eight-bit reference. On a 200-item HellaSwag subset it scores 50.5%, compared with 66.5% for the same reference. On an RTX 3060, speculative decoding raises the mean decode rate across four prompts from 49.6 to 61.8 tokens per second. These results show how the choice of evaluation domain affects the apparent benefit of compression.",
+      "authors": [
+        "Muhammad Saim"
+      ],
+      "categories": [
+        "cs.LG",
+        "cs.CL"
+      ],
+      "published": "2026-12-23T19:56:44Z",
+      "updated": "2026-12-23T19:56:44Z",
+      "pdf_url": "https://arxiv.org/pdf/2612.43567v1",
+      "abs_url": "https://arxiv.org/abs/2612.43567",
+      "topics": [
+        "distillation"
+      ],
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.43567",
+      "summary_zh": ""
+    },
+    {
       "id": "2612.39832",
       "title": "A Randomized Sketching Framework for Weak-Form PDE Identification from Streaming Data",
       "abstract": "Offline weak-form sparse identification of nonlinear dynamics (WSINDy) processes the full dataset in batch. We develop a streaming WSINDy formulation to identify partial differential equations (PDEs) from high-resolution data under memory constraints. Separable space-time test functions enable streaming assembly of the overdetermined linear system by separating spatial integration of incoming snapshots from deferred temporal integration. A snapshot records the field over the spatial grid at one sampling time. Each snapshot yields a block of $K_x$ rows, one per spatial query point. The block contains a target vector for the selected state component and a library matrix with one column per candidate PDE term. We use randomized sketching to reduce storage. A single fixed Gaussian sketch, shared by all snapshots, reduces each block from $K_x$ to $k$ rows. It combines only rows from the same sampling time. We integrate the retained blocks over the full observation interval. Sparse regression estimates PDE coefficients without reconstructing the original snapshots. For fixed $k$, storage per sketched block is independent of spatial resolution. The empirically selected $k$ is the only additional tuning parameter. We derive a sufficient condition on $k$ under which the relative difference between the solutions to the sketched and unsketched full-library least squares sub-problems associated with the sparse regression is bounded with high probability. Empirical tests on four benchmark PDEs show accuracy comparable to offline WSINDy with reduced memory requirements. The method provides more reliable recovery of the correct terms than an online variant of WSINDy under comparable, limited memory budgets.",
@@ -147,8 +190,8 @@
         "cs.LG"
       ],
       "published": "2026-12-23T19:09:36Z",
-      "updated": "2026-12-23T19:09:36Z",
-      "pdf_url": "https://arxiv.org/pdf/2612.39832v1",
+      "updated": "2026-12-26T00:03:09Z",
+      "pdf_url": "https://arxiv.org/pdf/2612.39832v2",
       "abs_url": "https://arxiv.org/abs/2612.39832",
       "topics": [
         "other"
@@ -957,8 +1000,8 @@
         "cs.CV"
       ],
       "published": "2026-12-23T14:24:44Z",
-      "updated": "2026-12-24T17:02:42Z",
-      "pdf_url": "https://arxiv.org/pdf/2612.39190v2",
+      "updated": "2026-12-26T16:59:37Z",
+      "pdf_url": "https://arxiv.org/pdf/2612.39190v3",
       "abs_url": "https://arxiv.org/abs/2612.39190",
       "topics": [
         "video-gen"
@@ -1564,6 +1607,34 @@
       "summary_zh": "针对遥感图像去雾中轻量化网络结构信息保留不足的问题，该研究提出了一种名为DCSTD的 Degradation-Conditioned Scale-Transition Distillation 教师-学生蒸馏框架。该方法利用 Res2Net 教师网络指导轻量级编码器-解码器学生网络，通过相邻特征尺度间的归一化过渡来保持空间细节。同时，引入基于大气散射模型的随机退化生成器和跨视图一致性正则化，增强了模型对不同浓度雾霾的鲁棒性。在 DHID 和 LHID 数据集上的实验结果表明，该方法在保持高效部署的同时实现了优异的去雾性能。"
     },
     {
+      "id": "2612.43222",
+      "title": "FreeID: Calibrating Attention for Identity Preservation in Image-conditioned T2I Models",
+      "abstract": "Text-to-Image (T2I) diffusion models have driven rapid progress in personalized image generation, yet preserving subject identity from a reference image remains a central challenge. Conventional pipelines add identity through per-subject optimization or learned identity-conditioning modules trained on large-scale data. More recently, image-conditioned T2I (IT2I) models condition on reference images natively, processing text, reference images, and generation tokens within a unified attention framework. Yet this native conditioning still fails in demanding cases such as cross-view generation or small-scale subjects. Our analysis traces this failure to a specific mechanistic gap: IT2I models identify which reference tokens to attend to, but lack a mechanism to calibrate how much attention identity-critical features should receive, under-weighting them relative to peripheral ones; boosting facial attention alone recovers identity. Motivated by findings from human face recognition that internal facial regions carry disproportionate identity weight, we propose FreeID, a training-free framework that closes this gap at inference time. FreeID exploits the model's own attention responses to match reference facial keypoint tokens to their corresponding generation tokens, then injects sparse attention biases that amplify these identity-critical links, with magnitudes set by a closed-form bound on attention-output drift that adapts per token and step. Applied to state-of-the-art IT2I models, FreeID improves face similarity by up to 17.2% with negligible quality degradation, and further improves learned identity modules and image-to-video (I2V) models.",
+      "authors": [
+        "Wongi Jeong",
+        "Seunggyu Lee",
+        "Suh Yoon Jeon",
+        "Kyungryeol Lee",
+        "Se Young Chun"
+      ],
+      "categories": [
+        "cs.CV",
+        "eess.IV"
+      ],
+      "published": "2026-12-23T09:34:04Z",
+      "updated": "2026-12-23T09:34:04Z",
+      "pdf_url": "https://arxiv.org/pdf/2612.43222v1",
+      "abs_url": "https://arxiv.org/abs/2612.43222",
+      "topics": [
+        "other"
+      ],
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.43222",
+      "keyword_topics": [
+        "video-gen"
+      ],
+      "summary_zh": ""
+    },
+    {
       "id": "2612.38695",
       "title": "CacheFlow: Unifying Step Distillation and Feature Caching for Few-Step Generation",
       "abstract": "Step distillation and feature caching accelerate diffusion models by reducing sampling steps and per-step computation, respectively. Under extreme acceleration, distillation struggles to approximate teacher trajectories, sacrificing semantic fidelity and fine details; training-free feature caching degrades on the resulting sparse trajectories, amplifying error propagation when combined with distillation. We introduce CacheFlow, which addresses extreme few-step acceleration from a frequency-aware perspective. We identify asynchronous frequency evolution as the primary source of quality degradation: low-frequency semantics stabilize rapidly, while high-frequency details suffer trajectory collapse and cross-step distortion. We therefore propose frequency-aware policy distillation to provide adaptive multi-band supervision for faithful trajectory approximation and detail preservation. A lightweight, learnable cache policy captures rapid cross-step feature dynamics, overcoming rigid extrapolation in sparse regimes. Jointly optimizing the few-step student and cache policy suppresses caching errors. Experiments on widely used image generation models demonstrate better visual quality across text-to-image generation and image editing with 1.20-1.27$\\times$ faster inference than state-of-the-art ArcFlow. Code will be released.",
@@ -2047,6 +2118,31 @@
       "summary_zh": "块扩散草稿模型在推测解码中具有较低的生成开销，但将其扩展到树形结构候选时难以准确捕捉条件概率。为此，该研究提出了PASTree，一种无需训练的、基于成对评分的树状推测解码框架，利用相邻Token对的评分作为一阶近似条件概率来构建更优的候选树。同时，该方法针对树形拓扑优化了注意力机制和gated delta net等关键验证操作，有效减少了树验证开销。在SGLang中的实验表明，该方法相比最先进的链式和树式基线分别实现了1.17倍和1.14倍的平均加速。"
     },
     {
+      "id": "2612.43201",
+      "title": "MoEAD: Efficient Heterogeneous Behavior Mixture-of-Experts for Real-Time End-to-End Diffusion Driving",
+      "abstract": "The computational and memory demands of billion-parameter vision-language-action (VLA) foundation models create a growing efficiency gap for real-time autonomous driving. We investigate how architectural specialization and shared computation can improve planning performance without scaling model size. We propose MoEAD, an efficient heterogeneous mixture-of-experts framework for end-to-end diffusion driving. With only 12.56M trainable parameters atop a frozen ResNet-34 backbone, MoEAD combines a shared diffusion base with four behavior-specific experts through per-trajectory Top-2 routing, generating diverse trajectory candidates in a single two-step denoising pass. To address gradient imbalance and directional conflicts during multi-branch training, we introduce AnchorGrad, an asymmetric gradient coordinator that imposes relative norm bounds and a primary-centered trust region. We establish a theoretical lower bound on primary-gradient alignment before optimizer preconditioning, with no additional inference cost. On 12,146 NAVSIM navtest scenes, MoEAD achieves a mean Predictive Driver Model Score of 89.98 across three inference-noise seeds, reaching a peak of 90.04 without online reinforcement learning. On an NVIDIA RTX PRO 6000 at batch size one, MoEAD achieves 39.2 FPS in eager FP32 with 322 MB of peak GPU memory and 110.4 FPS with FP32 CUDA Graph replay. Expanding the candidate pool from 20 to 100 adds only 1.0 ms for MoEAD versus 23.0 ms for repeated DiffusionDrive sampling with the same ranker in eager FP32. Compared with WAM-Diff at its default reduced precision on the same GPU, MoEAD in eager FP32 achieves a 167-fold inference speedup and uses 82 times less peak GPU memory. These results demonstrate the potential of architectural specialization and computation sharing for efficient autonomous driving. Code and model weights will be available at https://github.com/COOWAI/MoEAD.",
+      "authors": [
+        "Runxi Zhang",
+        "Hengke Chen",
+        "Wenlong Liao",
+        "Hui Xue",
+        "Wenhao Li",
+        "Bo Jin"
+      ],
+      "categories": [
+        "cs.CV"
+      ],
+      "published": "2026-12-23T06:10:06Z",
+      "updated": "2026-12-23T06:10:06Z",
+      "pdf_url": "https://arxiv.org/pdf/2612.43201v1",
+      "abs_url": "https://arxiv.org/abs/2612.43201",
+      "topics": [
+        "rl"
+      ],
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.43201",
+      "summary_zh": ""
+    },
+    {
       "id": "2612.38406",
       "title": "Lensless Live: Real-Time Imaging with an Off-the-Shelf Camera",
       "abstract": "Mask-based lensless cameras replace the imaging lens with a thin coded mask and reconstruct the scene computationally. Many prototypes are built on bare image sensors and evaluated on recorded data, and the configuration and performance of a lensless camera that operates live have rarely been documented. Here, we report a live lensless imaging system built on an off-the-shelf interchangeable-lens camera. A coded amplitude mask is attached to the lens mount in place of the lens, and the camera body and sensor are used without modification. Each frame is reconstructed by Wiener filtering with a calibrated point spread function (PSF) and refined in a single forward pass by a pretrained null-space diffusion distillation (NSDD) model. With a Sony $α$7S~III, the system produced 1.8 new reconstructions per second; Wiener filtering and NSDD inference together took only 73~ms per frame, and the longest stage was the capture and transfer of a still image. The finest resolved stripe period was approximately 61~arcmin per line pair, and a horizontal field of view of $40^\\circ$ was verified in the Wiener reconstruction. The NSDD model, although trained with a different sensor and mask, could be used for physical objects without retraining once the PSF was calibrated for our system.",
@@ -2063,9 +2159,12 @@
       "pdf_url": "https://arxiv.org/pdf/2612.38406v1",
       "abs_url": "https://arxiv.org/abs/2612.38406",
       "topics": [
-        "distillation"
+        "other"
       ],
       "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.38406",
+      "keyword_topics": [
+        "distillation"
+      ],
       "summary_zh": "该研究旨在解决传统无透镜相机难以实现实时成像的问题，开发了一个基于市售可换镜头相机的实时无透镜成像系统。方法是将编码幅度掩模安装于相机镜头卡口处，利用维纳滤波结合校准的点扩散函数（PSF）进行初始重建，再通过预训练的零空间扩散蒸馏（NSDD）模型在单次前向传播中进行细化。在Sony α7S III上的实验表明，该系统实现了每秒1.8帧的重建速度，单帧处理耗时仅73毫秒，最高分辨率达到约61角分每线对，并验证了40度的水平视场。该系统无需重新训练预训练模型即可直接用于物理对象的重建，展现出良好的泛用性与实时性能。"
     },
     {
@@ -2261,8 +2360,8 @@
         "cs.AI"
       ],
       "published": "2026-12-23T04:36:09Z",
-      "updated": "2026-12-23T04:36:09Z",
-      "pdf_url": "https://arxiv.org/pdf/2612.38306v1",
+      "updated": "2026-12-28T16:57:41Z",
+      "pdf_url": "https://arxiv.org/pdf/2612.38306v2",
       "abs_url": "https://arxiv.org/abs/2612.38306",
       "topics": [
         "world-model"
@@ -2612,6 +2711,32 @@
         "rl"
       ],
       "summary_zh": "该研究探讨了利用主成分分析（PCA）解释奖励模型中二元人类偏好因子的局限性。通过对表示差异应用PCA，研究发现虽然前几个主成分的加权能提升偏好预测性能，但主成分对胜出响应的翻转或随机化不敏感，且往往将具有相似方差或相关的独立因子进行混合。在真实偏好数据中，单个主成分即可预测多数因子，且监督预测器在因子标签冲突时会失效，单因子重写也会无意中改变其他因子的预测。结果表明，尽管PCA有助于预测人类偏好，但要识别出不同的偏好因子，必须依赖超越二元比较的显式因子监督。"
+    },
+    {
+      "id": "2612.41528",
+      "title": "Insights into AI-Generated Phishing Emails: Quality, Manipulation, and Evasion Strength",
+      "abstract": "The increasing use of large language models (LLMs) for phishing has led to the development of several AI-generated phishing datasets, but their quality and security implications remain unclear. In this study, we evaluate five publicly available AI-generated phishing datasets from three perspectives, namely structural and linguistic quality, psychological manipulation, and evasion capability. Two human-authored phishing datasets, Nazario and Nigerian Fraud, are used as references. We use both reference-based and reference-free metrics to assess semantic and lexical similarity, linguistic diversity, fluency, and thematic characteristics. We further examine persuasion principles, call-to-action strategies, and impersonation techniques using GPT-4.1-mini. Then, we evaluate evasion against traditional machine learning models, small language models (SLMs), and LLMs. Our results show substantial variation across the AI-generated datasets. Although they generally differ from human-authored phishing in wording and semantic similarity, several maintain natural linguistic characteristics and coherent thematic structures. They also reproduce established manipulation strategies, particularly authority, visceral appeals, urgency, direct calls to action, and impersonation. Evasion remains low whenmachine learning and SLM detectors are trained on the evaluated datasets. However, evasion increases substantially when pre-fine-tuned SLMs and prompting-based LLMs are applied to unseen data. These findings show that AI-generated phishing datasets are not interchangeable and emphasize the importance of diverse benchmarks as well as cross-dataset evaluation for assessing robustness to AI-generated phishing.",
+      "authors": [
+        "Arifa I. Champa",
+        "Md Fazle Rabbi",
+        "Minhaz F. Zibran"
+      ],
+      "categories": [
+        "cs.CR",
+        "cs.AI"
+      ],
+      "published": "2026-12-23T00:27:39Z",
+      "updated": "2026-12-23T00:27:39Z",
+      "pdf_url": "https://arxiv.org/pdf/2612.41528v1",
+      "abs_url": "https://arxiv.org/abs/2612.41528",
+      "topics": [
+        "other"
+      ],
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.41528",
+      "keyword_topics": [
+        "distillation"
+      ],
+      "summary_zh": ""
     },
     {
       "id": "2612.38087",
