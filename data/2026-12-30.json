@@ -1,6 +1,6 @@
 {
   "date": "2026-12-30",
-  "generated_at": "2026-12-31T09:55:11.724265+00:00",
+  "generated_at": "2027-01-01T10:25:22.415702+00:00",
   "topics": {
     "world-model": {
       "name_zh": "世界模型",
@@ -28,6 +28,468 @@
     }
   },
   "papers": [
+    {
+      "id": "2612.49495",
+      "title": "Verified and Learned State Writing for Few-Step Flow-Map Language Models",
+      "abstract": "Continuous diffusion language models, and the flow-map models distilled from them, compute all positions of a block of tokens jointly in a continuous state. The positions are coupled in the computation of the distributions, but the endpoint of a call of the network factorizes into one distribution per position, so the token chosen at one position leaves the distribution at every other unchanged. Distilled flow-map models are used as drafters in speculative decoding of autoregressive models and as few-step generators, and both uses are limited by this endpoint: in speculative decoding, all branches of the verification tree are therefore given the same children; in reward training, the policy remains a product over positions. We introduce state writing, an approach for conditioning the calls of a flow-map model on chosen tokens. It feeds chosen tokens back into the state and resets the remaining positions to noise, and the next call conditions on them: we prove that the optimal denoiser returns the exact conditional at every position, and a released flow-map model never trained on written tokens already exhibits this conditioning. In speculative decoding, a second call that writes no token adds no accepted tokens, whereas writing the prefixes of the verification tree achieves the highest speed-up, 6.5x on Qwen3-8B, with no training and no change to the output, and 7.0x with a fine-tuned 32-token drafter. In generation, the task's reward trains which positions to write, and four-call accuracy on hard Sudoku rises from 71.8% with the tuned sampler to 82.2%, against 68.8% when the same reward trains the endpoint.",
+      "authors": [
+        "Zhiqi Li",
+        "Yuchen Zhu",
+        "Fred Zhangzhi Peng",
+        "Duowen Chen",
+        "Molei Tao",
+        "Bo Zhu"
+      ],
+      "categories": [
+        "cs.CL",
+        "cs.LG"
+      ],
+      "published": "2026-12-30T23:47:23Z",
+      "updated": "2026-12-30T23:47:23Z",
+      "pdf_url": "https://arxiv.org/pdf/2612.49495v1",
+      "abs_url": "https://arxiv.org/abs/2612.49495",
+      "topics": [
+        "distillation"
+      ],
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.49495",
+      "summary_zh": "流式映射语言模型在联合计算连续状态时，其终点分布在各位置间是解耦的，这限制了其在投机解码和奖励训练中的多步生成能力。为此，该研究提出了“状态写入”（state writing）方法，将选定的token反馈回连续状态并将其余位置重置为噪声，从而实现对后续调用的有效条件约束。理论证明该方法的最优去噪器能返回各位置的精确条件分布。实验表明，无需训练的投机解码在Qwen3-8B上实现了6.5倍的最高加速比，而微调后的32-token草稿模型更将加速比提升至7.0倍；同时，在数独生成任务中，四步准确率从71.8%显著提升至82.2%。",
+      "impact_score": null
+    },
+    {
+      "id": "2612.49493",
+      "title": "Physics Shaped by Loss: Learning and Using Physical Representations under Flow Matching and Noise Prediction",
+      "abstract": "Video generators learn internal representations of the physical world without explicit supervision on physical quantities, yet how training signals influence the acquisition and downstream use of this physical knowledge remains poorly understood. We present, to our knowledge, the first controlled interpretability study comparing how noise-prediction diffusion and linear flow matching shape physical scene representations and their use in video generation. Across tested settings and readouts, flow matching learns more faithful scene history, supporting more accurate position and motion estimates. We identify the prediction target and its interaction with loss weighting as causes of this advantage. Flow matching generates more accurate trajectories and improves more consistently with training by learning better scene representations and using them more effectively. Under linear flow matching, causal interventions show that transformers benefit more from better scene representations and U-Nets from learning to use them more effectively.",
+      "authors": [
+        "Aaron Shah",
+        "Asad Khan",
+        "Rohan Kanti",
+        "Anoop Rehman",
+        "Arpan Bhattacharya",
+        "Mahbod Sabbaghi"
+      ],
+      "categories": [
+        "cs.CV",
+        "cs.LG"
+      ],
+      "published": "2026-12-30T23:45:23Z",
+      "updated": "2026-12-30T23:45:23Z",
+      "pdf_url": "https://arxiv.org/pdf/2612.49493v1",
+      "abs_url": "https://arxiv.org/abs/2612.49493",
+      "topics": [
+        "rl",
+        "video-gen"
+      ],
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.49493",
+      "summary_zh": "这项研究对比了噪声预测扩散模型与线性流匹配（Flow Matching）在视频生成中学习物理世界表征的差异。通过控制变量的可解释性实验发现，流匹配能够捕捉更真实的场景历史，从而实现更准确的位置和运动估计。关键创新在于揭示了预测目标与损失加权的交互作用是这一优势的根源，流匹配因此生成了更准确的轨迹。进一步的因果干预表明，在线性流匹配下，Transformer 架构更受益于优质的场景表征，而 U-Net 则更擅长学习如何有效利用这些表征。",
+      "impact_score": null
+    },
+    {
+      "id": "2612.49488",
+      "title": "Identifying Optimal Decisions from Local Information in Reinforcement Learning",
+      "abstract": "An action can change future state visitation without changing expected return under the reference continuation, yet become decisive after downstream policy improvement. We formalize decision observability in fully observed Markov decision processes (MDPs) with horizon $H$, showing how local reward derivatives factorize into visitation, reward-independent influence, and task-dependent contrasts that can mask such influence. Second-order task information identifies the objective at almost every reference policy, but recovery is not uniformly stable; under a fixed-reference oracle, worst-case decision identification requires order $H$. Adaptive local scalar-return queries can require exponentially many episodes, whereas complete reference trajectories suffice with polynomially many on the same family. A single centered reward probe reduces the worst-case sufficient order to two, enabling stable \\emph{Decision Reconstruction} without altering the task objective. Estimating influence from offline trajectories improves return in 58 of 60 matched-critic runs and ties in two across 17 task configurations.",
+      "authors": [
+        "Zuyuan Zhang",
+        "Sizhe Tang"
+      ],
+      "categories": [
+        "cs.LG"
+      ],
+      "published": "2026-12-30T23:35:13Z",
+      "updated": "2026-12-30T23:35:13Z",
+      "pdf_url": "https://arxiv.org/pdf/2612.49488v1",
+      "abs_url": "https://arxiv.org/abs/2612.49488",
+      "topics": [
+        "rl"
+      ],
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.49488",
+      "summary_zh": "强化学习中动作会改变未来状态访问分布但可能不改变当前期望回报，这导致最优决策难以仅凭局部信息识别。该研究在完全可观测的马尔可夫决策过程中将决策可观测性形式化，揭示了局部奖励导数如何因式分解为访问分布、独立于奖励的影响力和任务相关对比项。研究发现，通过单个中心化奖励探测可将最坏情况下的充分阶数降至二，从而在不改变任务目标的情况下实现稳定的决策重建。离线轨迹的影响力估计在多个任务配置中显著提升了策略回报，验证了该方法的有效性。",
+      "impact_score": null
+    },
+    {
+      "id": "2612.49467",
+      "title": "How Little Does a Frozen Video Generator Need to Reconstruct a Real Video? An Agentic Method for Video Inversion",
+      "abstract": "We propose a simple agentic method for reconstructing real videos with a frozen video generation model. Given an input video, the agent proposes conditioning signals (a text prompt, a video frame, a sketch) for the video model, and then iteratively revises them by comparing the generated video with the real one. On both public and private videos, we show that a text prompt alone is enough to recover coarse scene structure. Adding a selected frame improves appearance the most, and adding a compact sketch for each frame captures motion more closely. Our agent also recovers outcomes of physics experiments from the Physics-IQ benchmark. Finally, we show that this conditioning is compact enough to serve as a lossy video compression scheme. At low bitrates we show comparable quality to standard video codecs when judged by humans, without blurring artifacts. Together, these results suggest that much of our visual world is already inside video models, and that an agent can draw it out with only a small amount of conditioning.",
+      "authors": [
+        "Anne Harrington",
+        "A. Sophia Koepke",
+        "Alexei A. Efros"
+      ],
+      "categories": [
+        "cs.CV"
+      ],
+      "published": "2026-12-30T23:11:35Z",
+      "updated": "2026-12-30T23:11:35Z",
+      "pdf_url": "https://arxiv.org/pdf/2612.49467v1",
+      "abs_url": "https://arxiv.org/abs/2612.49467",
+      "topics": [
+        "video-gen"
+      ],
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.49467",
+      "summary_zh": "该研究旨在利用冻结的视频生成模型高效重建真实视频，提出了一种基于智能体的视频反演方法。智能体通过为视频模型动态生成并迭代修正文本提示、关键帧或草图等条件信号，逐步逼近真实视频。实验表明，仅需少量紧凑的条件输入即可恢复粗略场景结构、外观及运动细节，甚至能成功重建 Physics-IQ benchmark 中的物理实验过程。同时，这种高度浓缩的条件表示还能作为一种无模糊伪影的有损视频压缩方案，在低比特率下达到与标准视频编码器相媲美的人类评估质量。",
+      "impact_score": null
+    },
+    {
+      "id": "2612.49391",
+      "title": "Imitating Human Mouse Movement with Diffusion Models, Action Chunking and Noise Control",
+      "abstract": "Research has shown that diffusion models make strong behavior-cloning policies because they keep the variety of human behavior. We re-implement their method in a new domain, human mouse movement, using the SapiMouse dataset and closed-loop point-and-click play. Our reproduction confirms their finding: a 20-step diffusion policy reaches 98.7 percent of targets with a human-like speed profile, while a mean squared error (MSE) policy produces movements that are too straight and too short, which a learned detector identifies almost perfectly. The diffusion cursor does jitter, though it reverses direction about five times more often than people. We test three remedies: a clean-action-clipped sampler that removes a degenerate first reverse step, action chunking (predict 8 moves, execute 4), and a parameter that controls the noise re-injected at each reverse step. Lowering the noise removes the jitter but makes movements too straight and too slow, and a learned human-vs-AI detector spots them more easily, a concrete case of Goodhart's law. Chunking lowers detectability on average at every noise level, and in every seed at low noise. Our final method, selected on validation users, combines the clipped sampler with chunking at the paper's noise level. On held-out test users, it lowers the detector area under the curve (AUC) from 0.905 to 0.889 (five seeds, lower in every seed), straightens paths, and needs four times fewer network calls per frame. All methods remain detectable (AUC of at least 0.88), which leaves clear room for future work",
+      "authors": [
+        "Shichang Wang",
+        "Yesenia Ruiz",
+        "Moayed Daneshyari"
+      ],
+      "categories": [
+        "cs.AI"
+      ],
+      "published": "2026-12-30T21:53:38Z",
+      "updated": "2026-12-30T21:53:38Z",
+      "pdf_url": "https://arxiv.org/pdf/2612.49391v1",
+      "abs_url": "https://arxiv.org/abs/2612.49391",
+      "topics": [
+        "rl"
+      ],
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.49391",
+      "summary_zh": "该研究利用扩散模型（diffusion models）在 SapiMouse 数据集上实现人类鼠标移动行为的精准仿真，解决了传统均值平方误差（MSE）策略生成的轨迹过于笔直和短促的问题。实验表明，20步的扩散策略能够以人类般的速度曲线达到98.7%的目标，但会产生异常的抖动。通过引入干净动作裁剪采样器（clean-action-clipped sampler）、动作分块（action chunking）以及噪声控制参数，有效减少了抖动并降低了被人类与AI分类器检测出的概率。最终结合裁剪采样器与动作分块的方法在测试用户上将检测器AUC从0.905降至0.889，同时将每帧网络调用次数减少了四倍。",
+      "impact_score": null
+    },
+    {
+      "id": "2612.49359",
+      "title": "When RLVR Sharpens and SFT Expands: Reliability, Coverage, and Boundaries in Small Math Models",
+      "abstract": "When reinforcement learning (RL) raises a language model's math accuracy, has the model learned to solve new problems, or does it only solve familiar ones more often? The answer decides what RL can be trusted to add. We separate the two by sampling up to 64 answers per problem. Reliability is the accuracy of a single answer; coverage is the chance that at least one answer is correct. We compare supervised fine-tuning (SFT), three RL algorithms, and SFT followed by RL on two small Qwen base models, always testing with the same plain prompt. This matters because the chat prompt used in training lowers the Qwen2.5-Math-1.5B base model from 61.5% to 34.8% on MATH-500 and makes RL gains look 25-28 points large. Under the plain prompt, RL on this model raises reliability by 0.7-3.1 points, while coverage stays within 0.6 points of the base model's 93.2%. The gains concentrate on problems that the base model already solves some of the time. SFT depends on its training solutions. Long worked solutions from NuminaMath raise coverage by 2.4 points on MATH-500 and 4.8 points on OlympiadBench, whereas short solutions from MATH cut reliability by 14.9 points without a detected coverage gain. The pattern is not universal: on Qwen3-1.7B-Base, GRPO raises coverage by 2.2 points in two separate runs. Changing only the random seeds or the GPU type moves accuracy by 1-2 points, about as much as changing the RL algorithm. We recommend reporting coverage, a shared test prompt, and repeated runs next to single-answer accuracy.",
+      "authors": [
+        "Tusher Bhomik",
+        "Soumik Bhattacharjee"
+      ],
+      "categories": [
+        "cs.LG",
+        "cs.CL"
+      ],
+      "published": "2026-12-30T21:09:23Z",
+      "updated": "2026-12-30T21:09:23Z",
+      "pdf_url": "https://arxiv.org/pdf/2612.49359v1",
+      "abs_url": "https://arxiv.org/abs/2612.49359",
+      "topics": [
+        "rl"
+      ],
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.49359",
+      "summary_zh": "当前小型数学语言模型在应用强化学习（RL）提升准确率时，究竟是学会了解决新问题还是仅仅更频繁地解决熟悉问题并不明确。该研究通过每道题采样多达64个答案，将评估指标细分为单答案准确率的可靠性和至少一个答案正确的覆盖率。对比监督微调（SFT）与多种强化学习算法发现，强化学习主要通过提升可靠性来增强模型对已知类型题目的掌握，而覆盖率变化很小，且其效果受训练提示词和随机种子等因素显著影响。研究建议未来应同时报告覆盖率、统一测试提示词以及多次运行结果，以更客观地评估模型性能。",
+      "impact_score": null
+    },
+    {
+      "id": "2612.49355",
+      "title": "Spiking Encoder-Only Active Inference: Dynamic Control through Neuromorphic Joint-Embedding Learning",
+      "abstract": "In this work, we develop and study a novel instantiation of active inference in the context of neuromorphic computing; concretely, we propose the framework for what we call spiking active inference (Sp-AIF). Our computational formulation provides an important starting point for how to design an effective, more neurobiologically-plausible cognitive control system purely in the context of pulse-based transmission. Utilizing modern practical modeling tools from spiking neural networks and self-supervised learning, we demonstrate, using surrogate gradient-descent, how an active inference neuronal circuit can adapt from the ground-up, without model-transfer or distillation, i.e., it learns and conducts inference purely through spike trains while balancing the core dual objectives of epistemic foraging (an information gain-based form of intelligence exploration) and a prior preference (to provide an instrumental task-specific signal). Notably, we also develop our Sp-AIF framework to focus on self-supervised, encoder-only (joint-embedding) centric learning -- this means that our active inference circuit does not require learning a generative (decoder) model of raw sensory input and instead focuses on extracting high-level, parsimonious features that support (world) model-based reinforcement learning. We examine the efficacy of Sp-AIF on the Mujoco physics simulation platform, which includes varied robotic control tasks.",
+      "authors": [
+        "Viet Dung Nguyen",
+        "Alexander Ororbia"
+      ],
+      "categories": [
+        "cs.NE",
+        "cs.AI",
+        "cs.LG",
+        "cs.RO"
+      ],
+      "published": "2026-12-30T21:07:04Z",
+      "updated": "2026-12-30T21:07:04Z",
+      "pdf_url": "https://arxiv.org/pdf/2612.49355v1",
+      "abs_url": "https://arxiv.org/abs/2612.49355",
+      "topics": [
+        "other"
+      ],
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.49355",
+      "keyword_topics": [
+        "rl"
+      ],
+      "summary_zh": "该研究针对神经形态计算提出了一种脉冲主动推理（Sp-AIF）框架，旨在设计具备生物似真性的脉冲式认知控制系统。方法上结合脉冲神经网络与自监督学习，利用代理梯度下降实现从零开始的端到端脉冲训练，并在无需解码器的情况下，通过纯脉冲序列平衡认知探索与先验偏好。该框架专注于基于编码器的主动推理，直接提取高维抽象特征来支持模型强化学习。在 Mujoco 物理仿真平台上的机器人控制任务中，该方法展现了良好的控制性能与动态适应能力。"
+    },
+    {
+      "id": "2612.49352",
+      "title": "Derail, Then Repair: How a Chat Template Inflates Reported RL Gains in Math Language Models",
+      "abstract": "Reinforcement learning with verifiable rewards (RLVR) is a standard way to improve language models at math. A common setup trains a base model (one never taught to chat) while showing it every problem inside a chat template (special markers that present the problem as a user message to a chatbot), then reports the gain under that same template. We show that this setup can make RL look far more effective than it is. The chat template by itself breaks Qwen base models: on the MATH-500 benchmark, Qwen2.5-Math-1.5B drops from 61.5% to 34.8% accuracy, as many answers drift into unrelated text (we call this derailing). RL training under the chat template quickly removes this damage, and that repair is counted as an RL gain. We make this precise with a three-part split of any reported gain: the base model's prompt penalty, the fair gain measured when both models see the same neutral prompt, and the trained model's remaining prompt effect. Across six Qwen base models (1.5B-8B), the chat template lowers accuracy by 11-26 points under the sampling settings used in training. In matched training runs on Qwen3-1.7B-Base that differ only in the prompt, entropy (how unsure the model is about its next word) falls about four times as much with the chat template, mostly early in training while the derailing disappears. In two of four public RL checkpoints covered by a rule we fixed in advance, both from the Oat-Zero family, the base model's prompt penalty is at least half of the gain under the training prompt. A fifth checkpoint, whose training prompt we had to infer, also passes this mark. For Oat-Zero-1.5B, the penalty equals 69% of a 38.8-point gain, and the fair gain is 12.0 points. The effect is small with few-shot prompts, on very hard benchmarks, and for checkpoints trained with a less damaging prompt. We recommend reporting results under a shared neutral prompt next to the training prompt.",
+      "authors": [
+        "Tusher Bhomik",
+        "Soumik Bhattacharjee"
+      ],
+      "categories": [
+        "cs.CL",
+        "cs.LG"
+      ],
+      "published": "2026-12-30T21:03:41Z",
+      "updated": "2026-12-30T21:03:41Z",
+      "pdf_url": "https://arxiv.org/pdf/2612.49352v1",
+      "abs_url": "https://arxiv.org/abs/2612.49352",
+      "topics": [
+        "rl"
+      ],
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.49352",
+      "summary_zh": "这项研究揭示了在数学大语言模型的强化学习（RLVR）评估中，聊天模板会严重破坏基础模型的性能，导致虚高的训练收益。研究发现，将基础模型直接置于聊天模板中会引发文本偏移和性能骤降，而强化学习的训练过程实际上只是在“修复”这种由模板带来的负面损害。通过提出包含基础模型提示惩罚、公平收益和剩余提示效应的三部分分解方法，实验证明了很大一部分所谓的强化学习增益其实源于对模板破坏的修复。因此，建议在评估时将共享的中性提示与训练提示结合使用，以更准确地衡量模型的真实能力。",
+      "impact_score": null
+    },
+    {
+      "id": "2612.49345",
+      "title": "Self-Critic Reinforcement Learning: Learning to Critique Transfers to Generation",
+      "abstract": "Post-training for large language models (LLMs) usually relies on external supervision signals from stronger teacher models, reward models, or output verifiers. In this paper, we ask if a single model $π_θ$ can drive its own improvement by judging the quality of its own output against a set of well-defined rubrics. We introduce Self-Critic Reinforcement Learning, an online framework that trains $π_θ$ on structured rubric critiques, either in critic-only mode (zero gradient on answers) or jointly with on-policy answer generation. We observe that training the model on the critic task alone directly translates into quality improvement at serving time. On competition mathematics, grading of original versus automatically corrupted self-solutions raises Qwen3-1.7B accuracy on AIME 2024-2026 from 41.3% to 47.2% without reference answers or answer-token gradients, whereas ground-truth GRPO yields no gain. These transferred gains hold on held-out AIME 2024+2025, HMMT 2025, and Math Prize for Girls problems. On open-ended preference alignment (HelpSteer2), critic-only grading matches DPO quality in domain and out of domain on MT-Bench while outperforming it on MT-Bench Coding. It uses 15-17% fewer serving tokens than DPO on Qwen3-1.7B and writes 10.3-11.5% shorter visible answers on Gemma-4-E2B-it (DPO retains an edge on AlpacaEval 2.0 and MuSiQue). On multi-hop question answering (MuSiQue, Qwen3-4B-Thinking-2507), critic-only grading matches supervised GRPO on short contexts without gold labels. Full-context joint Self-Critic RL matches GRPO in domain with fuller visible explanations and outperforms it out of domain across MT-Bench, AlpacaEval 2.0, and HelpSteer2. Across the benchmarks, it raises pooled win rate by 1.8 pp and cuts serving tokens by 3.4-5.6% overall and 11.7-14.4% on MT-Bench.",
+      "authors": [
+        "Jun Qin",
+        "Moustafa Alzantot",
+        "Zhen Lin",
+        "Chu-Cheng Lin",
+        "Yunting Song"
+      ],
+      "categories": [
+        "cs.CL",
+        "cs.AI"
+      ],
+      "published": "2026-12-30T20:54:09Z",
+      "updated": "2026-12-30T20:54:09Z",
+      "pdf_url": "https://arxiv.org/pdf/2612.49345v1",
+      "abs_url": "https://arxiv.org/abs/2612.49345",
+      "topics": [
+        "rl",
+        "distillation"
+      ],
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.49345",
+      "summary_zh": "大语言模型后训练通常依赖外部教师模型或奖励模型的监督信号，而该研究提出自评判强化学习（Self-Critic RL）框架，探索单一模型如何通过根据明确标准评估自身输出质量来实现自我提升。该方法采用在线训练模式，让模型在结构化标准评判任务上进行单评判训练或与在线答案生成联合训练。实验表明，仅在评判任务上训练模型就能直接提升推理和对齐阶段的质量，例如在 AIME 竞赛数学题上无需参考答案即将 Qwen3-1.7B 的准确率从 41.3% 提升至 47.2%，并在多项数学和开放式偏好对齐基准测试中展现出与 DPO 相当或更优的性能，同时有效减少了生成 Token 数量。",
+      "impact_score": null
+    },
+    {
+      "id": "2612.49334",
+      "title": "Every App Is a Gym? Reward Design for Real-World LLM Applications",
+      "abstract": "Reinforcement learning (RL) teaches a model a job only as well as its reward describes that job. We argue that deployed LLM applications are a natural starting point for building such rewards, and study the idea on one task: filling a construction equipment schedule, here for valves. For each equipment type and size, an agent must find the approved manufacturers in a specification, cite the pages that name them, and flag departures from the contractor's standard. We turn the application into a sandboxed practice environment, generate projects whose answers are written first, and build a reward with partial credit, an exact-match term, a citation rule and hard constraints, audited against scripted shortcuts. About an hour of LoRA training takes Inkling-2-Mini from 70.0% to 96.5% exact-cell accuracy on held-out generated projects, against 92.1% for Claude Sonnet 5.5, at about 1/18 of its inference cost. On 20 cells from four public manuals, the trained model reaches 79.4%, against 35.0% for the untrained model and 33.8% for Claude Sonnet 5.5. Without training, the same grader also improves the harness: its citation rule, applied as a filter, lifts Sonnet to 72.5% on real manuals and 96.1% on generated projects, and the untrained model to 78.8%, 0.6 points below the trained model (post hoc; 95% CI [-7.5, 8.6]), so the real-manual gain from training was mainly citation compliance. A filter recovers only cells whose content is already right: on generated projects, training keeps a 20.9-point lead over the filtered untrained model. A good grader is thus the objective for the whole system: the harness from day one, the weights where training matches the work. We outline how platforms could build, audit and improve such rewards. Training is per tenant: no customer's data trains a model that serves another customer. The real test is small; larger tests and ablations will follow.",
+      "authors": [
+        "Arbel Haiman",
+        "Ido Glanz",
+        "Matan Weksler"
+      ],
+      "categories": [
+        "cs.LG"
+      ],
+      "published": "2026-12-30T20:41:21Z",
+      "updated": "2026-12-30T20:41:21Z",
+      "pdf_url": "https://arxiv.org/pdf/2612.49334v1",
+      "abs_url": "https://arxiv.org/abs/2612.49334",
+      "topics": [
+        "rl"
+      ],
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.49334",
+      "summary_zh": "该研究探讨如何利用真实世界的部署应用构建强化学习的奖励机制，以解决大语言模型在复杂专业任务中的对齐与训练问题。论文以阀门等工程设备排期任务为例，将实际应用转化为沙盒环境，设计包含部分得分、精确匹配和硬约束的细粒度奖励函数。实验表明，通过约一小时的LoRA训练，Inkling-2-Mini模型在保留测试集上的精确单元格准确率从70.0%大幅提升至96.5%，不仅超越了Claude Sonnet 5.5的表现，且推理成本显著降低。该奖励机制不仅能有效指导模型参数训练，其内含的规则过滤也能直接提升未训练模型的性能。",
+      "impact_score": null
+    },
+    {
+      "id": "2612.49319",
+      "title": "ASTER: Interaction Pretraining for Video World Simulator",
+      "abstract": "A video world simulator should capture what an action alters across a scene, not merely how the acting body moves. While robot teleoperation, human video, and physics engines offer abundant physical interactions, their disparate action formats have hindered unified training. We present ASTER, an 8B video world simulator that trains jointly on 13 robot, human, and simulated datasets via a single morphology-agnostic action: the point-level 3D motion of the driving entity, the mover, paired with camera geometry. The action prescribes the mover; the model predicts its downstream physical effects. ASTER injects this conditioning into a pretrained video transformer via zero-initialized residual streams. Interaction pretraining reduces video prediction error across every evaluated domain by 19.3% on average, transferring zero-shot to the held-out DROID benchmark. Crucially, non-robotic data outperforms robot-only pretraining in five of six domains. When adapted to painting and cutting, ASTER grounds physical tool-environment contact in 73% of videos, against 17% for a text-conditioned baseline.",
+      "authors": [
+        "Haoyang Li",
+        "Yu-Wei Chao",
+        "Zhaoshuo Li",
+        "Jinwei Gu",
+        "Tsung-Yi Lin",
+        "Ming-Yu Liu",
+        "Shuran Song",
+        "Kaichun Mo"
+      ],
+      "categories": [
+        "cs.CV",
+        "cs.RO"
+      ],
+      "published": "2026-12-30T20:26:11Z",
+      "updated": "2026-12-30T20:26:11Z",
+      "pdf_url": "https://arxiv.org/pdf/2612.49319v1",
+      "abs_url": "https://arxiv.org/abs/2612.49319",
+      "topics": [
+        "world-model",
+        "video-gen"
+      ],
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.49319",
+      "summary_zh": "视频世界模拟器需要捕捉动作对场景的物理改变而不仅是身体移动，但不同数据集的异构动作格式阻碍了统一训练。为此，该研究提出了ASTER，一个基于8B参数的视频世界模拟器，通过将机器人、人类和模拟数据集统一为与形态无关的点级3D运动动作来进行联合预训练。该模型通过零初始化残差流将动作条件注入预训练的视频Transformer中，利用交互预训练将各评估领域的视频预测误差平均降低了19.3%，并能零样本迁移至DROID基准。实验表明，非机器人数据显著提升了多领域泛化能力，且在涂抹和切割任务中，该模型将物理工具与环境接触的准确率大幅提升至73%。",
+      "impact_score": null
+    },
+    {
+      "id": "2612.49308",
+      "title": "OpenLAM: A Latent Action Foundation Model for World Modeling and Robot Control",
+      "abstract": "Latent action models (LAMs) infer actions from visual changes between video frames, enabling robot learning from unlabeled video. We introduce OpenLAM, a family of foundation models that learn a shared latent action space across embodiments. We pretrain OpenLAM on approximately 21,968 hours of egocentric human video, robot demonstrations, and simulated interactions without action labels. Given two frames, an encoder infers a continuous latent action that a decoder uses to reconstruct the second frame from the first. To study scaling, we train four models ranging from 1B to 14B parameters on the same sequence of frame pairs with a fixed latent dimension. Early in pretraining, each increase in model size improves action regression and classification. With longer training, the gaps narrow and different model sizes lead on each metric, while the largest model achieves the highest mean success rate in real-world control. We then use the same frozen encoder to annotate videos offline. Its latent actions enable a world model to reproduce demonstrated motion in new scenes and improve command-conditioned video prediction. In closed-loop control, policies learn to predict latent actions alongside embodiment-specific commands. With this additional supervision, a world action model achieves higher average success rates in simulation, especially on unseen goals, and a vision-language-action policy performs better on physical robots under both standard and out-of-distribution conditions. We also observe promising initial results in dexterous manipulation. These results show that OpenLAM can provide shared motion supervision for both world modeling and robot control. Code is available at https://github.com/primotion-ai/OpenLAM",
+      "authors": [
+        "Zuojin Tang",
+        "Yunchuan Peng",
+        "Jingzhou You",
+        "Zeyu Guo",
+        "Yechi Liu",
+        "Renwen Cui",
+        "Siyi Lang",
+        "Feifan Luo",
+        "Haisen He",
+        "Tiancai Jiao",
+        "Yifan Bai",
+        "Xizhou Bu",
+        "Bin Liu",
+        "De Ma",
+        "Zhengqin Lai",
+        "Xinpan Meng",
+        "Haoyun Liu",
+        "Zihao Liu",
+        "Songlin Dong",
+        "De Cheng",
+        "Zhijie Kang",
+        "Hanqi Zhang",
+        "Chunsen Huang",
+        "Gangcheng Zhang",
+        "Xinyuan Chang",
+        "Zhiheng Ma",
+        "Gang Pan"
+      ],
+      "categories": [
+        "cs.RO",
+        "cs.AI"
+      ],
+      "published": "2026-12-30T20:15:43Z",
+      "updated": "2026-12-30T20:15:43Z",
+      "pdf_url": "https://arxiv.org/pdf/2612.49308v1",
+      "abs_url": "https://arxiv.org/abs/2612.49308",
+      "topics": [
+        "world-model"
+      ],
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.49308",
+      "summary_zh": "OpenLAM 旨在解决机器人学习中缺乏大规模标注动作数据的问题，提出了一种跨具身的潜动作基础模型（Latent Action Model）。该模型通过在包含约2万多小时的无标签人类视角视频、机器人演示和仿真交互数据上进行预训练，仅根据视频帧对推断出连续的潜动作，从而实现视频重建。研究通过扩展模型规模（1B到14B参数）发现，更大的模型能够带来更高的真实世界控制成功率。实验表明，冻结的潜动作编码器不仅能有效驱动世界模型复现运动和优化视频预测，还能显著提升具身策略在仿真和物理机器人（包括灵巧手操作）上的任务成功率与泛化能力。",
+      "impact_score": null
+    },
+    {
+      "id": "2612.49296",
+      "title": "Dropout Forcing: Unbiased Historical Regularization for Minute-Scale Video Generation",
+      "abstract": "Autoregressive video generators rely on previously generated frames to maintain temporal continuity, yet this cached history also propagates generation errors into future predictions. To prevent models from over-relying on imperfect history, we introduce \\textbf{\\ours{}}, a simple historical regularization method for long-horizon video generation. Directly dropping a fixed subset of historical key-value (KV) tokens during training fails in practice: keeping the mask fixed across denoising steps permanently excludes the same historical tokens, while removing keys alters the softmax denominator and biases attention weights. To overcome both issues, \\ours{} resamples random masks at each denoising step and replaces KV dropping with \\emph{unbiased historical value dropout}. It keeps all keys intact in the softmax to preserve original attention weights while applying standard inverted dropout exclusively to historical values, thereby preserving the expected attention output. Furthermore, we find that a model trained this way becomes naturally robust to incomplete history, allowing us to directly drop historical KV tokens at inference to both accelerate generation and further boost performance. Across Self Forcing, Causal Forcing, and LongLive, \\ours{} consistently improves visual quality, motion dynamics, and temporal stability at 60- and 240-second horizons, while reducing per-chunk inference latency by 11.1\\%.",
+      "authors": [
+        "Zanwei Zhou",
+        "Yizhen Zhang",
+        "Xijun Wang",
+        "Xiaobo Shu",
+        "Ziheng Chen",
+        "Yuchi Xu",
+        "Wenbo Su",
+        "Wei Shen",
+        "Bo Zheng"
+      ],
+      "categories": [
+        "cs.CV"
+      ],
+      "published": "2026-12-30T20:06:40Z",
+      "updated": "2026-12-30T20:06:40Z",
+      "pdf_url": "https://arxiv.org/pdf/2612.49296v1",
+      "abs_url": "https://arxiv.org/abs/2612.49296",
+      "topics": [
+        "video-gen"
+      ],
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.49296",
+      "summary_zh": "自回归视频生成模型在利用历史帧维持时间连贯性的同时，也会导致生成误差不断累积。为此，该研究提出了Dropout Forcing正则化方法，通过在每个去噪步骤中重新采样随机掩码，并采用无偏的历史值Dropout来保持原始注意力权重。该方法不仅使模型能够自然适应不完整的历史上下文，还允许在推理时直接丢弃历史KV令牌。实验表明，该方法在Self Forcing、Causal Forcing和LongLive等基准测试中，显著提升了分钟级长视频生成的视觉质量、运动动力学和时间稳定性，同时将每块推理延迟降低了百分之十一点一。",
+      "impact_score": null
+    },
+    {
+      "id": "2612.49288",
+      "title": "MatDuet: Agentic Procedural Material Extraction from Generative Video Models",
+      "abstract": "Procedural materials are editable programs that generate surface appearance at arbitrary resolution, but authoring them requires substantial expertise. Generating them automatically is a challenging problem that involves both discrete program design and continuous parameter fitting. We introduce MatDuet, which generates executable procedural shader programs from an image of a material and/or a text prompt. In our full pipeline, a finetuned video generator acts as a \"virtual gonioreflectometer\", converting the image or text prompt into an 81-frame sequence under prescribed illuminations and viewpoints. From this sequence, we select six frontal relightings and six oblique views that instantiate a plausible target material. MatDuet then alternates discrete and continuous optimization. A coding agent writes an executable Blender program and declares its continuous parameters, which a differentiable renderer fits to the virtual gonioreflectometer relightings while holding the program fixed. The resulting program, its rendered images, matching scores, and visual critique are fed back to the coding agent, allowing fitting residuals to guide subsequent program revisions. The output is resolution-independent Blender source code whose structure and parameters remain available for rendering and editing. Across synthetic materials, authored Blender and Substance materials, and real photographs, MatDuet reduces LPIPS by 9.3-26.1% relative to the strongest baseline on each dataset. Ablations analyze input augmentation, agentic search, differentiable refinement, and test-time scaling. Our code, data, and additional results are available at https://matduet-agent.github.io/.",
+      "authors": [
+        "Chong Zeng",
+        "Xuanda Yang",
+        "Lvmin Zhang",
+        "Miloš Hašan",
+        "Maneesh Agrawala"
+      ],
+      "categories": [
+        "cs.CV",
+        "cs.AI",
+        "cs.GR"
+      ],
+      "published": "2026-12-30T19:58:55Z",
+      "updated": "2026-12-30T19:58:55Z",
+      "pdf_url": "https://arxiv.org/pdf/2612.49288v1",
+      "abs_url": "https://arxiv.org/abs/2612.49288",
+      "topics": [
+        "other"
+      ],
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.49288",
+      "keyword_topics": [
+        "video-gen"
+      ],
+      "summary_zh": "为了解决从图像或文本自动生成可编辑程序化材质（Procedural Material）的难题，该研究提出了 MatDuet 框架。该方法首先利用微调的生成式视频模型作为虚拟测角反射计，将输入转化为多光照和多视角的序列图像，随后创新性地结合了编码智能体（Coding Agent）的离散程序编写与可微分渲染器的连续参数拟合。通过将拟合残差、视觉评价和渲染图像反馈给智能体进行多轮迭代修正，该系统能够生成结构清晰、参数可调且分辨率无关的 Blender 着色器代码。实验表明，MatDuet 在多个数据集上的 LPIPS 指标较最强基线显著降低了 9.3% 至 26.1%。"
+    },
+    {
+      "id": "2612.49260",
+      "title": "Verifiable State-Machine Plans for Small Language Model Agents",
+      "abstract": "Language-model agents usually perform tool calls sequentially. Each call appends to the context, and each decision is a new chance to err, with no way to inspect the agent's reasoning before it acts. We study an alternative in which the model writes its tool calls as a state machine. The plan language has a finite set of states, with one tool call per state and no mutable variables. A deterministic validator checks each plan before any tool runs, and deterministic code executes it. We ask whether this plan layer makes small open-weight models viable tool operators, and whether their remaining shortfalls, malformed plans and tasks too hard for them to plan, can be repaired. On a simulated industrial fermentation, the answer is yes for Qwen2.5-14B on everyday operating and monitoring tasks, and no for Qwen2.5-7B. For three Claude models, state-machine plans cut model calls by 39--45\\% with no loss in task completion. Served on a single GPU, with four repair rules applied in code, the 14B model completed every run of five everyday operating tasks. On six monitoring tasks, it significantly outperformed its own stepwise operation, completing 28 of 30 runs with state-machine plans and 16 of 30 with stepwise tool calls ($p = 0.0009$). Stepwise, the 14B model failed mostly by misjudging a comparison, which a state-machine plan leaves to deterministic code. The 7B model completed fewer tasks with plans than without, mostly because its plans were valid but wrong. On five scenarios built to test the limits of the plan language, the 14B model solved none on its own. Executing plans written once by Claude Opus 4.8, it solved 11 of 15 runs (9 with our first prompt), at less than a sixth of the runtime cost of Opus per solved run. Finally, we outline a workflow for regulated manufacturing in which a model drafts the procedure, code tests it, and people sign it.",
+      "authors": [
+        "Ahmed Elsheikh",
+        "Zachary Land",
+        "Ahmed Samir",
+        "Rem Collier",
+        "Omar Bayomie"
+      ],
+      "categories": [
+        "cs.MA",
+        "cs.AI",
+        "cs.SE",
+        "eess.SY",
+        "math.OC"
+      ],
+      "published": "2026-12-30T19:40:54Z",
+      "updated": "2026-12-30T19:40:54Z",
+      "pdf_url": "https://arxiv.org/pdf/2612.49260v1",
+      "abs_url": "https://arxiv.org/abs/2612.49260",
+      "topics": [
+        "other"
+      ],
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.49260",
+      "keyword_topics": [
+        "distillation"
+      ],
+      "summary_zh": "语言模型智能体通常采用易错的逐步式工具调用，缺乏执行前的推理审查机制。该研究提出让模型将工具调用编写为具有确定性验证器的状态机计划，从而在执行前通过代码检查计划的合法性。在工业发酵模拟任务中，Qwen2.5-14B 模型借助该状态机制显著超越了逐步调用的性能，将模型调用次数大幅减少，并通过代码修复弥补了小型开源模型的规划短板。该方法有效降低了复杂任务的运行时成本，为受监管制造场景提供了一种“模型起草、代码测试、人类签署”的可靠工作流。"
+    },
+    {
+      "id": "2612.49238",
+      "title": "Frozen Reflexes and Episodic Subgoals: Zero-Shot Hierarchical Control with a Compact JEPA",
+      "abstract": "Can compact latent prediction, learned motor reflexes and episodic planning be decoupled without sacrificing zero-shot transfer? We study this question with OS-JEPA, a modular agent trained in MiniGrid exclusively in empty rooms, with no demonstrations, no hand-coded navigation rules and no test-time weight updates, and find that its reference controller never needs the predictor at control time. A reward-free world model pairs a patch encoder with a gated local predictor (60,680 weights on RGB images). A simplified anticipatory classifier system (ACS2-ego) learns 27 to 35 readable egocentric rules by trial and error in a small empty room, then freezes them. An episodic graph assigns adjacent subgoals to these frozen reflexes and triggers a generic interaction primitive without object labels. On five fresh seeds, evaluated with success criteria fixed in advance, the agent solves 100% of test episodes on all eight non-FourRooms tasks and reaches 64.0% (symbolic) and 66.8% (RGB) on FourRooms, whereas a PPO baseline and a frozen LeJEPA (SIGReg) + PPO baseline trained on the same empty room remain at 0.0% on all DoorKey and Unlock tasks. The only active neural module is the 7,760-weight RGB encoder. Ablations show that a one-step predictor prior degrades control, whereas a softly localised egocentric state removes classifier fragility. Accurate latent prediction and effective control are therefore distinct properties: on safe worlds without costly contact, frozen reflexes and episodic memory suffice, and prediction should matter in risky worlds or imagined rollouts. Full-grid observations, grid-specific engineering and non-matched baseline budgets define the scope of these results.",
+      "authors": [
+        "Olivier Sagit"
+      ],
+      "categories": [
+        "cs.LG",
+        "cs.NE",
+        "cs.RO"
+      ],
+      "published": "2026-12-30T19:20:01Z",
+      "updated": "2026-12-30T19:20:01Z",
+      "pdf_url": "https://arxiv.org/pdf/2612.49238v1",
+      "abs_url": "https://arxiv.org/abs/2612.49238",
+      "topics": [
+        "world-model",
+        "rl"
+      ],
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.49238",
+      "summary_zh": "该研究探讨了在无需人类示范和测试期权重更新的情况下，如何通过解耦潜在预测、运动反射与情境规划来实现零样本分层控制。提出的OS-JEPA智能体结合了轻量级图像编码器、通过试错学习并冻结的自我中心规则分类器，以及分配子目标的情境图。实验表明，该方法在MiniGrid的多个复杂测试任务中取得了100%的成功率，显著优于传统的PPO等基线模型。这证明了在安全环境中，利用冻结的反射机制和情境记忆已足以实现高效控制，无需在控制阶段依赖复杂的预测器。",
+      "impact_score": null
+    },
+    {
+      "id": "2612.49216",
+      "title": "SLMCoach: Context-Adaptive LM-Head Caching with Cross-Turn Reuse for Efficient Small Language Model Inference",
+      "abstract": "Small language models (SLMs) have emerged as a promising solution for privacy-preserving, low-latency artificial intelligence on edge devices. However, SLM inference remains constrained by memory footprint and data-movement overhead, with the vocabulary-dependent language modeling head (LM-head) constituting a substantial bottleneck. Existing vocabulary-reduction methods reduce these costs but typically treat queries independently, overlooking the temporal locality inherent in multi-turn interactions and missing opportunities to reuse LM-head rows across turns. To address this limitation, we formulate the cross-turn LM-head caching problem and introduce SLMCoach, a context-adaptive framework for efficient multi-turn SLM inference. By exploiting contextual continuity across dialogue turns, SLMCoach selectively retains LM-head rows with high reuse potential and incrementally updates a budget-constrained cache, reducing redundant parameter movement across consecutive queries. Empirical evaluations on a multi-turn dialogue benchmark demonstrate that SLMCoach reduces the LM-head footprint by 99.2% and peak GPU memory by 51.5% while maintaining response fidelity relative to full-head inference. At matched response fidelity, SLMCoach further reduces LM-head data movement by 7.5x compared with query-isolated loading. These results highlight the benefit of exploiting cross-turn reuse for resource-constrained SLM inference.",
+      "authors": [
+        "Shih-Hsuan Chiu",
+        "Ming-Syan Chen"
+      ],
+      "categories": [
+        "cs.AI",
+        "cs.LG"
+      ],
+      "published": "2026-12-30T19:05:49Z",
+      "updated": "2026-12-30T19:05:49Z",
+      "pdf_url": "https://arxiv.org/pdf/2612.49216v1",
+      "abs_url": "https://arxiv.org/abs/2612.49216",
+      "topics": [
+        "other"
+      ],
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.49216",
+      "keyword_topics": [
+        "distillation"
+      ],
+      "summary_zh": "边缘设备上的小型语言模型推理严重受限于词表相关的语言建模头带来的内存开销与数据搬运瓶颈。现有方法多将多次查询独立处理，忽略了多轮交互中的时间局部性，错失了跨轮复用LM-head的机遇。为此，该研究提出了SLMCoach，一个利用上下文连续性进行跨轮LM-head缓存的自适应框架，能够选择性保留高复用潜力的行并动态更新受限缓存。在多轮对话基准上的实验表明，该方法在保持响应精度的同时，将LM-head内存占用减少了99.2%，峰值GPU内存降低了51.5%，并将数据搬运量缩减了7.5倍。"
+    },
     {
       "id": "2612.49141",
       "title": "Evaluating Compression Techniques for 3D Gaussian Splatting-based Immersive Scene Streaming over 5G/B5G Networks",
@@ -86,7 +548,7 @@
     {
       "id": "2612.49111",
       "title": "Shared Weights, Uneven Forgetting: Unlearning in Looped Language Models",
-      "abstract": "Looped language models scale test-time computation by repeatedly applying a block of transformer layers. Despite weight sharing across loops, we find that a model can recall seemingly forgotten facts by running for fewer or more loops. On TOFU, negative preference optimization (NPO) induces forgetting at whichever loop we supervise in Ouro-2.6B, but not at all four loops. Even when we inject and unlearn facts only at loop 4, some remain accessible at loop 1. We observe uneven forgetting across loops with four different unlearning objectives and in four of the five model families we study. This phenomenon also extends to knowledge acquired during pretraining. Our controlled experiments show that weight sharing facilitates cross-loop transfer. However, on Ouro, forgetting at the final loop builds up over successive applications of the updated block. We propose LoopNPO, which averages NPO losses at selected loops. On Ouro-2.6B, LoopNPO achieves consistent forgetting across all four loops and outperforms last-loop NPO on the TOFU retain set. On Huginn, supervising only loops 1, 2, 4 and 8 induces forgetting across all 64 loops, saving 62% in GPU time compared to NPO at loop 32. We therefore suggest supervising a few early loops and one deeper loop during unlearning, and evaluating forgetting at every loop users can query.",
+      "abstract": "Looped language models scale test-time computation by repeatedly applying a block of transformer layers. Despite weight sharing across loops, we find that a model can recall seemingly forgotten facts by running for fewer or more loops. On TOFU, negative preference optimization (NPO) induces forgetting at whichever loop we supervise in Ouro-2.6B, but not at all four loops. Even when we inject and unlearn facts only at loop 4, some remain accessible at loop 1. We observe uneven forgetting across loops with four different unlearning objectives and in four of the five model families we study. This phenomenon also extends to knowledge acquired during pretraining. Our controlled experiments show that weight sharing facilitates cross-loop transfer. However, on Ouro, forgetting at the final loop builds up over successive applications of the updated block. We thus propose LoopNPO, which averages NPO losses at selected loops. On Ouro-2.6B, LoopNPO achieves consistent forgetting across all four loops and outperforms last-loop NPO on the TOFU retain set. On Huginn, supervising only loops 1, 2, 4 and 8 induces forgetting across all 64 loops, saving 62% in GPU time compared to NPO at loop 32. We recommend supervising a few early loops and one deeper loop during unlearning, and evaluating forgetting at every loop users can query.",
       "authors": [
         "Tongyao Zhu",
         "Wai Hong Teh",
@@ -98,8 +560,8 @@
         "cs.CL"
       ],
       "published": "2026-12-30T18:50:05Z",
-      "updated": "2026-12-30T18:50:05Z",
-      "pdf_url": "https://arxiv.org/pdf/2612.49111v1",
+      "updated": "2026-12-31T17:21:03Z",
+      "pdf_url": "https://arxiv.org/pdf/2612.49111v2",
       "abs_url": "https://arxiv.org/abs/2612.49111",
       "topics": [
         "other"
@@ -186,8 +648,7 @@
         "distillation"
       ],
       "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.49068",
-      "summary_zh": "连续扩散语言模型在分块生成时需等待各块完成全量迭代步骤，这严重限制了推理速度，而现有加速方法往往会损害生成质量。为此，该研究提出了无训练且算法无损的跨块自投机解码方法 CD-Spec，利用块内中间预测的临时前缀在单次前向传播中同时推进当前块与未来多个块。当预测发生变化时，方法通过飞行中热切换重定向下游块，并结合边界 Vault 缓存与恢复分离的轨迹，辅以边际成本门控避免计算饱和。在四个主流模型家族的六种配置和四个基准测试上的实验表明，该方法在不改变原生采样规则的前提下，实现了 1.50 倍至 4.94 倍的平均解码加速。",
-      "impact_score": null
+      "summary_zh": "连续扩散语言模型在分块生成时需等待各块完成全量迭代步骤，这严重限制了推理速度，而现有加速方法往往会损害生成质量。为此，该研究提出了无训练且算法无损的跨块自投机解码方法 CD-Spec，利用块内中间预测的临时前缀在单次前向传播中同时推进当前块与未来多个块。当预测发生变化时，方法通过飞行中热切换重定向下游块，并结合边界 Vault 缓存与恢复分离的轨迹，辅以边际成本门控避免计算饱和。在四个主流模型家族的六种配置和四个基准测试上的实验表明，该方法在不改变原生采样规则的前提下，实现了 1.50 倍至 4.94 倍的平均解码加速。"
     },
     {
       "id": "2612.49053",
@@ -206,11 +667,13 @@
       "pdf_url": "https://arxiv.org/pdf/2612.49053v1",
       "abs_url": "https://arxiv.org/abs/2612.49053",
       "topics": [
-        "rl"
+        "other"
       ],
       "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.49053",
-      "summary_zh": "传统潜在图像生成器过度关注像素级重建细节，导致计算效率低下且忽视了全局场景结构的建立。该研究提出「先生成场景，再渲染细节」的 GiR（Generative image Rendering）框架，通过冻结的视觉 encoder 将全局状态交由 Flow Matching 的 State Prior 进行建模，同时利用未池化的中间特征通过特征空间 Energy Score 监督一步式随机生成渲染器。实验表明，粗粒度的 4×4 空间网格能实现最佳的端到端生成效果，GiR-B 在 ImageNet-256 上仅需极低算力即可达到 2.31 的 FID，并在 ImageNet-512 上创下 2.02 的 FID。",
-      "impact_score": null
+      "keyword_topics": [
+        "rl"
+      ],
+      "summary_zh": "传统潜在图像生成器过度关注像素级重建细节，导致计算效率低下且忽视了全局场景结构的建立。该研究提出「先生成场景，再渲染细节」的 GiR（Generative image Rendering）框架，通过冻结的视觉 encoder 将全局状态交由 Flow Matching 的 State Prior 进行建模，同时利用未池化的中间特征通过特征空间 Energy Score 监督一步式随机生成渲染器。实验表明，粗粒度的 4×4 空间网格能实现最佳的端到端生成效果，GiR-B 在 ImageNet-256 上仅需极低算力即可达到 2.31 的 FID，并在 ImageNet-512 上创下 2.02 的 FID。"
     },
     {
       "id": "2612.49047",
@@ -287,11 +750,13 @@
       "pdf_url": "https://arxiv.org/pdf/2612.49023v1",
       "abs_url": "https://arxiv.org/abs/2612.49023",
       "topics": [
-        "distillation"
+        "other"
       ],
       "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.49023",
-      "summary_zh": "视觉语言模型在作为图像质量评判器时严重依赖文本提示和画面文字，导致面对矛盾的文本描述时会产生巨大评分偏差且违背人类直觉。传统去偏方法虽能消除偏差但会削弱模型对文本真实性的验证能力。为此，该研究提出了基于一致性的自蒸馏方法（CSD），利用模型自身的无文本感知作为评分目标与文本验证标签，无需人工标注即可消除文本偏见。实验表明，该方法在真实人类文本基准上有效去除了明显偏差，同时保持了文本验证能力，并在多个公开图像质量评估集上几乎没有性能损失。",
-      "impact_score": null
+      "keyword_topics": [
+        "distillation"
+      ],
+      "summary_zh": "视觉语言模型在作为图像质量评判器时严重依赖文本提示和画面文字，导致面对矛盾的文本描述时会产生巨大评分偏差且违背人类直觉。传统去偏方法虽能消除偏差但会削弱模型对文本真实性的验证能力。为此，该研究提出了基于一致性的自蒸馏方法（CSD），利用模型自身的无文本感知作为评分目标与文本验证标签，无需人工标注即可消除文本偏见。实验表明，该方法在真实人类文本基准上有效去除了明显偏差，同时保持了文本验证能力，并在多个公开图像质量评估集上几乎没有性能损失。"
     },
     {
       "id": "2612.49003",
@@ -351,8 +816,32 @@
         "rl"
       ],
       "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.48973",
-      "summary_zh": "该研究探讨无限期平均奖励准则下在线分布鲁棒强化学习的次线性遗憾界问题。针对基于 Kullback-Leibler 散度模糊集的表格型 MDP，开发了一种基于分幕乐观主义的在线算法，通过量化支撑条件控制从单一持续轨迹估计未知转移模型所引起的恶劣情况规划误差。理论证明了鲁棒 Bellman 算子在满足特定条件时具有单步跨度收缩性，且该算法能实现随时间呈次线性增长的期望鲁棒策略遗憾。研究进一步揭示了 KL 鲁棒延拓值不存在一致 Lipschitz 界的原因，并在已知转移支撑和一致 Doeblin 条件下将分析扩展至非全支撑模型。",
-      "impact_score": null
+      "summary_zh": "该研究探讨无限期平均奖励准则下在线分布鲁棒强化学习的次线性遗憾界问题。针对基于 Kullback-Leibler 散度模糊集的表格型 MDP，开发了一种基于分幕乐观主义的在线算法，通过量化支撑条件控制从单一持续轨迹估计未知转移模型所引起的恶劣情况规划误差。理论证明了鲁棒 Bellman 算子在满足特定条件时具有单步跨度收缩性，且该算法能实现随时间呈次线性增长的期望鲁棒策略遗憾。研究进一步揭示了 KL 鲁棒延拓值不存在一致 Lipschitz 界的原因，并在已知转移支撑和一致 Doeblin 条件下将分析扩展至非全支撑模型。"
+    },
+    {
+      "id": "2612.49167",
+      "title": "Beyond the Kernel: An Empirical Study of Sliding-Window Attention Defects in LLM Inference Engines",
+      "abstract": "Sliding-window attention and attention sinks have become standard in open-weight language models, and every major inference engine has had to retrofit them into its kernels, key-value caches and speculative decoding paths. We report what is, to our knowledge, the first empirical study of the defects this has produced. From 3,171 GitHub issues and pull requests across seven inference stacks (vLLM, SGLang, Hugging Face Transformers, FlashInfer, FlashAttention, TensorRT-LLM and llama.cpp) we identify 636 verified defects; an author-labelled sample puts the precision of this set at 98%, and our estimates suggest it is a lower bound. Only 9% of the defects live in attention kernels. Most are in key-value cache management (45%) and in the glue code that connects backends to the rest of the engine (27%). About two in five (39%) are silent, meaning the engine keeps running and produces plausible but wrong output, and silence is far from evenly spread. Window convention errors are silent 77% of the time and attention-sink errors 74%, compared with 20% for cache-management defects, which usually crash. A source-level audit of five stacks shows why the convention class exists at all: the same configuration value means W keys in one library and W-1 keys in another, so each engine converts it by hand. We use a differential test to confirm one such defect in SGLang, where the Triton backend attends one key fewer during decoding than during prefill. Two earlier fixes for it had been abandoned, because its effect falls below numerical noise for the large windows of today's popular models; we find evidence that it is measurable for gpt-oss and contribute a verified fix upstream.",
+      "authors": [
+        "Adarsh Dubey"
+      ],
+      "categories": [
+        "cs.SE",
+        "cs.DC",
+        "cs.LG"
+      ],
+      "published": "2026-12-30T17:43:57Z",
+      "updated": "2026-12-30T17:43:57Z",
+      "pdf_url": "https://arxiv.org/pdf/2612.49167v1",
+      "abs_url": "https://arxiv.org/abs/2612.49167",
+      "topics": [
+        "other"
+      ],
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.49167",
+      "keyword_topics": [
+        "distillation"
+      ],
+      "summary_zh": "滑动窗口注意力与注意力汇聚机制在开源大语言模型中已广泛应用，但主流推理引擎在将其集成至内核、KV缓存和推测解码路径时容易产生缺陷。本研究对七大推理框架中的3171个GitHub问题进行深入的实证分析，验证并识别出636个缺陷，发现绝大多数缺陷并不存在于注意力内核中，而是集中在KV缓存管理和后端粘合代码中。研究表明，约有五分之二的缺陷表现为无声错误且极具隐蔽性，这主要源于不同库之间对窗口配置的语义理解不一致。通过差分测试，研究人员在SGLang中证实了此类解码预填充不一致缺陷，并向社区贡献了经过验证的修复方案。"
     },
     {
       "id": "2612.48956",
@@ -374,8 +863,7 @@
         "rl"
       ],
       "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.48956",
-      "summary_zh": "该研究探讨了将大语言模型的预训练与强化学习微调范式应用于智能体行为控制的可行性。通过将合成世界中的智能体动作序列转化为 token，训练一个 290M 参数的解码器模型来预测序列，从而实现无探索过程的目标条件控制。实验表明，预训练模型能够直接完成复杂的长期任务，其内部隐层可线性解码出智能体未观测的位置信息。结合群组相对策略优化进行微调后，单次尝试的成功率显著提升，证明了语言模型训练流程能够有效迁移至确定性环境中的开环控制任务。",
-      "impact_score": null
+      "summary_zh": "该研究探讨了将大语言模型的预训练与强化学习微调范式应用于智能体行为控制的可行性。通过将合成世界中的智能体动作序列转化为 token，训练一个 290M 参数的解码器模型来预测序列，从而实现无探索过程的目标条件控制。实验表明，预训练模型能够直接完成复杂的长期任务，其内部隐层可线性解码出智能体未观测的位置信息。结合群组相对策略优化进行微调后，单次尝试的成功率显著提升，证明了语言模型训练流程能够有效迁移至确定性环境中的开环控制任务。"
     },
     {
       "id": "2612.48955",
@@ -401,8 +889,7 @@
         "4d-gen"
       ],
       "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.48955",
-      "summary_zh": "时空自回归视频生成模型在进行高效推理时面临高分辨率注意力计算瓶颈与持久化KV缓存带来的存储压力。为此，该研究提出了ResAR推理框架，通过统一的残差视角来优化计算分配与缓存表示。具体包含输出敏感路由（OSR）策略以分配标记级注意力，以及残差交互量化（RIQ）技术以实现高效的KV压缩。在InfinityStar基准测试中，该方法在保持极高生成质量的同时，实现了高达2.01倍的端到端加速与5.74倍的KV缓存压缩。",
-      "impact_score": null
+      "summary_zh": "时空自回归视频生成模型在进行高效推理时面临高分辨率注意力计算瓶颈与持久化KV缓存带来的存储压力。为此，该研究提出了ResAR推理框架，通过统一的残差视角来优化计算分配与缓存表示。具体包含输出敏感路由（OSR）策略以分配标记级注意力，以及残差交互量化（RIQ）技术以实现高效的KV压缩。在InfinityStar基准测试中，该方法在保持极高生成质量的同时，实现了高达2.01倍的端到端加速与5.74倍的KV缓存压缩。"
     },
     {
       "id": "2612.48898",
@@ -455,8 +942,7 @@
         "rl"
       ],
       "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.48879",
-      "summary_zh": "大规模并行离策略强化学习通常使用单一训练目标优化智能体，导致超参数严重依赖特定任务。HE-FastSAC 提出在单次运行中通过异构训练目标训练策略种群，将并行环境划分为具有不同目标熵和折扣因子的组，并让这些组共享条件化动作价值网络与全局经验回放数据。在四个基准测试的 56 个连续控制任务上的评估表明，该方法在保持固定超参数的情况下，显著优于主流离策略基线的样本效率与最终得分。消融实验证明，不同训练目标所收集的数据互补以及网络共享机制有效提升了整体性能。",
-      "impact_score": null
+      "summary_zh": "大规模并行离策略强化学习通常使用单一训练目标优化智能体，导致超参数严重依赖特定任务。HE-FastSAC 提出在单次运行中通过异构训练目标训练策略种群，将并行环境划分为具有不同目标熵和折扣因子的组，并让这些组共享条件化动作价值网络与全局经验回放数据。在四个基准测试的 56 个连续控制任务上的评估表明，该方法在保持固定超参数的情况下，显著优于主流离策略基线的样本效率与最终得分。消融实验证明，不同训练目标所收集的数据互补以及网络共享机制有效提升了整体性能。"
     },
     {
       "id": "2612.48847",
@@ -577,8 +1063,7 @@
         "world-model"
       ],
       "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.48815",
-      "summary_zh": "机器人操作中的动作条件视频世界模型常面临长序列运动漂移、跨具身泛化能力差以及本体感知状态缺失等问题。Dual-Sim将物理模拟器与生成式模拟器深度交织，通过条件传输将运动学模拟转化为目标视频和状态，兼具物理保真度与视觉真实感。该方法采用视频-状态混合Transformer联合预测多模态特征，并提出运动学引导（kinematic seeding）策略，利用模拟运动学的噪声反演替代高斯噪声源，使生成模型能够精准细化机器人并补全场景。实验表明，该方法在长序列动作遵循、零样本跨具身泛化和本体感知准确率上均超越现有方法，并有效支持真实世界策略评估与训练数据生成。",
-      "impact_score": null
+      "summary_zh": "机器人操作中的动作条件视频世界模型常面临长序列运动漂移、跨具身泛化能力差以及本体感知状态缺失等问题。Dual-Sim将物理模拟器与生成式模拟器深度交织，通过条件传输将运动学模拟转化为目标视频和状态，兼具物理保真度与视觉真实感。该方法采用视频-状态混合Transformer联合预测多模态特征，并提出运动学引导（kinematic seeding）策略，利用模拟运动学的噪声反演替代高斯噪声源，使生成模型能够精准细化机器人并补全场景。实验表明，该方法在长序列动作遵循、零样本跨具身泛化和本体感知准确率上均超越现有方法，并有效支持真实世界策略评估与训练数据生成。"
     },
     {
       "id": "2612.48805",
@@ -686,7 +1171,7 @@
     {
       "id": "2612.48633",
       "title": "Youtu-VL-GUI: A Compact GUI-Only Agent Toward High-Performance Computer Use",
-      "abstract": "We present Youtu-VL-GUI, an open GUI-only computer-use agent that uses a compact model and controls macOS, Windows, and Ubuntu through screenshots, a mouse, and a keyboard alone. Large language models are increasingly asked not only to answer questions but to operate computers, and existing efforts follow two routes: CLI-oriented agents act through shells, scripts, and command-line tools, whereas GUI-oriented agents perceive the screen and act with a mouse and keyboard. We pursue the GUI route because it requires nothing beyond the interface software already offers to humans, while placing the agent on a shared screen that the user can watch, interrupt, and correct. Open models, however, still trail closed systems under GUI-only control, and their strongest published results often rely on shells or application APIs, which leaves open how far the screen alone can take an open model. We build tasks whose outcome a program can check, and apply supervised fine-tuning to selected turns of verified demonstrations, progressing from short to long contexts. We train on live desktops with reinforcement learning and use prefix trees to assign credit to individual turns. One harness drives data collection, training, and evaluation through the same interaction loop. Under GUI-only evaluation, Youtu-VL-GUI delivers competitive performance across all three desktop platforms while activating a small fraction of the parameters used by the strongest open-source agents. On macOS, it leads the open-source models in our comparison with scores of 75.0% on MacAgentBench and 89.6% on MacArena. On Ubuntu, it records the strongest GUI-only score in that comparison on the long-horizon workflows of OSWorld2.1 (56.1%), and on Windows it reaches 67.5% on Windows Agent Arena, remaining competitive with open-source models an order of magnitude larger.",
+      "abstract": "We present Youtu-VL-GUI, an open GUI-only computer-use agent that uses a compact model and controls macOS, Windows, and Ubuntu through screenshots, a mouse, and a keyboard alone. Large language models are increasingly asked not only to answer questions but to operate computers, and existing efforts follow two routes: CLI-oriented agents act through shells, scripts, and command-line tools, whereas GUI-oriented agents perceive the screen and act with a mouse and keyboard. We pursue the GUI route because it requires nothing beyond the interface software already offers to humans, while placing the agent on a shared screen that the user can watch, interrupt, and correct. Open models, however, still trail closed systems under GUI-only control, and their strongest published results often rely on shells or application APIs, which leaves open how far the screen alone can take an open model. We build tasks whose outcome a program can check, and apply supervised fine-tuning to selected turns of verified demonstrations, progressing from short to long contexts. We train on live desktops with reinforcement learning and use prefix trees to assign credit to individual turns. One harness drives data collection, training, and evaluation through the same interaction loop. Under GUI-only evaluation, Youtu-VL-GUI delivers competitive performance across all three desktop platforms while activating a small fraction of the parameters used by the strongest open-source agents. On macOS, it leads the open-source models in our comparison with scores of 75.0% on MacAgentBench and 89.6% on MacArena. On Ubuntu, it records the GUI-only score in that comparison on the long-horizon workflows of OSWorld2.1 (56.1%), and on Windows it reaches 67.5% on Windows Agent Arena, remaining competitive with open-source models an order of magnitude larger.",
       "authors": [
         "Zhixiang Wei",
         "Yongxiang Hua",
@@ -729,8 +1214,8 @@
         "cs.CL"
       ],
       "published": "2026-12-30T15:23:16Z",
-      "updated": "2026-12-30T15:23:16Z",
-      "pdf_url": "https://arxiv.org/pdf/2612.48633v1",
+      "updated": "2026-12-31T08:26:06Z",
+      "pdf_url": "https://arxiv.org/pdf/2612.48633v2",
       "abs_url": "https://arxiv.org/abs/2612.48633",
       "topics": [
         "rl",
@@ -901,8 +1386,8 @@
         "cs.CV"
       ],
       "published": "2026-12-30T13:34:20Z",
-      "updated": "2026-12-30T13:34:20Z",
-      "pdf_url": "https://arxiv.org/pdf/2612.48447v1",
+      "updated": "2026-12-31T09:27:59Z",
+      "pdf_url": "https://arxiv.org/pdf/2612.48447v2",
       "abs_url": "https://arxiv.org/abs/2612.48447",
       "topics": [
         "video-gen"
@@ -1089,6 +1574,27 @@
         "video-gen"
       ],
       "summary_zh": "长视频理解中的视觉智能体常常面临检索成本高昂和噪声干扰的问题，现有训练方法难以准确衡量工具调用的边际收益。针对这一挑战，该研究提出了反事实信息增益策略优化框架，通过对比直接回答与单次检索的反事实分支，利用真实答案的对数概率差来直接量化并奖励工具调用的边际效益。无需监督微调，该方法仅用4.8千个训练样本就在六个基准测试中的四个上取得了开源方法的最高性能。实验表明，训练后的智能体会根据视频证据的充分性自适应地调整检索行为，在展现出优异性能的同时实现了出色的成本效益平衡。"
+    },
+    {
+      "id": "2612.50540",
+      "title": "BB-GRPO: An Uncentered Brevity Bonus for Chain-of-Thought Compression",
+      "abstract": "Reasoning models spend many tokens on chain-of-thought, which raises inference cost. Several length-aware variants of GRPO center the length signal, so long but correct traces receive a negative advantage. We observe that under strong compression such a rule loses accuracy: with the literal L-GRPO formula, MATH-500 accuracy falls from 90.2% to 70.8% between 150 and 200 episodes. We propose BB-GRPO, which adds a non-negative, non-centered brevity bonus to the advantage of correct traces including in groups that also contain incorrect ones, proportional to how much shorter a trace is than the longest correct trace in its group; a single coefficient weights the bonus. The bonus and the policy loss are computed on reasoning tokens only, which reduces the number of tokens in each update. With Qwen3.5-4B and LoRA under an 8,192-token budget, BB-GRPO increases MATH-500 accuracy from 50.0% to 91.6-93.2% and cuts the median reasoning length from 7,475 to 508-534 tokens in two runs, without degradation over the same training budget. In the same protocol, it is 2.7x shorter and 2.6-4.2 points more accurate than the DDCA rule, and matches or exceeds the best checkpoints of L-GRPO and of the SCA think rule, both of which lose accuracy by the end of the same training budget.",
+      "authors": [
+        "Anar Lavrenov"
+      ],
+      "categories": [
+        "cs.LG",
+        "cs.CL"
+      ],
+      "published": "2026-12-30T11:44:06Z",
+      "updated": "2026-12-30T11:44:06Z",
+      "pdf_url": "https://arxiv.org/pdf/2612.50540v1",
+      "abs_url": "https://arxiv.org/abs/2612.50540",
+      "topics": [
+        "rl"
+      ],
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.50540",
+      "summary_zh": "推理模型在思维链中消耗大量 Token 导致推理成本高昂，而现有的长度感知 GRPO 变体因中心化长度信号，在强压缩下会导致长而正确的轨迹受到惩罚并严重损失准确率。为此，该研究提出了 BB-GRPO 方法，通过向正确轨迹引入非负且非中心化的简洁奖励（brevity bonus），并仅对推理 Token 计算策略损失，从而在不损失准确率的前提下实现思维链的有效压缩。实验表明，在 Qwen3.5-4B 和 LoRA 以及 8192 Token 预算下，BB-GRPO 将 MATH-500 的准确率从 50.0% 提升至 91.6%-93.2%，同时将中位推理长度从 7475 缩减至 508-534 个 Token，显著优于现有同类压缩方法。"
     },
     {
       "id": "2612.48287",
@@ -1518,7 +2024,7 @@
     {
       "id": "2612.48061",
       "title": "LaGym: Optimizing Autonomous Driving through Closed-Loop Interaction with Latent World Models",
-      "abstract": "Latent world models offer an efficient way to anticipate the consequences of driving actions. However, existing methods on real-world driving data use these predictions for planning, without closed-loop interaction for policy learning. To close this gap, we introduce LaGym, the first latent world model framework that supports end-to-end policy learning and closed-loop interaction in real-world driving scenes. Starting from sensor observations and ego state, an end-to-end policy repeatedly plans from imagined states. To train the framework, we construct LaGym-Data through targeted trajectory sampling in reconstructed real driving scenes, providing action-conditioned sensor sequences and offline reward supervision. Latent rollouts avoid image synthesis, enabling efficient model-based RL and test-time optimization (TTO). Both use learned dynamics and rewards without further simulator interaction or externally computed rewards. LaGym achieves state-of-the-art closed-loop performance with an HD-Score of 42.1 on HUGSIM and a scene score of 91.04 on AlpaSim nuPlan. It also delivers leading safety-critical performance with a driving score of 68.98 on NavSafe-$\\infty$ and competitive open-loop performance with a PDMS of 90.9 on NAVSIM v1. Code is available at https://github.com/ChengenXie/LaGym.",
+      "abstract": "Latent world models offer an efficient way to anticipate the consequences of driving actions. However, existing methods on real-world driving data use these predictions for planning, without closed-loop interaction for policy learning. To close this gap, we introduce LaGym, the first latent world model framework that supports end-to-end policy learning and closed-loop interaction in real-world driving scenes. Starting from sensor observations and ego state, an end-to-end policy repeatedly plans from imagined states. To train the framework, we construct LaGym-Data through targeted trajectory sampling in reconstructed real driving scenes, providing action-conditioned sensor sequences and offline reward supervision. Latent rollouts avoid image synthesis, enabling efficient model-based RL and test-time optimization (TTO). Both use learned dynamics and rewards without further simulator interaction or externally computed rewards. LaGym achieves state-of-the-art closed-loop performance with an HD-Score of 42.1 on HUGSIM and a scene score of 91.04 on AlpaSim nuPlan. It also delivers leading safety-critical performance with a driving score of 68.98 on NavSafe-$\\infty$ and competitive open-loop performance with a PDMS of 90.9 on NAVSIM v1. Code is available at https://github.com/OpenDriveLab/LaGym.",
       "authors": [
         "Chengen Xie",
         "Haochen Tian",
@@ -1533,8 +2039,8 @@
         "cs.AI"
       ],
       "published": "2026-12-30T09:15:58Z",
-      "updated": "2026-12-30T09:15:58Z",
-      "pdf_url": "https://arxiv.org/pdf/2612.48061v1",
+      "updated": "2026-12-31T14:50:26Z",
+      "pdf_url": "https://arxiv.org/pdf/2612.48061v2",
       "abs_url": "https://arxiv.org/abs/2612.48061",
       "topics": [
         "world-model",
@@ -2127,7 +2633,7 @@
       "keyword_topics": [
         "world-model"
       ],
-      "summary_zh": ""
+      "summary_zh": "现代医疗中将异构、高时序且不规则的临床数据整合为统一患者表示面临挑战。为此，该研究提出了医疗世界模型 LYNIC，通过预训练海量住院临床事件，学习涵盖五万余种标准化概念及自由文本的统一表示空间。利用自监督学习预测下一个临床事件的时间及其在共享空间中的表示，在推理时结合观测与预测的事件嵌入生成统一的患者表示。在多个医院队列的大量预测与检索任务评估中，冻结的 LYNIC 表示展现出卓越的泛化能力，不仅有效支持患者表型分析、风险评估与结果预测，还能作为临床搜索引擎识别相似轨迹和筛选候选队列。"
     },
     {
       "id": "2612.47616",
@@ -2203,7 +2709,7 @@
         "world-model"
       ],
       "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.47561",
-      "summary_zh": ""
+      "summary_zh": "为了解决长视距任务中频繁重规划导致前期长远规划价值失效的问题，该研究在分层世界模型中提出了一种无需训练的短视距子目标执行（SHSE）方法。该方法将中间搜索聚焦于下一个可执行片段，同时通过密集的高层投影来保留宏观目标引导，并将物理执行委托给底层控制器。实验表明，基于固定的H-JEPA模型，该方法在Visual AntMaze和FourRoom两个视觉导航基准测试中均显著提升了任务成功率，验证了短视距执行与长视距引导协同的重要性。"
     },
     {
       "id": "2612.47550",
@@ -2244,9 +2750,12 @@
       "pdf_url": "https://arxiv.org/pdf/2612.47505v1",
       "abs_url": "https://arxiv.org/abs/2612.47505",
       "topics": [
-        "rl"
+        "other"
       ],
       "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.47505",
+      "keyword_topics": [
+        "rl"
+      ],
       "summary_zh": "视觉语言动作策略在面对光照变化等视觉干扰时虽常保持有效，但其对不同扰动的敏感性差异机制尚不明确。该研究从局部视角出发，通过概率建模推导出了小视觉扰动下动作分布偏移的局部边界。该边界由输入扰动的大小方向以及通过雅可比矩阵表征的策略流敏感性共同决定，无需假设下游任务成功率即可建立观测空间扰动与动作分布变化的联系。在 LIBERO 上的实验表明，该理论框架能有效预测动作分布的实际偏移，为分析生成式动作策略的鲁棒性提供了几何分析基础。"
     }
   ]
